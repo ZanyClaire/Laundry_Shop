@@ -148,7 +148,7 @@ class TideFoldWebAppDownloadScreen extends StatelessWidget {
           title: 'Tide & Fold',
           subtitle: 'Web & App Download',
           currentRoute: AppRoutes.webAppDownload,
-          leadingIcon: Icons.water_drop_rounded,
+          useBrandLogo: true,
           extraActions: [
             FilledButton.icon(
               onPressed: () => TfNav.go(context, AppRoutes.appLaunchIntro),

@@ -2,6 +2,42 @@ import 'package:material_ui/material_ui.dart';
 import '../navigation/app_routes.dart';
 import '../theme/tide_fold_theme.dart';
 
+/// Custom branded Tide & Fold app logo loaded from `assets/branding/tide_fold_icon.png`.
+class TfBrandLogo extends StatelessWidget {
+  const TfBrandLogo({
+    super.key,
+    this.size = 40,
+    this.borderRadius,
+  });
+
+  final double size;
+  final double? borderRadius;
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = borderRadius ?? (size * 0.28);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: Image.asset(
+        'assets/branding/tide_fold_icon.png',
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        errorBuilder: (_, _, _) => Container(
+          width: size,
+          height: size,
+          color: context.tfColors.oceanBlue,
+          child: Icon(
+            Icons.local_laundry_service_rounded,
+            color: Colors.white,
+            size: size * 0.55,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Responsive shell that frames mobile Stitch screens cleanly on web/desktop
 /// while allowing wide/kiosk/owner screens to expand across a 12-column canvas.
 class TfResponsiveFrame extends StatelessWidget {
@@ -552,19 +588,7 @@ class _RoleHubSheetState extends State<_RoleHubSheet> {
                 padding: const EdgeInsets.fromLTRB(18, 14, 18, 10),
                 child: Row(
                   children: [
-                    Container(
-                      width: 38,
-                      height: 38,
-                      decoration: BoxDecoration(
-                        color: c.oceanBlue,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: const Icon(
-                        Icons.local_laundry_service_rounded,
-                        color: Colors.white,
-                        size: 20,
-                      ),
-                    ),
+                    const TfBrandLogo(size: 38),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../models/app_models.dart';
 import '../../navigation/app_routes.dart';
+import '../../services/thermal_label_service.dart';
 import '../../state/app_state.dart';
 import '../../theme/tide_fold_theme.dart';
 import '../../widgets/tf_qr_and_map.dart';
@@ -518,24 +519,46 @@ class _ShopStaffIntakeQueueScreenState
                                   ),
                               ],
                             ),
-                            FilledButton(
-                              onPressed: item.actionDone
-                                  ? null
-                                  : () => state
-                                      .completeIntakeAction(item.orderId),
-                              style: FilledButton.styleFrom(
-                                backgroundColor:
-                                    item.orderId == '#TF-4088'
+                            Wrap(
+                              spacing: 6,
+                              runSpacing: 6,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                IconButton.outlined(
+                                  tooltip: 'Print 58mm thermal bag tag',
+                                  onPressed: () =>
+                                      ThermalLabelService.showBagTagPreviewDialog(
+                                    context,
+                                    orderId: item.orderId,
+                                    bagTag:
+                                        '${item.orderId.replaceAll('#', '')}-A',
+                                    customerName: item.customerName,
+                                    weightKg: item.weightKg,
+                                    station: item.station,
+                                    careNote: item.hasCareNote
+                                        ? 'Stain: $stainTag'
+                                        : item.stationNote,
+                                  ),
+                                  icon: const Icon(Icons.print_rounded, size: 18),
+                                ),
+                                FilledButton(
+                                  onPressed: item.actionDone
+                                      ? null
+                                      : () => state
+                                          .completeIntakeAction(item.orderId),
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: item.orderId == '#TF-4088'
                                         ? c.primary
                                         : c.surfaceContainerHigh,
-                                foregroundColor:
-                                    item.orderId == '#TF-4088'
+                                    foregroundColor: item.orderId == '#TF-4088'
                                         ? c.onPrimary
                                         : c.onSurface,
-                              ),
-                              child: Text(item.actionDone
-                                  ? item.doneCtaLabel
-                                  : item.ctaLabel),
+                                  ),
+                                  child: Text(item.actionDone
+                                      ? item.doneCtaLabel
+                                      : item.ctaLabel),
+                                ),
+                              ],
                             ),
                           ],
                         ),

@@ -47,7 +47,11 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Local backend runtime data & Kotlin cache
+# Local backend runtime data, Kotlin cache & release keystores
 backend/data.json
 android/.kotlin/
+android/key.properties
+*.jks
+*.keystore
+
 

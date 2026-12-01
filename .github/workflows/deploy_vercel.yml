@@ -1,0 +1,40 @@
+name: Deploy Tide & Fold to Vercel
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  deploy_vercel:
+    runs-on: ubuntu-latest
+    # Runs automatically once VERCEL_TOKEN is configured in GitHub Repo Secrets
+    if: ${{ secrets.VERCEL_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Flutter dependencies
+        run: flutter pub get
+
+      - name: Build Flutter Web release
+        run: |
+          flutter build web --release --no-wasm-dry-run \
+            --dart-define=BACKEND_MODE="${{ vars.BACKEND_MODE || 'local' }}" \
+            --dart-define=SUPABASE_URL="${{ secrets.SUPABASE_URL }}" \
+            --dart-define=SUPABASE_ANON_KEY="${{ secrets.SUPABASE_ANON_KEY }}" \
+            --dart-define=PAYMONGO_PUBLIC_KEY="${{ secrets.PAYMONGO_PUBLIC_KEY }}" \
+            --dart-define=DEMO_MODE="${{ vars.DEMO_MODE || 'true' }}"
+
+      - name: Deploy build/web to Vercel Production
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          cp scripts/vercel_static.json build/web/vercel.json
+          npx --yes vercel --prod --yes --token "$VERCEL_TOKEN" build/web

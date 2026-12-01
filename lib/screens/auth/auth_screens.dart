@@ -69,19 +69,7 @@ class _AppLaunchIntroScreenState extends State<AppLaunchIntroScreen> {
                     // Header
                     Row(
                       children: [
-                        Container(
-                          width: 36,
-                          height: 36,
-                          decoration: BoxDecoration(
-                            color: c.primary,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            Icons.local_laundry_service_rounded,
-                            color: c.onPrimary,
-                            size: 19,
-                          ),
-                        ),
+                        const TfBrandLogo(size: 36),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -114,16 +102,18 @@ class _AppLaunchIntroScreenState extends State<AppLaunchIntroScreen> {
                           ),
                           child: const Text('Skip'),
                         ),
-                        const SizedBox(width: 4),
-                        TfCircleIconButton(
-                          size: 34,
-                          icon: Icons.apps_rounded,
-                          tooltip: 'All 42 screens',
-                          onTap: () => TfNav.openHub(
-                            context,
-                            AppRoutes.appLaunchIntro,
+                        if (state.showRoleHub) ...[
+                          const SizedBox(width: 4),
+                          TfCircleIconButton(
+                            size: 34,
+                            icon: Icons.apps_rounded,
+                            tooltip: 'All 42 screens',
+                            onTap: () => TfNav.openHub(
+                              context,
+                              AppRoutes.appLaunchIntro,
+                            ),
                           ),
-                        ),
+                        ],
                         const SizedBox(width: 6),
                         TfCircleIconButton(
                           size: 34,
@@ -260,19 +250,7 @@ class _AppLaunchIntroScreenState extends State<AppLaunchIntroScreen> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Container(
-                          width: 84,
-                          height: 84,
-                          decoration: const BoxDecoration(
-                            color: Colors.white,
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.local_laundry_service_rounded,
-                            size: 42,
-                            color: Color(0xFF0077B6),
-                          ),
-                        ),
+                        const TfBrandLogo(size: 88, borderRadius: 24),
                         const SizedBox(height: 16),
                         Text(
                           'Tide & Fold',
@@ -382,19 +360,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       borderRadius: BorderRadius.circular(999),
                       child: Row(
                         children: [
-                          Container(
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              color: c.primary,
-                              shape: BoxShape.circle,
-                            ),
-                            child: Icon(
-                              Icons.water_drop_rounded,
-                              color: c.onPrimary,
-                              size: 20,
-                            ),
-                          ),
+                          const TfBrandLogo(size: 40),
                           const SizedBox(width: 10),
                           Text(
                             'Tide & Fold',
@@ -404,13 +370,15 @@ class _SignInScreenState extends State<SignInScreen> {
                       ),
                     ),
                     const Spacer(),
-                    TfCircleIconButton(
-                      size: 36,
-                      icon: Icons.apps_rounded,
-                      tooltip: 'Roles & all 42 screens',
-                      onTap: () => TfNav.openHub(context, AppRoutes.signIn),
-                    ),
-                    const SizedBox(width: 6),
+                    if (state.showRoleHub) ...[
+                      TfCircleIconButton(
+                        size: 36,
+                        icon: Icons.apps_rounded,
+                        tooltip: 'Roles & all 42 screens',
+                        onTap: () => TfNav.openHub(context, AppRoutes.signIn),
+                      ),
+                      const SizedBox(width: 6),
+                    ],
                     TfCircleIconButton(
                       size: 36,
                       icon: context.isDark
@@ -526,6 +494,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       TfPrimaryButton(
                         label: meta.cta,
                         onPressed: () {
+                          state.setAuthenticated(true);
                           if (_role == 'Staff') {
                             state.setPortalSessionRole('staff');
                           } else if (_role == 'Owner') {
@@ -556,8 +525,10 @@ class _SignInScreenState extends State<SignInScreen> {
                               label: 'Google',
                               icon: Icons.account_circle_outlined,
                               compact: true,
-                              onPressed: () =>
-                                  TfNav.go(context, AppRoutes.homeQuickOrder),
+                              onPressed: () {
+                                state.setAuthenticated(true);
+                                TfNav.go(context, AppRoutes.homeQuickOrder);
+                              },
                             ),
                           ),
                           const SizedBox(width: 10),

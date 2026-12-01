@@ -2,9 +2,11 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import '../models/app_models.dart';
 import '../navigation/app_routes.dart';
+import '../services/app_config.dart';
 import '../services/backend_config.dart';
 import '../services/backend_service.dart';
 import '../services/local_storage_service.dart';
+import '../services/payment_gateway_service.dart';
 
 class StaffMember {
   const StaffMember({
@@ -122,16 +124,31 @@ class AppState extends ChangeNotifier {
   AppState({
     LocalStorageService? storage,
     BackendService? backend,
+    PaymentGatewayService? paymentGateway,
     BackendConfig? initialBackendConfig,
   })  : _storage = storage ?? LocalStorageService(),
         _backend = backend ?? BackendService(),
+        paymentGateway = paymentGateway ?? PaymentGatewayService(),
         backendConfig = initialBackendConfig ?? BackendConfig.fromEnvironment();
 
   final LocalStorageService _storage;
   final BackendService _backend;
+  final PaymentGatewayService paymentGateway;
   BackendConfig backendConfig;
   String lastSyncStatus = 'Offline-first local persistence active';
   bool _hydrating = false;
+
+  /// Production security mode: hides Role Hub switcher and enforces GoRouter
+  /// auth & Owner-only RBAC redirects. Defaults to `!AppConfig.demoMode`.
+  bool productionRoleGuard = !AppConfig.demoMode;
+  bool isAuthenticated = true;
+  bool get showRoleHub => !productionRoleGuard;
+
+  List<String> liveAlerts = [
+    'Order #TF-4082 · Delivered to lobby concierge at 6:28 PM',
+    'Washer #04 · Delicate cycle finished — ready to unload',
+    'Driver Marcus R. · 6 stops left on Makati North Route #D-12',
+  ];
 
   // Real captured photo bytes (Camera / Gallery via ImagePicker)
   Uint8List? stainPhotoBytes;
@@ -1229,6 +1246,24 @@ class AppState extends ChangeNotifier {
     super.notifyListeners();
   }
 
+  void setProductionRoleGuard(bool enabled) {
+    productionRoleGuard = enabled;
+    lastSyncStatus = enabled
+        ? 'Production RBAC guard enabled (Role Hub hidden)'
+        : 'Demo Role Hub enabled';
+    notifyListeners();
+  }
+
+  void setAuthenticated(bool authed) {
+    isAuthenticated = authed;
+    notifyListeners();
+  }
+
+  void pushAlert(String message) {
+    liveAlerts = [message, ...liveAlerts].take(12).toList();
+    notifyListeners();
+  }
+
   Future<void> flushPersistence() => _storage.flush();
 
   @override
@@ -1246,6 +1281,7 @@ class AppState extends ChangeNotifier {
   @override
   void dispose() {
     _backend.dispose();
+    paymentGateway.dispose();
     super.dispose();
   }
 }

@@ -183,6 +183,24 @@ class _BackendSettingsSheetState extends State<_BackendSettingsSheet> {
                 ),
               ],
               const SizedBox(height: 14),
+              TfCard(
+                tonal: true,
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                child: SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: state.productionRoleGuard,
+                  title: Text(
+                    'Production Role Guard',
+                    style: context.tfText.titleSmall,
+                  ),
+                  subtitle: Text(
+                    'Hides demo Role Hub & blocks floor staff from Owner routes',
+                    style: context.tfText.bodySmall,
+                  ),
+                  onChanged: state.setProductionRoleGuard,
+                ),
+              ),
+              const SizedBox(height: 12),
               if (_statusMsg != null) ...[
                 TfCard(
                   tonal: true,

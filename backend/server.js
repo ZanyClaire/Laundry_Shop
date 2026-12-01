@@ -29,9 +29,11 @@ function loadData() {
         service: 'Wash & Fold · 8 kg',
         totalPhp: 360,
         paymentMethod: 'gcash',
+        paymentStatus: 'paid',
         stage: 'delivered',
       },
     ],
+    webhooks: [],
   };
 }
 
@@ -45,7 +47,7 @@ function sendJson(res, status, body) {
     'Content-Type': 'application/json',
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, Paymongo-Signature',
   });
   res.end(JSON.stringify(body));
 }
@@ -92,6 +94,30 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
+  if (req.method === 'POST' && url.pathname === '/api/otp/send') {
+    const body = await parseBody(req);
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    return sendJson(res, 200, {
+      ok: true,
+      channel: body.channel || 'phone',
+      target: body.target || '+63 917 555 0194',
+      provider: process.env.SEMAPHORE_API_KEY ? 'semaphore-sms' : 'sandbox-otp',
+      demoCode: process.env.NODE_ENV === 'production' ? undefined : code,
+    });
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/webhooks/payment') {
+    const body = await parseBody(req);
+    const orderId = body.orderId || body?.data?.attributes?.metadata?.orderId || '#TF-4082';
+    const ref = body.referenceId || body?.data?.id || 'pay_webhook';
+    db.orders = (db.orders || []).map((o) =>
+      o.id === orderId ? { ...o, paymentStatus: 'paid', paymentRef: ref } : o
+    );
+    db.webhooks = [{ orderId, ref, receivedAt: new Date().toISOString() }, ...(db.webhooks || [])].slice(0, 50);
+    saveData(db);
+    return sendJson(res, 200, { ok: true, orderId, paymentStatus: 'paid' });
+  }
+
   if (req.method === 'GET' && url.pathname === '/api/state') {
     return sendJson(res, 200, db.snapshot || {});
   }
@@ -111,12 +137,23 @@ const server = http.createServer(async (req, res) => {
     const body = await parseBody(req);
     const order = {
       id: body.id || `#TF-${4095 + (db.orders?.length || 0)}`,
+      paymentStatus: body.paymentMethod === 'cod' ? 'due_on_delivery' : 'paid',
       ...body,
       createdAt: new Date().toISOString(),
     };
     db.orders = [order, ...(db.orders || [])];
     saveData(db);
     return sendJson(res, 201, { ok: true, order });
+  }
+
+  if (req.method === 'PATCH' && url.pathname.startsWith('/api/orders/')) {
+    const orderId = decodeURIComponent(url.pathname.replace('/api/orders/', ''));
+    const body = await parseBody(req);
+    db.orders = (db.orders || []).map((o) =>
+      o.id === orderId ? { ...o, stage: body.stage || o.stage } : o
+    );
+    saveData(db);
+    return sendJson(res, 200, { ok: true, orderId, stage: body.stage });
   }
 
   return sendJson(res, 404, { ok: false, error: 'Route not found' });

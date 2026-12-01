@@ -1,5 +1,7 @@
 import 'dart:typed_data';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:latlong2/latlong.dart' hide Path;
 import 'package:material_ui/material_ui.dart';
 import 'package:qr/qr.dart';
 import '../theme/tide_fold_theme.dart';
@@ -128,38 +130,47 @@ class _QrCodePainter extends CustomPainter {
   bool shouldRepaint(covariant _QrCodePainter oldDelegate) => false;
 }
 
-/// Interactive Makati / BGC / Downtown Hub street map supporting:
-/// - Tappable delivery pin placement (Saved Addresses screen)
-/// - Live route polyline + moving driver stop markers (Driver Route & Tracker)
+/// Interactive Makati / BGC / Downtown Hub map powered by real OpenStreetMap
+/// (`flutter_map` + `latlong2`) with live Haversine distance calculation and
+/// automatic offline/test vector fallback so tests never require network I/O.
 class TfInteractiveMap extends StatefulWidget {
   const TfInteractiveMap({
     super.key,
-    this.height = 175,
+    this.height = 180,
     this.showRoute = false,
     this.allowPinDrop = false,
     this.pinLabel = '412 Elm St, Apt 4B',
     this.onPinMoved,
   });
 
+  /// Set to `false` in unit/widget tests to skip network OSM tile fetches.
+  static bool enableLiveOsmTiles = true;
+
   final double height;
   final bool showRoute;
   final bool allowPinDrop;
   final String pinLabel;
-  final ValueChanged<Offset>? onPinMoved;
+  final ValueChanged<LatLng>? onPinMoved;
 
   @override
   State<TfInteractiveMap> createState() => _TfInteractiveMapState();
 }
 
 class _TfInteractiveMapState extends State<TfInteractiveMap> {
-  Offset _pinFrac = const Offset(0.66, 0.42);
-  double _zoom = 1.0;
+  static const _hubLatLng = LatLng(14.5547, 121.0244); // Makati Downtown Hub
+  static const _bgcStop = LatLng(14.5515, 121.0498); // One Serendra BGC
+  final MapController _mapCtrl = MapController();
+  final Distance _distance = const Distance();
 
-  String get _coordsLabel {
-    final lat = (14.5547 + (0.5 - _pinFrac.dy) * 0.018).toStringAsFixed(4);
-    final lng = (121.0244 + (_pinFrac.dx - 0.5) * 0.022).toStringAsFixed(4);
-    return '$lat° N, $lng° E';
-  }
+  LatLng _pinLatLng = const LatLng(14.5579, 121.0298);
+  double _zoom = 14.2;
+  bool _useOsm = TfInteractiveMap.enableLiveOsmTiles;
+
+  double get _kmFromHub =>
+      _distance.as(LengthUnit.Kilometer, _hubLatLng, _pinLatLng);
+
+  String get _coordsLabel =>
+      '${_pinLatLng.latitude.toStringAsFixed(4)}° N, ${_pinLatLng.longitude.toStringAsFixed(4)}° E · ${_kmFromHub.toStringAsFixed(1)} km';
 
   @override
   Widget build(BuildContext context) {
@@ -173,156 +184,240 @@ class _TfInteractiveMapState extends State<TfInteractiveMap> {
           border: Border.all(color: c.outlineVariant.withValues(alpha: 0.5)),
           borderRadius: BorderRadius.circular(18),
         ),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return GestureDetector(
-              onTapUp: widget.allowPinDrop
-                  ? (details) {
-                      final dx = (details.localPosition.dx /
-                              constraints.maxWidth)
-                          .clamp(0.12, 0.88);
-                      final dy = (details.localPosition.dy /
-                              constraints.maxHeight)
-                          .clamp(0.16, 0.84);
-                      setState(() => _pinFrac = Offset(dx, dy));
-                      widget.onPinMoved?.call(_pinFrac);
-                    }
-                  : null,
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: CustomPaint(
-                      painter: _CityMapPainter(
-                        isDark: context.isDark,
-                        primary: c.oceanBlue,
-                        coral: c.brightCoral,
-                        success: c.success,
-                        showRoute: widget.showRoute,
-                        pinFrac: _pinFrac,
-                        zoom: _zoom,
-                      ),
-                    ),
+        child: Stack(
+          children: [
+            // Base offline-safe vector canvas underneath
+            Positioned.fill(
+              child: CustomPaint(
+                painter: _FallbackVectorMapPainter(
+                  isDark: context.isDark,
+                  primary: c.oceanBlue,
+                  success: c.success,
+                  showRoute: widget.showRoute,
+                ),
+              ),
+            ),
+            if (_useOsm)
+              Positioned.fill(
+                child: FlutterMap(
+                  mapController: _mapCtrl,
+                  options: MapOptions(
+                    initialCenter: _pinLatLng,
+                    initialZoom: _zoom,
+                    onTap: widget.allowPinDrop
+                        ? (_, point) {
+                            setState(() => _pinLatLng = point);
+                            widget.onPinMoved?.call(point);
+                          }
+                        : null,
                   ),
-                  // Top-left coords / legend badge
-                  Positioned(
-                    top: 10,
-                    left: 10,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: c.surfaceContainerLowest.withValues(alpha: 0.92),
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(
-                          color: c.outlineVariant.withValues(alpha: 0.6),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            widget.showRoute
-                                ? Icons.route_rounded
-                                : Icons.my_location_rounded,
-                            size: 13,
-                            color: c.primary,
-                          ),
-                          const SizedBox(width: 5),
-                          Text(
-                            widget.showRoute
-                                ? 'Live Route · Makati → BGC'
-                                : _coordsLabel,
-                            style: TideFoldTypography.mono(
-                              context,
-                              size: 11,
-                              color: c.onSurface,
-                            ),
+                  children: [
+                    TileLayer(
+                      urlTemplate:
+                          'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                      userAgentPackageName: 'com.tidefold.tide_fold',
+                    ),
+                    if (widget.showRoute)
+                      PolylineLayer(
+                        polylines: [
+                          Polyline(
+                            points: [_hubLatLng, _pinLatLng, _bgcStop],
+                            strokeWidth: 4,
+                            color: c.oceanBlue,
                           ),
                         ],
                       ),
-                    ),
-                  ),
-                  // Zoom controls
-                  Positioned(
-                    top: 10,
-                    right: 10,
-                    child: Column(
-                      children: [
-                        _MapMiniBtn(
-                          icon: Icons.add_rounded,
-                          onTap: () => setState(
-                            () => _zoom = (_zoom + 0.15).clamp(0.85, 1.45),
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        _MapMiniBtn(
-                          icon: Icons.remove_rounded,
-                          onTap: () => setState(
-                            () => _zoom = (_zoom - 0.15).clamp(0.85, 1.45),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  // Pin Marker
-                  Positioned(
-                    left: (_pinFrac.dx * constraints.maxWidth) - 18,
-                    top: (_pinFrac.dy * constraints.maxHeight) - 34,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 3,
-                          ),
-                          decoration: BoxDecoration(
-                            color: c.primary,
-                            borderRadius: BorderRadius.circular(999),
-                          ),
-                          child: Text(
-                            widget.pinLabel,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w700,
+                    MarkerLayer(
+                      markers: [
+                        if (widget.showRoute)
+                          Marker(
+                            point: _hubLatLng,
+                            width: 28,
+                            height: 28,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: c.success,
+                                shape: BoxShape.circle,
+                                border:
+                                    Border.all(color: Colors.white, width: 2.5),
+                              ),
+                              child: const Icon(
+                                Icons.storefront_rounded,
+                                size: 14,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
-                        ),
-                        Icon(
-                          Icons.location_on_rounded,
-                          size: 28,
-                          color: c.brightCoral,
+                        Marker(
+                          point: _pinLatLng,
+                          width: 140,
+                          height: 54,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: c.primary,
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                                child: Text(
+                                  widget.pinLabel,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                              Icon(
+                                Icons.location_on_rounded,
+                                size: 28,
+                                color: c.brightCoral,
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
-                  ),
-                  if (widget.allowPinDrop)
-                    Positioned(
-                      bottom: 8,
-                      left: 10,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 9,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color:
-                              c.surfaceContainerLowest.withValues(alpha: 0.9),
-                          borderRadius: BorderRadius.circular(999),
-                        ),
-                        child: Text(
-                          'Tap map to adjust delivery pin',
-                          style: context.tfText.labelSmall,
+                  ],
+                ),
+              )
+            else
+              Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: c.primary,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        widget.pinLabel,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
+                    Icon(
+                      Icons.location_on_rounded,
+                      size: 28,
+                      color: c.brightCoral,
+                    ),
+                  ],
+                ),
+              ),
+
+            // Top-left live GPS & distance pill
+            Positioned(
+              top: 10,
+              left: 10,
+              right: 52,
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: c.surfaceContainerLowest.withValues(alpha: 0.94),
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(
+                      color: c.outlineVariant.withValues(alpha: 0.6),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        widget.showRoute
+                            ? Icons.route_rounded
+                            : Icons.my_location_rounded,
+                        size: 13,
+                        color: c.primary,
+                      ),
+                      const SizedBox(width: 5),
+                      Flexible(
+                        child: Text(
+                          widget.showRoute
+                              ? 'Live OSM · Makati → BGC (${_kmFromHub.toStringAsFixed(1)} km)'
+                              : _coordsLabel,
+                          overflow: TextOverflow.ellipsis,
+                          style: TideFoldTypography.mono(
+                            context,
+                            size: 10.5,
+                            color: c.onSurface,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+
+            // Top-right Zoom + Map Layer toggle
+            Positioned(
+              top: 10,
+              right: 10,
+              child: Column(
+                children: [
+                  _MapMiniBtn(
+                    icon: Icons.add_rounded,
+                    onTap: () {
+                      setState(() => _zoom = (_zoom + 0.8).clamp(11.0, 17.5));
+                      if (_useOsm) _mapCtrl.move(_pinLatLng, _zoom);
+                    },
+                  ),
+                  const SizedBox(height: 4),
+                  _MapMiniBtn(
+                    icon: Icons.remove_rounded,
+                    onTap: () {
+                      setState(() => _zoom = (_zoom - 0.8).clamp(11.0, 17.5));
+                      if (_useOsm) _mapCtrl.move(_pinLatLng, _zoom);
+                    },
+                  ),
+                  const SizedBox(height: 4),
+                  _MapMiniBtn(
+                    icon: _useOsm ? Icons.layers_rounded : Icons.map_rounded,
+                    onTap: () => setState(() => _useOsm = !_useOsm),
+                  ),
                 ],
               ),
-            );
-          },
+            ),
+
+            if (widget.allowPinDrop)
+              Positioned(
+                bottom: 8,
+                left: 10,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 9,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: c.surfaceContainerLowest.withValues(alpha: 0.92),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    'Tap map to move pin · Free delivery within 3 km',
+                    style: context.tfText.labelSmall,
+                  ),
+                ),
+              ),
+          ],
         ),
       ),
     );
@@ -339,7 +434,7 @@ class _MapMiniBtn extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.tfColors;
     return Material(
-      color: c.surfaceContainerLowest.withValues(alpha: 0.92),
+      color: c.surfaceContainerLowest.withValues(alpha: 0.94),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(8),
         side: BorderSide(color: c.outlineVariant.withValues(alpha: 0.6)),
@@ -357,89 +452,52 @@ class _MapMiniBtn extends StatelessWidget {
   }
 }
 
-class _CityMapPainter extends CustomPainter {
-  _CityMapPainter({
+class _FallbackVectorMapPainter extends CustomPainter {
+  _FallbackVectorMapPainter({
     required this.isDark,
     required this.primary,
-    required this.coral,
     required this.success,
     required this.showRoute,
-    required this.pinFrac,
-    required this.zoom,
   });
 
   final bool isDark;
   final Color primary;
-  final Color coral;
   final Color success;
   final bool showRoute;
-  final Offset pinFrac;
-  final double zoom;
 
   @override
   void paint(Canvas canvas, Size size) {
     final bg = isDark ? const Color(0xFF071B30) : const Color(0xFFE6F2FF);
     canvas.drawRect(Offset.zero & size, Paint()..color = bg);
 
-    // Park & water blocks
-    final parkPaint = Paint()
-      ..color = isDark ? const Color(0xFF0D2B38) : const Color(0xFFD2EFEA);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(size.width * 0.08, size.height * 0.14, 70 * zoom, 42 * zoom),
-        const Radius.circular(10),
-      ),
-      parkPaint,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(size.width * 0.72, size.height * 0.65, 84 * zoom, 44 * zoom),
-        const Radius.circular(10),
-      ),
-      parkPaint,
-    );
-
-    // Road grid
-    final minorRoad = Paint()
+    final road = Paint()
       ..color = isDark
           ? const Color(0xFF17314D)
           : const Color(0xFFFFFFFF).withValues(alpha: 0.85)
-      ..strokeWidth = 3 * zoom;
-    final majorRoad = Paint()
-      ..color = isDark
-          ? const Color(0xFF224568)
-          : const Color(0xFFFFFFFF)
-      ..strokeWidth = 6 * zoom;
+      ..strokeWidth = 3;
 
-    for (double f = 0.18; f < 1; f += 0.22) {
+    for (double f = 0.2; f < 1; f += 0.22) {
       canvas.drawLine(
         Offset(0, size.height * f),
         Offset(size.width, size.height * f),
-        minorRoad,
+        road,
       );
       canvas.drawLine(
         Offset(size.width * f, 0),
         Offset(size.width * f, size.height),
-        minorRoad,
+        road,
       );
     }
-    canvas.drawLine(
-      Offset(0, size.height * 0.62),
-      Offset(size.width, size.height * 0.36),
-      majorRoad,
-    );
-
-    // Downtown Hub marker
-    final hub = Offset(size.width * 0.22, size.height * 0.64);
-    final dest = Offset(size.width * pinFrac.dx, size.height * pinFrac.dy);
 
     if (showRoute) {
-      final mid = Offset(size.width * 0.44, size.height * 0.52);
-      final stop3 = Offset(size.width * 0.84, size.height * 0.62);
       final path = Path()
-        ..moveTo(hub.dx, hub.dy)
-        ..quadraticBezierTo(mid.dx, mid.dy, dest.dx, dest.dy)
-        ..lineTo(stop3.dx, stop3.dy);
+        ..moveTo(size.width * 0.2, size.height * 0.68)
+        ..quadraticBezierTo(
+          size.width * 0.48,
+          size.height * 0.48,
+          size.width * 0.82,
+          size.height * 0.36,
+        );
       canvas.drawPath(
         path,
         Paint()
@@ -448,18 +506,15 @@ class _CityMapPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeCap = StrokeCap.round,
       );
-      // Hub dot & upcoming stop dot
-      canvas.drawCircle(hub, 7, Paint()..color = success);
-      canvas.drawCircle(hub, 3, Paint()..color = Colors.white);
-      canvas.drawCircle(stop3, 6, Paint()..color = primary);
-      canvas.drawCircle(stop3, 2.5, Paint()..color = Colors.white);
+      canvas.drawCircle(
+        Offset(size.width * 0.2, size.height * 0.68),
+        6,
+        Paint()..color = success,
+      );
     }
   }
 
   @override
-  bool shouldRepaint(covariant _CityMapPainter old) =>
-      old.isDark != isDark ||
-      old.pinFrac != pinFrac ||
-      old.zoom != zoom ||
-      old.showRoute != showRoute;
+  bool shouldRepaint(covariant _FallbackVectorMapPainter old) =>
+      old.isDark != isDark || old.showRoute != showRoute;
 }
