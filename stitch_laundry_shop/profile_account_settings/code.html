@@ -1,0 +1,486 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Account Settings — Tide &amp; Fold</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-blue': '#0077B6',
+        'bright-coral': '#FF6B6B',
+        'ice-blue': '#F0F8FF',
+        'charcoal': '#1E293B',
+        'success': '#0D9488',
+        'warning': '#D97706',
+        'light-primary': '#005D90',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0077B6',
+        'light-on-primary-container': '#F3F7FF',
+        'light-secondary': '#AE2F34',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B6B',
+        'light-on-secondary-container': '#6D0010',
+        'light-tertiary': '#864A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A95F00',
+        'light-on-tertiary-container': '#FFF6F1',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F0F8FF',
+        'light-on-background': '#1E293B',
+        'light-surface': '#F0F8FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#DCE3EE',
+        'light-on-surface-variant': '#404850',
+        'light-outline': '#707881',
+        'light-outline-variant': '#BFC7D1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#94CCFF',
+        'dark-primary': '#94CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#0077B6',
+        'dark-on-primary-container': '#F3F7FF',
+        'dark-secondary': '#FFB3B0',
+        'dark-on-secondary': '#68000F',
+        'dark-secondary-container': '#901822',
+        'dark-on-secondary-container': '#FF9E9B',
+        'dark-tertiary': '#FFB877',
+        'dark-on-tertiary': '#4B2700',
+        'dark-tertiary-container': '#A95F00',
+        'dark-on-tertiary-container': '#FFF6F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#404850',
+        'dark-on-surface-variant': '#BFC7D1',
+        'dark-outline': '#8A919B',
+        'dark-outline-variant': '#404850',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#006399',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'theme-switch': '300ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'theme-switch': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'theme-switch': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface transition-colors duration-theme-switch ease-theme-switch">
+  <div class="min-h-[884px] flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 px-gutter-md py-gutter-md transition-colors duration-theme-switch ease-theme-switch">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <a href="../mobile-home/HomeAndQuickBooking.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+            Profile &amp; Settings
+          </h1>
+        </div>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="profile-theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+          <span id="profile-theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Identity Block -->
+      <!-- COMPONENT: card-elevated -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-md shadow-sm transition-colors duration-theme-switch ease-theme-switch">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYhWdW6SrrKKWiLJqiI27DQg_13UJZ9JjRrGVlnTgBFKOFukQiQP-RP48lXY3p9mVmXoH1AU6O9zt0vVsxlajpYfSdPaDkX9dJ1oMxuKZBwf503fhhVjiIJki5CY2NHu-lCjy6clmnbeMxAHNlRoWqzujZTLL4xspUyDldj_Ahie2ErEHfBd4yi2ijUUvsbvnGjIhejxN7nX6j4Y1Vc7ffm8mrE5yNriulscvZOcZiyeTrpE8" alt="Maya Lin profile photo" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h2 class="font-body text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Maya Lin</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">maya.lin@tidefold.app</p>
+            <div class="flex items-center gap-gutter-xs">
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary">
+                <span class="font-body text-label-sm" data-design-text-token="label-sm">Tide+ Member</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-outlined -->
+        <a href="../mobile-edit-profile/EditCustomerProfile.html" data-component-id="button-outlined" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change shrink-0">
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Edit</span>
+        </a>
+      </section>
+
+      <!-- Plan & Orders -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs" data-design-text-token="label-sm">
+          Plan &amp; orders
+        </h2>
+        <div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40 transition-colors duration-theme-switch ease-theme-switch">
+          <a href="../mobile-history/OrderHistoryAndRebook.html" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">receipt_long</span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Order history</p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Past receipts &amp; 1-tap rebook</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-outline dark:text-dark-outline" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../mobile-plan/RecurringWeeklyPlan.html" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">event_repeat</span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Weekly plan</p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Every Tue · 6:00 PM · Active</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-outline dark:text-dark-outline" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Laundry Preferences -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs" data-design-text-token="label-sm">
+          Laundry preferences
+        </h2>
+        <div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40 transition-colors duration-theme-switch ease-theme-switch">
+          <button type="button" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">science</span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Detergent</p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Hypoallergenic unscented</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-outline dark:text-dark-outline" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">ac_unit</span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Wash temperature</p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Cold wash · Low tumble dry</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-outline dark:text-dark-outline" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Delivery & Payment -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs" data-design-text-token="label-sm">
+          Delivery &amp; payment
+        </h2>
+        <div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40 transition-colors duration-theme-switch ease-theme-switch">
+          <a href="../mobile-addresses/SavedAddresses.html" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">home_pin</span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Saved address</p>
+                <p id="profile-saved-address-sub" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">412 Elm St, Apt 4B · Concierge</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-outline dark:text-dark-outline" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <button type="button" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">account_balance_wallet</span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Payment method</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">GCash · Maya · COD</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-outline dark:text-dark-outline" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <a href="../mobile-bank/CustomerBankAccountSetup.html" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">account_balance</span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Bank account</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">BPI •••• 9203 · InstaPay</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-outline dark:text-dark-outline" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Notifications & Appearance -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs" data-design-text-token="label-sm">
+          App settings
+        </h2>
+        <div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40 transition-colors duration-theme-switch ease-theme-switch">
+          <div class="px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">contrast</span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Dark mode</p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Deep ocean navy surface</p>
+              </div>
+            </div>
+            <button id="settings-dark-switch" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-light-surface-variant dark:bg-dark-primary transition-colors duration-state-change">
+              <span id="settings-dark-thumb" class="pointer-events-none inline-block h-5 w-5 translate-x-0.5 translate-y-0.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-on-primary shadow-sm transition-transform duration-state-change"></span>
+            </button>
+          </div>
+
+          <div class="px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">notifications_active</span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Cycle &amp; driver alerts</p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Washer done &amp; ETA updates</p>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle cycle and driver alerts" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-light-primary dark:bg-dark-primary transition-colors duration-state-change">
+              <span class="pointer-events-none inline-block h-5 w-5 translate-x-5 translate-y-0.5 rounded-full bg-light-on-primary dark:bg-dark-on-primary shadow-sm"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Help & Support -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs" data-design-text-token="label-sm">
+          Help &amp; support
+        </h2>
+        <div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40 transition-colors duration-theme-switch ease-theme-switch">
+          <a href="../mobile-support/CustomerServiceSupport.html" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">support_agent</span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Customer service</p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Live chat &amp; voice call support</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-outline dark:text-dark-outline" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="tel:+63288421940" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">call</span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Call support hotline</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+63 2 8842 1940 · 7 AM–10 PM</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-outline dark:text-dark-outline" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Work & Shop Portals -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs" data-design-text-token="label-sm">
+          Work &amp; shop portals
+        </h2>
+        <div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40 transition-colors duration-theme-switch ease-theme-switch">
+          <a href="../driver-auth/DriverSignIn.html" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">local_shipping</span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Driver portal</p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Sign in or apply as a courier</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-outline dark:text-dark-outline" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../staff-auth/StaffSignIn.html" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">badge</span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Staff portal</p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Front-desk &amp; machine operations</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-outline dark:text-dark-outline" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../staff-auth/OwnerSignIn.html" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">storefront</span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Owner portal</p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Sales, team &amp; hub management</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-outline dark:text-dark-outline" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Destructive Actions (isolated at bottom) -->
+      <section class="pt-gutter-sm pb-gutter-lg flex flex-col items-center gap-gutter-sm">
+        <a href="../mobile-auth/SignIn.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Sign Out</span>
+        </a>
+
+        <button type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full text-light-error dark:text-dark-error hover:bg-light-error-container/40 dark:hover:bg-dark-error-container/40 transition-colors duration-state-change">
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Delete Account</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation (Shell parity with HomeAndQuickBooking, Me active) -->
+    <nav aria-label="App navigation" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-sm py-gutter-sm transition-colors duration-theme-switch ease-theme-switch">
+      <div class="grid grid-cols-5 items-center gap-gutter-xs">
+        <a href="../mobile-home/HomeAndQuickBooking.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../mobile-services/ServiceAndPricingSelector.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_laundry_service</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Services</span>
+        </a>
+        <a href="../mobile-track/ActiveOrderTracker.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">radar</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Track</span>
+        </a>
+        <a href="../mobile-schedule/PickupAndDeliveryScheduler.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Schedule</span>
+        </a>
+        <a href="UserProfileAndSettings.html" class="flex flex-col items-center gap-gutter-xs text-light-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Me</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var headerToggle = document.getElementById('profile-theme-toggle');
+      var headerIcon = document.getElementById('profile-theme-icon');
+      var switchBtn = document.getElementById('settings-dark-switch');
+      var switchThumb = document.getElementById('settings-dark-thumb');
+
+      function syncThemeUI(isDark) {
+        if (headerIcon) headerIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        if (switchBtn) switchBtn.setAttribute('aria-checked', isDark ? 'true' : 'false');
+        if (switchThumb) {
+          switchThumb.classList.toggle('translate-x-5', isDark);
+          switchThumb.classList.toggle('translate-x-0.5', !isDark);
+        }
+      }
+
+      function toggleTheme() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        syncThemeUI(isDark);
+      }
+
+      if (headerToggle) headerToggle.addEventListener('click', toggleTheme);
+      if (switchBtn) switchBtn.addEventListener('click', toggleTheme);
+
+      try {
+        var rawAddr = localStorage.getItem('tf_selected_address');
+        var subEl = document.getElementById('profile-saved-address-sub');
+        if (rawAddr && subEl) {
+          var parsedAddr = JSON.parse(rawAddr);
+          if (parsedAddr.line) {
+            subEl.textContent = parsedAddr.line + (parsedAddr.label ? ' · ' + parsedAddr.label : '');
+          }
+        }
+      } catch (err) {}
+    })();
+  </script>
+
+
+</body></html>

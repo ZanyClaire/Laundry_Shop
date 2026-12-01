@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Customer Profile — Tide &amp; Fold</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-blue': '#0077B6',
+        'bright-coral': '#FF6B6B',
+        'ice-blue': '#F0F8FF',
+        'charcoal': '#1E293B',
+        'success': '#0D9488',
+        'warning': '#D97706',
+        'light-primary': '#005D90',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0077B6',
+        'light-on-primary-container': '#F3F7FF',
+        'light-secondary': '#AE2F34',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B6B',
+        'light-on-secondary-container': '#6D0010',
+        'light-tertiary': '#864A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A95F00',
+        'light-on-tertiary-container': '#FFF6F1',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F0F8FF',
+        'light-on-background': '#1E293B',
+        'light-surface': '#F0F8FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#DCE3EE',
+        'light-on-surface-variant': '#404850',
+        'light-outline': '#707881',
+        'light-outline-variant': '#BFC7D1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#94CCFF',
+        'dark-primary': '#94CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#0077B6',
+        'dark-on-primary-container': '#F3F7FF',
+        'dark-secondary': '#FFB3B0',
+        'dark-on-secondary': '#68000F',
+        'dark-secondary-container': '#901822',
+        'dark-on-secondary-container': '#FF9E9B',
+        'dark-tertiary': '#FFB877',
+        'dark-on-tertiary': '#4B2700',
+        'dark-tertiary-container': '#A95F00',
+        'dark-on-tertiary-container': '#FFF6F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#404850',
+        'dark-on-surface-variant': '#BFC7D1',
+        'dark-outline': '#8A919B',
+        'dark-outline-variant': '#404850',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#006399',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'theme-switch': '300ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'theme-switch': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'theme-switch': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface transition-colors duration-theme-switch ease-theme-switch">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 px-gutter-md py-gutter-md transition-colors duration-theme-switch ease-theme-switch">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../mobile-profile/UserProfileAndSettings.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Profile &amp; Settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+            Edit Profile
+          </h1>
+        </div>
+
+        <button id="edit-cust-theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span id="edit-cust-theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Saved Confirmation Banner -->
+      <div id="cust-save-banner" class="hidden rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex items-center gap-gutter-sm shadow-sm">
+        <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+        <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+          Profile changes saved for Maya Lin.
+        </p>
+      </div>
+
+      <!-- Avatar Card -->
+      <section class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-md shadow-sm">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYhWdW6SrrKKWiLJqiI27DQg_13UJZ9JjRrGVlnTgBFKOFukQiQP-RP48lXY3p9mVmXoH1AU6O9zt0vVsxlajpYfSdPaDkX9dJ1oMxuKZBwf503fhhVjiIJki5CY2NHu-lCjy6clmnbeMxAHNlRoWqzujZTLL4xspUyDldj_Ahie2ErEHfBd4yi2ijUUvsbvnGjIhejxN7nX6j4Y1Vc7ffm8mrE5yNriulscvZOcZiyeTrpE8" alt="Maya Lin profile photo" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0">
+          <div class="min-w-0">
+            <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">Profile photo</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Shown to your rider at pickup</p>
+          </div>
+        </div>
+        <button id="cust-photo-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary font-body text-label-sm shrink-0" data-design-text-token="label-sm">
+          Change
+        </button>
+      </section>
+
+      <!-- Account Details Form -->
+      <form id="cust-profile-form" class="flex flex-col gap-gutter-md">
+        <div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-md shadow-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="cust-name" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Full name</label>
+            <input id="cust-name" type="text" value="Maya Lin" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="cust-email" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Email address</label>
+            <input id="cust-email" type="email" value="maya.lin@tidefold.app" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="cust-phone" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Mobile number</label>
+            <input id="cust-phone" type="tel" value="+63 917 555 0142" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="cust-address" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Default pickup address</label>
+            <input id="cust-address" type="text" value="412 Elm St, Apt 4B" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="cust-note" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Default care &amp; drop-off note</label>
+            <input id="cust-note" type="text" value="Hypoallergenic unscented · Leave with concierge" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+          </div>
+        </div>
+
+        <!-- Account Security -->
+        <a href="../mobile-auth/ForgotPassword.html" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">lock_reset</span>
+            <div>
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Password &amp; security</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Reset password via email or SMS</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-light-outline dark:text-dark-outline" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <!-- Save CTA -->
+        <button id="cust-save-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-ocean-blue transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span id="cust-save-label" class="font-body text-label-lg" data-design-text-token="label-lg">Save Changes</span>
+        </button>
+      </form>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('edit-cust-theme-toggle');
+      var icon = document.getElementById('edit-cust-theme-icon');
+      if (toggle && icon) {
+        toggle.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      var photoBtn = document.getElementById('cust-photo-btn');
+      if (photoBtn) {
+        photoBtn.addEventListener('click', function () {
+          photoBtn.textContent = 'Photo ready';
+        });
+      }
+
+      var form = document.getElementById('cust-profile-form');
+      var banner = document.getElementById('cust-save-banner');
+      var saveLabel = document.getElementById('cust-save-label');
+      if (form && banner && saveLabel) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          banner.classList.remove('hidden');
+          saveLabel.textContent = 'Changes Saved';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

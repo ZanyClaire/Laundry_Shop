@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Wallet Payment Confirmation — Tide &amp; Fold</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-blue': '#0077B6',
+        'bright-coral': '#FF6B6B',
+        'ice-blue': '#F0F8FF',
+        'charcoal': '#1E293B',
+        'success': '#0D9488',
+        'warning': '#D97706',
+        'light-primary': '#005D90',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0077B6',
+        'light-on-primary-container': '#F3F7FF',
+        'light-secondary': '#AE2F34',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B6B',
+        'light-on-secondary-container': '#6D0010',
+        'light-tertiary': '#864A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A95F00',
+        'light-on-tertiary-container': '#FFF6F1',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F0F8FF',
+        'light-on-background': '#1E293B',
+        'light-surface': '#F0F8FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#DCE3EE',
+        'light-on-surface-variant': '#404850',
+        'light-outline': '#707881',
+        'light-outline-variant': '#BFC7D1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#94CCFF',
+        'dark-primary': '#94CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#0077B6',
+        'dark-on-primary-container': '#F3F7FF',
+        'dark-secondary': '#FFB3B0',
+        'dark-on-secondary': '#68000F',
+        'dark-secondary-container': '#901822',
+        'dark-on-secondary-container': '#FF9E9B',
+        'dark-tertiary': '#FFB877',
+        'dark-on-tertiary': '#4B2700',
+        'dark-tertiary-container': '#A95F00',
+        'dark-on-tertiary-container': '#FFF6F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#404850',
+        'dark-on-surface-variant': '#BFC7D1',
+        'dark-outline': '#8A919B',
+        'dark-outline-variant': '#404850',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#006399',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'theme-switch': '300ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'theme-switch': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'theme-switch': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface transition-colors duration-theme-switch ease-theme-switch">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 px-gutter-md py-gutter-md transition-colors duration-theme-switch ease-theme-switch">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../mobile-checkout/CheckoutAndPayment.html" aria-label="Back to checkout" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <div>
+            <h1 id="pay-page-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Pay with GCash</h1>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">ORDER #TF-4082</p>
+          </div>
+        </div>
+
+        <button id="ewallet-theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface shrink-0">
+          <span id="ewallet-theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Payment Method Switcher -->
+      <div class="grid grid-cols-4 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container" role="tablist" aria-label="Payment method">
+        <button type="button" data-method="gcash" role="tab" aria-selected="true" class="pay-method-tab py-gutter-sm px-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm text-center" data-design-text-token="label-sm">GCash</button>
+        <button type="button" data-method="maya" role="tab" aria-selected="false" class="pay-method-tab py-gutter-sm px-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm text-center" data-design-text-token="label-sm">Maya</button>
+        <button type="button" data-method="bank" role="tab" aria-selected="false" class="pay-method-tab py-gutter-sm px-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm text-center" data-design-text-token="label-sm">Bank</button>
+        <button type="button" data-method="cod" role="tab" aria-selected="false" class="pay-method-tab py-gutter-sm px-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm text-center" data-design-text-token="label-sm">COD</button>
+      </div>
+
+      <!-- Payment Details Card -->
+      <!-- COMPONENT: card-elevated -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col items-center gap-gutter-md shadow-sm transition-colors duration-theme-switch ease-theme-switch">
+        <div class="text-center flex flex-col gap-gutter-xs">
+          <span id="pay-method-label" class="font-body text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Scan with GCash app</span>
+          <p class="font-headline text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="display-lg-mobile">₱360.00</p>
+        </div>
+
+        <!-- E-Wallet QR Panel (GCash / Maya) -->
+        <div id="panel-qr" class="p-gutter-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3AOkvISwqs6_ZjJay2KwzUPN44PBTxg5kTcNgbQ6APUczrvww05xnXXfskQWZxoRMsS9rKPRm_4T_jH-xO9G__YZe5oHgAgm2Mcd36cwWZJSfEPA67sX0zVr6-GLIiEBnlKnHM-h05n-oQAd4jx61r8D10gqG1Qd5RazLGEFR2LqGv5cvyu2cGbouOvPVTqV9snYxQV-6zI31lpSx7YgUoLjsaa77c-funptc0_XCKT401HE-" alt="E-wallet QR payment code for ₱360.00" class="w-48 h-48 object-cover rounded-md">
+        </div>
+
+        <!-- Bank Account Panel (InstaPay) -->
+        <div id="panel-bank" class="hidden w-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+              </span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">BPI · •••• 9203</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Maya Lin · Savings</p>
+              </div>
+            </div>
+            <a href="../mobile-bank/CustomerBankAccountSetup.html" class="font-body text-label-sm text-light-primary dark:text-dark-primary shrink-0" data-design-text-token="label-sm">Change</a>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">InstaPay fee</span>
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">₱0.00 · Instant</span>
+          </div>
+        </div>
+
+        <!-- Cash on Delivery Panel (COD) -->
+        <div id="panel-cod" class="hidden w-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-secondary dark:text-dark-secondary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+            </span>
+            <div>
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Pay driver on arrival</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Marcus R. · Route #D-12</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Collection window</span>
+            <span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">6:00 – 8:00 PM</span>
+          </div>
+        </div>
+
+        <div class="w-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex items-center justify-between">
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Reference</span>
+          <span id="pay-ref-code" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">TF-GC-908412</span>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <div class="flex flex-col gap-gutter-sm mt-auto">
+        <!-- COMPONENT: button-primary -->
+        <a id="pay-cta-link" href="../mobile-track/ActiveOrderTracker.html?method=gcash" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-ocean-blue transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span id="pay-cta-label" class="font-body text-label-lg" data-design-text-token="label-lg">Confirm ₱360.00 Payment</span>
+        </a>
+        <p id="pay-footer-note" class="text-center font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+          Instant confirmation · Powered by QR Ph
+        </p>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('ewallet-theme-toggle');
+      var icon = document.getElementById('ewallet-theme-icon');
+      if (toggle && icon) {
+        toggle.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      var methodConfig = {
+        gcash: {
+          title: 'Pay with GCash',
+          label: 'Scan with GCash app',
+          panel: 'qr',
+          ref: 'TF-GC-908412',
+          cta: 'Confirm ₱360.00 GCash Payment',
+          note: 'Instant confirmation · Powered by QR Ph'
+        },
+        maya: {
+          title: 'Pay with Maya',
+          label: 'Scan with Maya app',
+          panel: 'qr',
+          ref: 'TF-MY-908412',
+          cta: 'Confirm ₱360.00 Maya Payment',
+          note: 'Instant confirmation · Powered by QR Ph'
+        },
+        bank: {
+          title: 'Pay via Bank',
+          label: 'InstaPay bank transfer',
+          panel: 'bank',
+          ref: 'TF-BK-908412',
+          cta: 'Confirm ₱360.00 Bank Transfer',
+          note: '256-bit encrypted · Powered by InstaPay'
+        },
+        cod: {
+          title: 'Cash on Delivery',
+          label: 'Pay cash at your doorstep',
+          panel: 'cod',
+          ref: 'TF-COD-908412',
+          cta: 'Confirm ₱360.00 COD Order',
+          note: 'Exact change appreciated when rider arrives'
+        }
+      };
+
+      var pageTitle = document.getElementById('pay-page-title');
+      var methodLabel = document.getElementById('pay-method-label');
+      var refCode = document.getElementById('pay-ref-code');
+      var ctaLabel = document.getElementById('pay-cta-label');
+      var footerNote = document.getElementById('pay-footer-note');
+      var panelQr = document.getElementById('panel-qr');
+      var panelBank = document.getElementById('panel-bank');
+      var panelCod = document.getElementById('panel-cod');
+      var payCtaLink = document.getElementById('pay-cta-link');
+      var tabs = document.querySelectorAll('.pay-method-tab');
+
+      function setPaymentMethod(key) {
+        var cfg = methodConfig[key] || methodConfig.gcash;
+        if (pageTitle) pageTitle.textContent = cfg.title;
+        if (methodLabel) methodLabel.textContent = cfg.label;
+        if (refCode) refCode.textContent = cfg.ref;
+        if (ctaLabel) ctaLabel.textContent = cfg.cta;
+        if (footerNote) footerNote.textContent = cfg.note;
+        if (payCtaLink) payCtaLink.setAttribute('href', '../mobile-track/ActiveOrderTracker.html?method=' + key);
+
+        if (panelQr) panelQr.classList.toggle('hidden', cfg.panel !== 'qr');
+        if (panelBank) panelBank.classList.toggle('hidden', cfg.panel !== 'bank');
+        if (panelCod) panelCod.classList.toggle('hidden', cfg.panel !== 'cod');
+
+        tabs.forEach(function (tab) {
+          var active = tab.getAttribute('data-method') === key;
+          tab.setAttribute('aria-selected', String(active));
+          tab.classList.toggle('bg-light-primary', active);
+          tab.classList.toggle('dark:bg-dark-primary', active);
+          tab.classList.toggle('text-light-on-primary', active);
+          tab.classList.toggle('dark:text-dark-on-primary', active);
+          tab.classList.toggle('text-light-on-surface-variant', !active);
+          tab.classList.toggle('dark:text-dark-on-surface-variant', !active);
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setPaymentMethod(tab.getAttribute('data-method'));
+        });
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      var initialMethod = (params.get('method') || 'gcash').toLowerCase();
+      setPaymentMethod(methodConfig[initialMethod] ? initialMethod : 'gcash');
+    })();
+  </script>
+
+
+</body></html>

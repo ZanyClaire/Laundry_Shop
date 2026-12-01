@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Tide &amp; Fold</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-blue': '#0077B6',
+        'bright-coral': '#FF6B6B',
+        'ice-blue': '#F0F8FF',
+        'charcoal': '#1E293B',
+        'success': '#0D9488',
+        'warning': '#D97706',
+        'light-primary': '#005D90',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0077B6',
+        'light-on-primary-container': '#F3F7FF',
+        'light-secondary': '#AE2F34',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B6B',
+        'light-on-secondary-container': '#6D0010',
+        'light-tertiary': '#864A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A95F00',
+        'light-on-tertiary-container': '#FFF6F1',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F0F8FF',
+        'light-on-background': '#1E293B',
+        'light-surface': '#F0F8FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#DCE3EE',
+        'light-on-surface-variant': '#404850',
+        'light-outline': '#707881',
+        'light-outline-variant': '#BFC7D1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#94CCFF',
+        'dark-primary': '#94CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#0077B6',
+        'dark-on-primary-container': '#F3F7FF',
+        'dark-secondary': '#FFB3B0',
+        'dark-on-secondary': '#68000F',
+        'dark-secondary-container': '#901822',
+        'dark-on-secondary-container': '#FF9E9B',
+        'dark-tertiary': '#FFB877',
+        'dark-on-tertiary': '#4B2700',
+        'dark-tertiary-container': '#A95F00',
+        'dark-on-tertiary-container': '#FFF6F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#404850',
+        'dark-on-surface-variant': '#BFC7D1',
+        'dark-outline': '#8A919B',
+        'dark-outline-variant': '#404850',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#006399',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'theme-switch': '300ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'theme-switch': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'theme-switch': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface transition-colors duration-theme-switch ease-theme-switch">
+  <div class="min-h-[884px] flex flex-col justify-between px-gutter-md py-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Brand & Theme Toggle -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <a href="../mobile-intro/AppLaunchAndIntro.html" aria-label="View app launch intro" class="flex items-center gap-gutter-sm">
+        <span class="w-10 h-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">water_drop</span>
+        </span>
+        <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Tide &amp; Fold</span>
+      </a>
+
+      <!-- COMPONENT: button-icon -->
+      <button id="auth-theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+        <span id="auth-theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+      </button>
+    </header>
+
+    <!-- Centered Auth Card -->
+    <main class="my-auto py-gutter-lg">
+      <!-- COMPONENT: card-elevated -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-lg shadow-sm transition-colors duration-theme-switch ease-theme-switch">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg-mobile">
+            Welcome back
+          </h1>
+          <p id="auth-subtitle" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Sign in to book pickups or track your laundry.
+          </p>
+        </div>
+
+        <!-- Role Selector -->
+        <div class="grid grid-cols-4 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container" role="tablist" aria-label="Account role">
+          <button type="button" data-role="customer" class="role-tab px-gutter-xs py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm text-center" data-design-text-token="label-sm">Customer</button>
+          <button type="button" data-role="driver" class="role-tab px-gutter-xs py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm text-center" data-design-text-token="label-sm">Driver</button>
+          <button type="button" data-role="staff" class="role-tab px-gutter-xs py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm text-center" data-design-text-token="label-sm">Staff</button>
+          <button type="button" data-role="owner" class="role-tab px-gutter-xs py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm text-center" data-design-text-token="label-sm">Owner</button>
+        </div>
+
+        <form class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="auth-email" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Email</label>
+            <input id="auth-email" type="email" value="maya.lin@tidefold.app" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-ocean-blue focus:ring-ocean-blue">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="auth-password" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Password</label>
+              <a href="ForgotPassword.html" class="font-body text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Forgot password?</a>
+            </div>
+            <div class="relative">
+              <input id="auth-password" type="password" value="••••••••••••" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm pr-10 font-body text-body-md focus:border-ocean-blue focus:ring-ocean-blue">
+              <button id="password-reveal" type="button" aria-label="Show password" class="absolute inset-y-0 right-0 px-gutter-sm inline-flex items-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span id="password-reveal-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <a id="auth-signin-link" href="../mobile-home/HomeAndQuickBooking.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-ocean-blue transition-colors duration-state-change ease-state-change">
+            <span id="auth-signin-label" class="font-body text-label-lg" data-design-text-token="label-lg">Sign In</span>
+          </a>
+        </form>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex-1 h-px bg-light-outline-variant/50 dark:bg-dark-outline-variant/50"></div>
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">or continue with</span>
+          <div class="flex-1 h-px bg-light-outline-variant/50 dark:bg-dark-outline-variant/50"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../mobile-home/HomeAndQuickBooking.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_circle</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Google</span>
+          </a>
+
+          <a href="OtpVerification.html?context=signin" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Mobile OTP</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Sign Up Prompt -->
+    <footer class="text-center flex flex-col gap-gutter-xs">
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+        New to Tide &amp; Fold?
+        <a href="CreateAccount.html" class="font-body text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">Create account</a>
+      </p>
+      <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+        Courier?
+        <a href="../driver-register/DriverRegistration.html" class="font-body text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Apply as a driver</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('auth-theme-toggle');
+      var icon = document.getElementById('auth-theme-icon');
+      if (toggle && icon) {
+        toggle.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+      var revealBtn = document.getElementById('password-reveal');
+      var revealIcon = document.getElementById('password-reveal-icon');
+      var pwInput = document.getElementById('auth-password');
+      if (revealBtn && revealIcon && pwInput) {
+        revealBtn.addEventListener('click', function () {
+          var isHidden = pwInput.type === 'password';
+          pwInput.type = isHidden ? 'text' : 'password';
+          revealIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+          revealBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        });
+      }
+      var roleTabs = document.querySelectorAll('.role-tab');
+      var authEmail = document.getElementById('auth-email');
+      var authSubtitle = document.getElementById('auth-subtitle');
+      var authLink = document.getElementById('auth-signin-link');
+      var authLabel = document.getElementById('auth-signin-label');
+
+      var roles = {
+        customer: {
+          email: 'maya.lin@tidefold.app',
+          subtitle: 'Sign in to book pickups or track your laundry.',
+          href: '../mobile-home/HomeAndQuickBooking.html',
+          label: 'Sign In'
+        },
+        driver: {
+          email: 'marcus.driver@tidefold.app',
+          subtitle: 'Sign in to view your pickup & delivery route.',
+          href: '../driver-dispatch/DriverDispatchRoute.html',
+          label: 'Sign In as Driver'
+        },
+        staff: {
+          email: 'staff@tidefold.app',
+          subtitle: 'Sign in to manage hub intake & machine queues.',
+          href: '../staff-intake/ShopStaffIntakeQueue.html',
+          label: 'Sign In as Staff'
+        },
+        owner: {
+          email: 'owner@tidefold.app',
+          subtitle: 'Pre-registered owner sign-in for hub sales & fleet.',
+          href: '../staff-analytics/ShopOwnerRevenueSummary.html',
+          label: 'Sign In as Owner'
+        }
+      };
+
+      roleTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-role');
+          var cfg = roles[key] || roles.customer;
+          roleTabs.forEach(function (item) {
+            var active = item === tab;
+            item.classList.toggle('bg-light-primary', active);
+            item.classList.toggle('dark:bg-dark-primary', active);
+            item.classList.toggle('text-light-on-primary', active);
+            item.classList.toggle('dark:text-dark-on-primary', active);
+            item.classList.toggle('text-light-on-surface-variant', !active);
+            item.classList.toggle('dark:text-dark-on-surface-variant', !active);
+          });
+          if (authEmail) authEmail.value = cfg.email;
+          if (authSubtitle) authSubtitle.textContent = cfg.subtitle;
+          if (authLink) authLink.setAttribute('href', cfg.href);
+          if (authLabel) authLabel.textContent = cfg.label;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

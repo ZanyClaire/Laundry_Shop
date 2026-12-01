@@ -1,0 +1,432 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>In-Store Self-Service Kiosk — Tide &amp; Fold</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-blue': '#0077B6',
+        'bright-coral': '#FF6B6B',
+        'ice-blue': '#F0F8FF',
+        'charcoal': '#1E293B',
+        'success': '#0D9488',
+        'warning': '#D97706',
+        'light-primary': '#005D90',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0077B6',
+        'light-on-primary-container': '#F3F7FF',
+        'light-secondary': '#AE2F34',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B6B',
+        'light-on-secondary-container': '#6D0010',
+        'light-tertiary': '#864A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A95F00',
+        'light-on-tertiary-container': '#FFF6F1',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F0F8FF',
+        'light-on-background': '#1E293B',
+        'light-surface': '#F0F8FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#DCE3EE',
+        'light-on-surface-variant': '#404850',
+        'light-outline': '#707881',
+        'light-outline-variant': '#BFC7D1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#94CCFF',
+        'dark-primary': '#94CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#0077B6',
+        'dark-on-primary-container': '#F3F7FF',
+        'dark-secondary': '#FFB3B0',
+        'dark-on-secondary': '#68000F',
+        'dark-secondary-container': '#901822',
+        'dark-on-secondary-container': '#FF9E9B',
+        'dark-tertiary': '#FFB877',
+        'dark-on-tertiary': '#4B2700',
+        'dark-tertiary-container': '#A95F00',
+        'dark-on-tertiary-container': '#FFF6F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#404850',
+        'dark-on-surface-variant': '#BFC7D1',
+        'dark-outline': '#8A919B',
+        'dark-outline-variant': '#404850',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#006399',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'theme-switch': '300ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'theme-switch': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'theme-switch': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface transition-colors duration-theme-switch ease-theme-switch">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Kiosk Header -->
+    <header class="border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface dark:bg-dark-surface px-gutter-lg py-gutter-md transition-colors duration-theme-switch ease-theme-switch">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../staff-intake/ShopStaffIntakeQueue.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Staff Queue</span>
+          </a>
+          <span class="w-10 h-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_laundry_service</span>
+          </span>
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Tide &amp; Fold · Kiosk #02</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Tap an open machine to start a cycle</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">4 Washers · 2 Dryers Open</span>
+          </span>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="kiosk-theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span id="kiosk-theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Kiosk Grid -->
+    <main class="flex-1 p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Machine Selector Grid -->
+      <section class="md:col-span-7 flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 class="font-body text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Select a machine</h2>
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Filter machines">
+            <button type="button" data-kiosk-filter="all" role="tab" aria-selected="true" class="kiosk-filter-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm">All (6)</button>
+            <button type="button" data-kiosk-filter="open" role="tab" aria-selected="false" class="kiosk-filter-btn px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">Open (4)</button>
+            <button type="button" data-kiosk-filter="washer" role="tab" aria-selected="false" class="kiosk-filter-btn px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">Washers</button>
+            <button type="button" data-kiosk-filter="dryer" role="tab" aria-selected="false" class="kiosk-filter-btn px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">Dryers</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <div data-kiosk-tags="all washer" class="kiosk-machine-card rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-md">Washer #01</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">12m left</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">In Use</p>
+          </div>
+
+          <button type="button" data-kiosk-tags="all washer open" data-machine="Washer #02" data-capacity="9 kg" data-cycle="32-minute cycle · Door unlocked" data-price="₱120" class="kiosk-machine-card kiosk-machine-btn text-left rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-2 border-ocean-blue dark:border-dark-primary p-gutter-md flex flex-col gap-gutter-xs shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary" data-design-text-token="mono-md">Washer #02</span>
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">₱120</span>
+            </div>
+            <p class="kiosk-machine-status font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Selected · Open</p>
+          </button>
+
+          <button type="button" data-kiosk-tags="all washer open" data-machine="Washer #03" data-capacity="9 kg" data-cycle="32-minute cycle · Door unlocked" data-price="₱120" class="kiosk-machine-card kiosk-machine-btn text-left rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">Washer #03</span>
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">₱120</span>
+            </div>
+            <p class="kiosk-machine-status font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Available · 9 kg</p>
+          </button>
+
+          <div data-kiosk-tags="all washer" class="kiosk-machine-card rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-md">Washer #04</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">24m left</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">In Use</p>
+          </div>
+
+          <button type="button" data-kiosk-tags="all dryer open" data-machine="Dryer #05" data-capacity="12 kg" data-cycle="40-minute dry · Door unlocked" data-price="₱90" class="kiosk-machine-card kiosk-machine-btn text-left rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">Dryer #05</span>
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">₱90</span>
+            </div>
+            <p class="kiosk-machine-status font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Available · 40 min</p>
+          </button>
+
+          <button type="button" data-kiosk-tags="all dryer open" data-machine="Dryer #06" data-capacity="12 kg" data-cycle="40-minute dry · Door unlocked" data-price="₱90" class="kiosk-machine-card kiosk-machine-btn text-left rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">Dryer #06</span>
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">₱90</span>
+            </div>
+            <p class="kiosk-machine-status font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Available · 40 min</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- Selected Cycle & Pay Panel -->
+      <section class="md:col-span-5 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-lg shadow-sm transition-colors duration-theme-switch ease-theme-switch">
+        <div>
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">SELECTED MACHINE</span>
+          <h2 id="kiosk-selected-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mt-gutter-xs" data-design-text-token="headline-md">Washer #02 · 9 kg</h2>
+          <p id="kiosk-selected-cycle" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">32-minute cycle · Door unlocked</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Wash temperature</span>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" class="kiosk-temp-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm">Cold</button>
+            <button type="button" class="kiosk-temp-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">Warm</button>
+            <button type="button" class="kiosk-temp-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">Heavy</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Walk-in payment</span>
+          <div class="grid grid-cols-3 gap-gutter-xs" role="tablist" aria-label="Walk-in payment method">
+            <button type="button" data-kiosk-pay="qr" role="tab" aria-selected="true" class="kiosk-pay-btn py-gutter-xs px-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm">QR Ph</button>
+            <button type="button" data-kiosk-pay="cash" role="tab" aria-selected="false" class="kiosk-pay-btn py-gutter-xs px-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">Cash</button>
+            <button type="button" data-kiosk-pay="card" role="tab" aria-selected="false" class="kiosk-pay-btn py-gutter-xs px-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">Card</button>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p id="kiosk-pay-title" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Scan QR Ph</p>
+            <p id="kiosk-pay-sub" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">GCash, Maya · No login</p>
+          </div>
+          <span id="kiosk-pay-icon" class="material-symbols-outlined text-headline-lg text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">qr_code_2</span>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button id="kiosk-start-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-ocean-blue transition-colors duration-state-change ease-state-change">
+          <span id="kiosk-start-label" class="font-body text-label-lg" data-design-text-token="label-lg">Start Washer #02 · ₱120</span>
+        </button>
+
+        <!-- Walk-in Ticket Confirmation -->
+        <div id="kiosk-ticket-card" class="hidden rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-success text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Walk-in ticket #WK-104</span>
+            </div>
+            <span id="kiosk-ticket-method" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">QR Ph</span>
+          </div>
+          <p id="kiosk-ticket-detail" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+            Washer #02 unlocked · Door locks after loading
+          </p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('kiosk-theme-toggle');
+      var icon = document.getElementById('kiosk-theme-icon');
+      if (toggle && icon) {
+        toggle.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      var selectedTitle = document.getElementById('kiosk-selected-title');
+      var selectedCycle = document.getElementById('kiosk-selected-cycle');
+      var startBtn = document.getElementById('kiosk-start-btn');
+      var startLabel = document.getElementById('kiosk-start-label');
+      var ticketCard = document.getElementById('kiosk-ticket-card');
+      var ticketMethod = document.getElementById('kiosk-ticket-method');
+      var ticketDetail = document.getElementById('kiosk-ticket-detail');
+      var currentMachine = 'Washer #02';
+      var currentPrice = '₱120';
+      var currentPay = 'qr';
+
+      var machineBtns = document.querySelectorAll('.kiosk-machine-btn');
+      var selectedMachineClass = 'kiosk-machine-btn text-left rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-2 border-ocean-blue dark:border-dark-primary p-gutter-md flex flex-col gap-gutter-xs shadow-sm';
+      var idleMachineClass = 'kiosk-machine-btn text-left rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-xs';
+
+      machineBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          machineBtns.forEach(function (b) {
+            b.className = idleMachineClass;
+            var st = b.querySelector('.kiosk-machine-status');
+            if (st) st.textContent = 'Available · ' + b.getAttribute('data-capacity');
+          });
+          btn.className = selectedMachineClass;
+          var activeSt = btn.querySelector('.kiosk-machine-status');
+          if (activeSt) activeSt.textContent = 'Selected · Open';
+
+          currentMachine = btn.getAttribute('data-machine');
+          currentPrice = btn.getAttribute('data-price');
+          if (selectedTitle) selectedTitle.textContent = currentMachine + ' · ' + btn.getAttribute('data-capacity');
+          if (selectedCycle) selectedCycle.textContent = btn.getAttribute('data-cycle');
+          if (startLabel) startLabel.textContent = 'Start ' + currentMachine + ' · ' + currentPrice;
+          if (ticketCard) ticketCard.classList.add('hidden');
+        });
+      });
+
+      var tempBtns = document.querySelectorAll('.kiosk-temp-btn');
+      var activeTempClass = 'kiosk-temp-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm';
+      var idleTempClass = 'kiosk-temp-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm';
+
+      tempBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tempBtns.forEach(function (b) { b.className = idleTempClass; });
+          btn.className = activeTempClass;
+        });
+      });
+
+      var payConfig = {
+        qr: { label: 'QR Ph', title: 'Scan QR Ph', sub: 'GCash or Maya · No app login', icon: 'qr_code_2' },
+        cash: { label: 'Cash', title: 'Pay Cash', sub: 'Counter or coin-bill slot', icon: 'payments' },
+        card: { label: 'Card', title: 'Tap Card', sub: 'Debit, credit, or NFC', icon: 'contactless' }
+      };
+      var payBtns = document.querySelectorAll('.kiosk-pay-btn');
+      var payTitle = document.getElementById('kiosk-pay-title');
+      var paySub = document.getElementById('kiosk-pay-sub');
+      var payIcon = document.getElementById('kiosk-pay-icon');
+      var activePayClass = 'kiosk-pay-btn py-gutter-xs px-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm';
+      var idlePayClass = 'kiosk-pay-btn py-gutter-xs px-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm';
+
+      payBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentPay = btn.getAttribute('data-kiosk-pay') || 'qr';
+          var cfg = payConfig[currentPay] || payConfig.qr;
+          payBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.className = active ? activePayClass : idlePayClass;
+          });
+          if (payTitle) payTitle.textContent = cfg.title;
+          if (paySub) paySub.textContent = cfg.sub;
+          if (payIcon) payIcon.textContent = cfg.icon;
+        });
+      });
+
+      if (startBtn && startLabel) {
+        startBtn.addEventListener('click', function () {
+          var cfg = payConfig[currentPay] || payConfig.qr;
+          if (selectedCycle) selectedCycle.textContent = 'Cycle started · Door locked';
+          startLabel.textContent = currentMachine + ' Running · ' + currentPrice;
+          if (ticketMethod) ticketMethod.textContent = cfg.label;
+          if (ticketDetail) {
+            ticketDetail.textContent = currentPay === 'cash'
+              ? currentMachine + ' queued · Show #WK-104 at counter'
+              : currentMachine + ' unlocked · Receipt #WK-104';
+          }
+          if (ticketCard) ticketCard.classList.remove('hidden');
+        });
+      }
+
+      var filterBtns = document.querySelectorAll('.kiosk-filter-btn');
+      var machineCards = document.querySelectorAll('.kiosk-machine-card');
+      var activeFilterClass = 'kiosk-filter-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm';
+      var idleFilterClass = 'kiosk-filter-btn px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm';
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-kiosk-filter') || 'all';
+          filterBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.className = active ? activeFilterClass : idleFilterClass;
+          });
+          machineCards.forEach(function (card) {
+            var tags = (card.getAttribute('data-kiosk-tags') || '').split(' ');
+            card.classList.toggle('hidden', target !== 'all' && tags.indexOf(target) === -1);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

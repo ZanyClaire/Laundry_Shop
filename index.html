@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tide &amp; Fold — Stitch Screen Explorer (42 Screens)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F0F8FF;
+      --surface: #FFFFFF;
+      --surface-low: #EFF4FF;
+      --surface-mid: #E5EEFF;
+      --text: #1E293B;
+      --muted: #404850;
+      --border: #CBD5E1;
+      --primary: #005D90;
+      --primary-brand: #0077B6;
+      --coral: #FF6B6B;
+      --success: #0D9488;
+      --canvas-bg: #DCE9FF;
+      --shadow: 0 12px 32px rgba(3, 20, 39, 0.12);
+    }
+    html.dark {
+      --bg: #031427;
+      --surface: #0B1C30;
+      --surface-low: #102034;
+      --surface-mid: #1B2B3F;
+      --text: #D3E4FE;
+      --muted: #94A3B8;
+      --border: #26364A;
+      --primary: #94CCFF;
+      --primary-brand: #0077B6;
+      --coral: #FF6B6B;
+      --success: #2DD4BF;
+      --canvas-bg: #000F21;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background-color 250ms ease, color 250ms ease;
+    }
+    .app {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      min-height: 0;
+      overflow: hidden;
+    }
+    .brand {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0077B6, #005D90);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      font-family: 'Alata', sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .controls {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .search-wrap {
+      position: relative;
+    }
+    .search-wrap .material-symbols-outlined {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search {
+      width: 100%;
+      padding: 8px 10px 8px 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-low);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .search:focus {
+      border-color: var(--primary-brand);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-low);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .chip:hover {
+      border-color: var(--primary-brand);
+      color: var(--text);
+    }
+    .chip.active {
+      background: var(--primary-brand);
+      border-color: var(--primary-brand);
+      color: #FFFFFF;
+    }
+    .screen-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 10px 16px;
+    }
+    .group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 12px 8px 6px;
+    }
+    .screen-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--text);
+      font-family: inherit;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .screen-btn:hover {
+      background: var(--surface-low);
+    }
+    .screen-btn.active {
+      background: var(--surface-mid);
+      border-color: var(--primary-brand);
+    }
+    .screen-btn .name {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .screen-btn .slug {
+      font-family: 'Source Code Pro', monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge-mobile {
+      background: rgba(0, 119, 182, 0.14);
+      color: var(--primary);
+    }
+    .badge-desktop {
+      background: rgba(255, 107, 107, 0.18);
+      color: #AE2F34;
+    }
+    html.dark .badge-desktop {
+      color: #FFB3B0;
+    }
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      background: var(--canvas-bg);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .current-title {
+      font-family: 'Alata', sans-serif;
+      font-size: 17px;
+      font-weight: 400;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .counter {
+      font-family: 'Source Code Pro', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-low);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .seg {
+      display: inline-flex;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg button, .icon-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 140ms ease;
+    }
+    .seg button.active {
+      background: var(--primary-brand);
+      color: #fff;
+    }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-low);
+      text-decoration: none;
+    }
+    .icon-btn:hover {
+      border-color: var(--primary-brand);
+    }
+    .icon-btn .material-symbols-outlined,
+    .seg .material-symbols-outlined {
+      font-size: 16px;
+    }
+    .stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+    }
+    .frame-shell {
+      background: #FFFFFF;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: width 220ms ease, height 220ms ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .frame-shell.mobile {
+      width: 390px;
+      height: 844px;
+      border-radius: 32px;
+      border: 6px solid #1E293B;
+    }
+    html.dark .frame-shell.mobile {
+      border-color: #2A3A4F;
+    }
+    .frame-shell.tablet {
+      width: 820px;
+      height: 920px;
+      border-radius: 22px;
+    }
+    .frame-shell.desktop {
+      width: 100%;
+      max-width: 1360px;
+      height: calc(100vh - 102px);
+      min-height: 700px;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #F0F8FF;
+    }
+    .mobile-menu-btn {
+      display: none;
+    }
+    @media (max-width: 860px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 300px;
+        z-index: 50;
+        transform: translateX(-100%);
+        transition: transform 220ms ease;
+        box-shadow: var(--shadow);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .stage {
+        padding: 10px;
+      }
+      .frame-shell.mobile,
+      .frame-shell.tablet,
+      .frame-shell.desktop {
+        width: 100%;
+        border-width: 1px;
+        border-radius: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-left">
+          <div class="logo">
+            <span class="material-symbols-outlined">local_laundry_service</span>
+          </div>
+          <div>
+            <h1>Tide &amp; Fold</h1>
+            <p>42 Stitch UI Screens</p>
+          </div>
+        </div>
+        <button class="icon-btn mobile-menu-btn" id="closeSidebarBtn" title="Close menu">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="controls">
+        <div class="search-wrap">
+          <span class="material-symbols-outlined">search</span>
+          <input id="searchInput" class="search" type="search" placeholder="Search 42 screens..." />
+        </div>
+        <div class="chips" id="categoryChips"></div>
+      </div>
+
+      <nav class="screen-list" id="screenList"></nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" title="Screens">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <span class="counter" id="screenCounter">1 / 42</span>
+          <h2 class="current-title" id="currentTitle">Home &amp; Quick Order Booking</h2>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="seg" role="group" aria-label="Viewport size">
+            <button data-vp="auto" class="active" title="Match screen default">Auto</button>
+            <button data-vp="mobile" title="Mobile 390px"><span class="material-symbols-outlined">smartphone</span></button>
+            <button data-vp="tablet" title="Tablet 820px"><span class="material-symbols-outlined">tablet</span></button>
+            <button data-vp="desktop" title="Desktop full"><span class="material-symbols-outlined">desktop_windows</span></button>
+          </div>
+
+          <button class="icon-btn" id="themeToggle" title="Toggle light/dark mode">
+            <span class="material-symbols-outlined" id="themeIcon">dark_mode</span>
+            <span id="themeLabel">Dark</span>
+          </button>
+
+          <button class="icon-btn" id="prevBtn" title="Previous screen (Left arrow)">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <button class="icon-btn" id="nextBtn" title="Next screen (Right arrow)">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+
+          <a class="icon-btn" id="openRawLink" href="#" target="_blank" rel="noopener" title="Open standalone HTML">
+            <span class="material-symbols-outlined">open_in_new</span>
+            <span>Open</span>
+          </a>
+        </div>
+      </header>
+
+      <section class="stage">
+        <div class="frame-shell mobile" id="frameShell">
+          <iframe id="previewFrame" title="Stitch Screen Preview"></iframe>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const SCREENS = [
+      // Customer — Booking & Orders
+      { id: 'home_quick_order_booking', title: 'Home & Quick Order Booking', group: 'Customer Booking', defaultVp: 'mobile' },
+      { id: 'service_pricing_selector', title: 'Service & Pricing Selector', group: 'Customer Booking', defaultVp: 'mobile' },
+      { id: 'pickup_delivery_scheduler', title: 'Pickup & Delivery Scheduler', group: 'Customer Booking', defaultVp: 'mobile' },
+      { id: 'garment_care_stain_notes', title: 'Garment Care & Stain Notes', group: 'Customer Booking', defaultVp: 'mobile' },
+      { id: 'checkout_payment', title: 'Checkout & Payment', group: 'Customer Booking', defaultVp: 'mobile' },
+      { id: 'e_wallet_payment_confirmation', title: 'E-Wallet Payment Confirmation', group: 'Customer Booking', defaultVp: 'mobile' },
+      { id: 'active_order_tracker', title: 'Active Order Tracker', group: 'Customer Booking', defaultVp: 'mobile' },
+      { id: 'order_history_quick_rebook', title: 'Order History & Quick Rebook', group: 'Customer Booking', defaultVp: 'mobile' },
+      { id: 'recurring_weekly_plan', title: 'Recurring Weekly Plan', group: 'Customer Booking', defaultVp: 'mobile' },
+      { id: 'order_rating_driver_tip', title: 'Order Rating & Driver Tip', group: 'Customer Booking', defaultVp: 'mobile' },
+      { id: 'promo_vouchers_referrals', title: 'Promo Vouchers & Referrals', group: 'Customer Booking', defaultVp: 'mobile' },
+
+      // Auth & Onboarding
+      { id: 'app_launch_intro_walkthrough', title: 'App Launch & Intro Walkthrough', group: 'Auth & Onboarding', defaultVp: 'mobile' },
+      { id: 'sign_in', title: 'Sign In', group: 'Auth & Onboarding', defaultVp: 'mobile' },
+      { id: 'create_account', title: 'Create Account', group: 'Auth & Onboarding', defaultVp: 'mobile' },
+      { id: 'otp_verification', title: 'OTP Verification', group: 'Auth & Onboarding', defaultVp: 'mobile' },
+      { id: 'forgot_password_email_reset', title: 'Forgot Password & Email Reset', group: 'Auth & Onboarding', defaultVp: 'mobile' },
+
+      // Customer — Account & Support
+      { id: 'profile_account_settings', title: 'Profile & Account Settings', group: 'Customer Account', defaultVp: 'mobile' },
+      { id: 'edit_customer_profile', title: 'Edit Customer Profile', group: 'Customer Account', defaultVp: 'mobile' },
+      { id: 'saved_addresses_delivery_pin', title: 'Saved Addresses & Delivery Pin', group: 'Customer Account', defaultVp: 'mobile' },
+      { id: 'customer_bank_account_setup', title: 'Customer Bank Account Setup', group: 'Customer Account', defaultVp: 'mobile' },
+      { id: 'driver_customer_chat', title: 'Driver–Customer Chat', group: 'Customer Account', defaultVp: 'mobile' },
+      { id: 'customer_service_chat_call', title: 'Customer Service — Chat & Call', group: 'Customer Account', defaultVp: 'mobile' },
+
+      // Driver App
+      { id: 'driver_sign_in', title: 'Driver Sign In', group: 'Driver App', defaultVp: 'mobile' },
+      { id: 'driver_registration_onboarding', title: 'Driver Registration & Onboarding', group: 'Driver App', defaultVp: 'mobile' },
+      { id: 'driver_dispatch_route', title: 'Driver Dispatch & Route', group: 'Driver App', defaultVp: 'mobile' },
+      { id: 'driver_scan_bag', title: 'Driver Scan Bag', group: 'Driver App', defaultVp: 'mobile' },
+      { id: 'driver_customer_chat_driver_view', title: 'Driver–Customer Chat (Driver View)', group: 'Driver App', defaultVp: 'mobile' },
+      { id: 'driver_dispatch_support_incident', title: 'Driver Dispatch Support & Incident', group: 'Driver App', defaultVp: 'mobile' },
+      { id: 'driver_earnings', title: 'Driver Earnings', group: 'Driver App', defaultVp: 'mobile' },
+      { id: 'driver_shift_summary', title: 'Driver Shift Summary', group: 'Driver App', defaultVp: 'mobile' },
+      { id: 'driver_profile_about', title: 'Driver Profile & About', group: 'Driver App', defaultVp: 'mobile' },
+      { id: 'edit_driver_profile', title: 'Edit Driver Profile', group: 'Driver App', defaultVp: 'mobile' },
+      { id: 'driver_bank_account_setup', title: 'Driver Bank Account Setup', group: 'Driver App', defaultVp: 'mobile' },
+
+      // Shop Staff & In-Store
+      { id: 'shop_staff_sign_in', title: 'Shop Staff Sign In', group: 'Shop Staff & Kiosk', defaultVp: 'desktop' },
+      { id: 'shop_staff_intake_queue', title: 'Shop Staff Intake Queue', group: 'Shop Staff & Kiosk', defaultVp: 'desktop' },
+      { id: 'in_store_self_service_kiosk', title: 'In-Store Self-Service Kiosk', group: 'Shop Staff & Kiosk', defaultVp: 'desktop' },
+      { id: 'live_washer_dryer_board', title: 'Live Washer & Dryer Board', group: 'Shop Staff & Kiosk', defaultVp: 'desktop' },
+
+      // Shop Owner & Web
+      { id: 'tide_fold_web_app_download', title: 'Tide & Fold — Web & App Download', group: 'Owner & Web', defaultVp: 'desktop' },
+      { id: 'shop_owner_sign_in', title: 'Shop Owner Sign In', group: 'Owner & Web', defaultVp: 'desktop' },
+      { id: 'shop_owner_revenue_ops_summary', title: 'Shop Owner Revenue & Ops Summary', group: 'Owner & Web', defaultVp: 'desktop' },
+      { id: 'owner_driver_customer_monitor', title: 'Owner Driver & Customer Monitor', group: 'Owner & Web', defaultVp: 'desktop' },
+      { id: 'staff_owner_account_settings', title: 'Staff & Owner Account Settings', group: 'Owner & Web', defaultVp: 'desktop' }
+    ];
+
+    const GROUPS = ['All', ...new Set(SCREENS.map(s => s.group))];
+
+    let activeGroup = 'All';
+    let searchQuery = '';
+    let viewportMode = 'auto';
+    let isDark = false;
+    let currentScreenId = location.hash.replace('#', '') || SCREENS[0].id;
+    if (!SCREENS.some(s => s.id === currentScreenId)) currentScreenId = SCREENS[0].id;
+
+    const categoryChips = document.getElementById('categoryChips');
+    const screenList = document.getElementById('screenList');
+    const searchInput = document.getElementById('searchInput');
+    const previewFrame = document.getElementById('previewFrame');
+    const frameShell = document.getElementById('frameShell');
+    const currentTitle = document.getElementById('currentTitle');
+    const screenCounter = document.getElementById('screenCounter');
+    const openRawLink = document.getElementById('openRawLink');
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    const sidebar = document.getElementById('sidebar');
+
+    function getFilteredScreens() {
+      const q = searchQuery.trim().toLowerCase();
+      return SCREENS.filter(s => {
+        const matchGroup = activeGroup === 'All' || s.group === activeGroup;
+        const matchQuery = !q || s.title.toLowerCase().includes(q) || s.id.toLowerCase().includes(q) || s.group.toLowerCase().includes(q);
+        return matchGroup && matchQuery;
+      });
+    }
+
+    function renderChips() {
+      categoryChips.innerHTML = GROUPS.map(g => {
+        const count = g === 'All' ? SCREENS.length : SCREENS.filter(s => s.group === g).length;
+        return `<button class="chip ${activeGroup === g ? 'active' : ''}" data-group="${g}">${g} (${count})</button>`;
+      }).join('');
+      categoryChips.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeGroup = btn.dataset.group;
+          renderChips();
+          renderList();
+        });
+      });
+    }
+
+    function renderList() {
+      const filtered = getFilteredScreens();
+      if (!filtered.length) {
+        screenList.innerHTML = `<div style="padding:18px;font-size:13px;color:var(--muted);">No screens match "${searchQuery}".</div>`;
+        return;
+      }
+      const grouped = new Map();
+      for (const s of filtered) {
+        if (!grouped.has(s.group)) grouped.set(s.group, []);
+        grouped.get(s.group).push(s);
+      }
+      let html = '';
+      for (const [group, items] of grouped) {
+        html += `<div class="group-title">${group} (${items.length})</div>`;
+        for (const s of items) {
+          const active = s.id === currentScreenId ? 'active' : '';
+          const badgeClass = s.defaultVp === 'desktop' ? 'badge-desktop' : 'badge-mobile';
+          const badgeText = s.defaultVp === 'desktop' ? 'Web' : 'App';
+          html += `
+            <button class="screen-btn ${active}" data-id="${s.id}">
+              <div>
+                <div class="name">${s.title}</div>
+                <span class="slug">${s.id}</span>
+              </div>
+              <span class="badge ${badgeClass}">${badgeText}</span>
+            </button>`;
+        }
+      }
+      screenList.innerHTML = html;
+      screenList.querySelectorAll('.screen-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectScreen(btn.dataset.id);
+          sidebar.classList.remove('open');
+        });
+      });
+    }
+
+    function syncIframeTheme() {
+      try {
+        const doc = previewFrame.contentDocument;
+        if (doc && doc.documentElement) {
+          doc.documentElement.classList.toggle('dark', isDark);
+        }
+      } catch (e) {}
+    }
+
+    function applyViewport(screen) {
+      const mode = viewportMode === 'auto' ? screen.defaultVp : viewportMode;
+      frameShell.className = `frame-shell ${mode}`;
+    }
+
+    function selectScreen(id) {
+      const idx = SCREENS.findIndex(s => s.id === id);
+      if (idx === -1) return;
+      const screen = SCREENS[idx];
+      currentScreenId = screen.id;
+      history.replaceState(null, '', `#${screen.id}`);
+
+      const url = `stitch_laundry_shop/${screen.id}/code.html`;
+      previewFrame.src = url;
+      currentTitle.textContent = screen.title;
+      screenCounter.textContent = `${idx + 1} / ${SCREENS.length}`;
+      openRawLink.href = url;
+      applyViewport(screen);
+
+      screenList.querySelectorAll('.screen-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.id === screen.id);
+      });
+      const activeBtn = screenList.querySelector('.screen-btn.active');
+      if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest' });
+    }
+
+    function stepScreen(delta) {
+      const list = getFilteredScreens();
+      if (!list.length) return;
+      const idx = list.findIndex(s => s.id === currentScreenId);
+      const nextIdx = idx === -1 ? 0 : (idx + delta + list.length) % list.length;
+      selectScreen(list[nextIdx].id);
+    }
+
+    previewFrame.addEventListener('load', syncIframeTheme);
+
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderList();
+    });
+
+    document.querySelectorAll('.seg button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        viewportMode = btn.dataset.vp;
+        document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('active', b === btn));
+        const screen = SCREENS.find(s => s.id === currentScreenId);
+        if (screen) applyViewport(screen);
+      });
+    });
+
+    themeToggle.addEventListener('click', () => {
+      isDark = !isDark;
+      document.documentElement.classList.toggle('dark', isDark);
+      themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      themeLabel.textContent = isDark ? 'Light' : 'Dark';
+      syncIframeTheme();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => stepScreen(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => stepScreen(1));
+    document.getElementById('openSidebarBtn').addEventListener('click', () => sidebar.classList.add('open'));
+    document.getElementById('closeSidebarBtn').addEventListener('click', () => sidebar.classList.remove('open'));
+
+    window.addEventListener('keydown', e => {
+      if (document.activeElement === searchInput) return;
+      if (e.key === 'ArrowRight') stepScreen(1);
+      if (e.key === 'ArrowLeft') stepScreen(-1);
+    });
+
+    renderChips();
+    renderList();
+    selectScreen(currentScreenId);
+  </script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Service — Chat &amp; Call — Tide &amp; Fold</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-blue': '#0077B6',
+        'bright-coral': '#FF6B6B',
+        'ice-blue': '#F0F8FF',
+        'charcoal': '#1E293B',
+        'success': '#0D9488',
+        'warning': '#D97706',
+        'light-primary': '#005D90',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0077B6',
+        'light-on-primary-container': '#F3F7FF',
+        'light-secondary': '#AE2F34',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B6B',
+        'light-on-secondary-container': '#6D0010',
+        'light-tertiary': '#864A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A95F00',
+        'light-on-tertiary-container': '#FFF6F1',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F0F8FF',
+        'light-on-background': '#1E293B',
+        'light-surface': '#F0F8FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#DCE3EE',
+        'light-on-surface-variant': '#404850',
+        'light-outline': '#707881',
+        'light-outline-variant': '#BFC7D1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#94CCFF',
+        'dark-primary': '#94CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#0077B6',
+        'dark-on-primary-container': '#F3F7FF',
+        'dark-secondary': '#FFB3B0',
+        'dark-on-secondary': '#68000F',
+        'dark-secondary-container': '#901822',
+        'dark-on-secondary-container': '#FF9E9B',
+        'dark-tertiary': '#FFB877',
+        'dark-on-tertiary': '#4B2700',
+        'dark-tertiary-container': '#A95F00',
+        'dark-on-tertiary-container': '#FFF6F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#404850',
+        'dark-on-surface-variant': '#BFC7D1',
+        'dark-outline': '#8A919B',
+        'dark-outline-variant': '#404850',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#006399',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'theme-switch': '300ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'theme-switch': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'theme-switch': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface transition-colors duration-theme-switch ease-theme-switch">
+  <div class="min-h-[884px] flex flex-col pb-32" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 px-gutter-md py-gutter-md flex flex-col gap-gutter-sm transition-colors duration-theme-switch ease-theme-switch">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../mobile-profile/UserProfileAndSettings.html" aria-label="Back to Profile &amp; Settings" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="min-w-0">
+            <h1 class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Tide &amp; Fold Support</h1>
+            <p class="font-body text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Online · Avg reply under 2 mins</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button id="header-call-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Switch to voice call" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+          </button>
+
+          <button id="support-theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change shrink-0">
+            <span id="support-theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmented Mode Switcher: Live Chat vs Voice Call -->
+      <div class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container" role="tablist" aria-label="Support channel">
+        <button id="tab-chat" type="button" role="tab" aria-selected="true" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-sm font-body text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-lg">Live Chat</span>
+        </button>
+        <button id="tab-call" type="button" role="tab" aria-selected="false" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg">Voice Call</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- LIVE CHAT PANEL -->
+    <div id="panel-chat" class="flex-1 flex flex-col pb-32">
+      <!-- Order Context & Quick Topics -->
+      <section class="px-gutter-md pt-gutter-md flex flex-col gap-gutter-sm">
+        <div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-sm px-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="w-8 h-8 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">local_laundry_service</span>
+            </span>
+            <div class="min-w-0">
+              <p class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">Order #TF-4082 · Downtown Hub</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Delivered today · 8 kg Wash &amp; Fold</p>
+            </div>
+          </div>
+          <a href="../mobile-track/ActiveOrderTracker.html" class="font-body text-label-sm text-light-primary dark:text-dark-primary shrink-0" data-design-text-token="label-sm">View</a>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs">
+          <button type="button" class="topic-chip shrink-0 px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-body text-label-sm" data-design-text-token="label-sm">Missing item</button>
+          <button type="button" class="topic-chip shrink-0 px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-body text-label-sm" data-design-text-token="label-sm">Stain or care</button>
+          <button type="button" class="topic-chip shrink-0 px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-body text-label-sm" data-design-text-token="label-sm">Refund or billing</button>
+          <button type="button" class="topic-chip shrink-0 px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-body text-label-sm" data-design-text-token="label-sm">Reschedule</button>
+        </div>
+      </section>
+
+      <!-- Chat Thread -->
+      <main id="support-chat-messages" class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+        <div class="self-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">TODAY · 6:40 PM</span>
+        </div>
+
+        <!-- Incoming Support Agent -->
+        <div class="max-w-[85%] self-start rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary" aria-hidden="true">support_agent</span>
+            <span class="font-body text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Hannah · Care Specialist</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+            Hi Maya! Welcome to Tide &amp; Fold Customer Service. How can we help with Order #TF-4082 or your account today?
+          </p>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6:40 PM</span>
+        </div>
+
+        <!-- Outgoing Customer -->
+        <div class="max-w-[82%] self-end rounded-lg bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary p-gutter-md flex flex-col gap-gutter-xs">
+          <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">
+            Hi! Just checking if my white linen shirt had the collar stain treated before folding.
+          </p>
+          <span class="font-mono text-mono-sm opacity-90 tabular-nums self-end" data-design-text-token="mono-sm">6:41 PM</span>
+        </div>
+
+        <!-- Incoming Support Agent -->
+        <div class="max-w-[85%] self-start rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary" aria-hidden="true">support_agent</span>
+            <span class="font-body text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Hannah · Care Specialist</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+            Yes, our Downtown Hub team logged an enzymatic pre-treat on Washer #04 and hung it separately. Need me to call you or open a care ticket?
+          </p>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6:42 PM</span>
+        </div>
+      </main>
+
+      <!-- Chat Composer Dock -->
+      <footer id="support-chat-dock" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs overflow-x-auto">
+          <button type="button" class="support-quick-reply shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm" data-design-text-token="label-sm">All good, thank you!</button>
+          <button type="button" class="support-quick-reply shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm" data-design-text-token="label-sm">Call me please</button>
+          <button type="button" class="support-quick-reply shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm" data-design-text-token="label-sm">Open care claim</button>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <input id="support-chat-input" type="text" placeholder="Message Tide &amp; Fold Support..." class="flex-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+          <button id="support-chat-send" type="button" aria-label="Send support message" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- VOICE CALL PANEL -->
+    <main id="panel-call" class="hidden flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- In-App Support Call Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col items-center text-center gap-gutter-md shadow-sm">
+        <div class="w-20 h-20 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center">
+          <span id="call-avatar-icon" class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">support_agent</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Downtown Hub Care Desk</h2>
+          <p id="call-status-text" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Hannah &amp; Care Team · Ready to connect</p>
+          <p id="call-timer-text" class="hidden font-mono text-title-lg text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="title-lg">00:00</p>
+        </div>
+
+        <!-- Ready State Controls -->
+        <div id="call-ready-controls" class="w-full flex flex-col gap-gutter-sm pt-gutter-xs">
+          <button id="start-inapp-call-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-ocean-blue transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Start In-App Call</span>
+          </button>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Wait time: ~30 seconds</span>
+        </div>
+
+        <!-- Active Call Controls -->
+        <div id="call-active-controls" class="hidden w-full flex flex-col gap-gutter-md pt-gutter-xs">
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button id="call-mute-btn" type="button" class="flex flex-col items-center gap-gutter-xs py-gutter-sm rounded-lg bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic_off</span>
+              <span class="font-body text-label-sm" data-design-text-token="label-sm">Mute</span>
+            </button>
+            <button id="call-speaker-btn" type="button" class="flex flex-col items-center gap-gutter-xs py-gutter-sm rounded-lg bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volume_up</span>
+              <span class="font-body text-label-sm" data-design-text-token="label-sm">Speaker</span>
+            </button>
+            <button id="call-switch-chat-btn" type="button" class="flex flex-col items-center gap-gutter-xs py-gutter-sm rounded-lg bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+              <span class="font-body text-label-sm" data-design-text-token="label-sm">Chat</span>
+            </button>
+          </div>
+
+          <button id="end-inapp-call-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call_end</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">End Call</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Direct Phone Hotline -->
+      <section class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">phone_in_talk</span>
+          </span>
+          <div class="min-w-0">
+            <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Direct Hotline</p>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+63 2 8842 1940 · 7 AM–10 PM</p>
+          </div>
+        </div>
+        <a href="tel:+63288421940" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary font-body text-label-sm shrink-0">
+          <span data-design-text-token="label-sm">Dial</span>
+        </a>
+      </section>
+
+      <!-- Request Callback -->
+      <section class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">phone_callback</span>
+          </span>
+          <div class="min-w-0">
+            <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Request a callback</p>
+            <p id="callback-subtext" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">We call +63 917 555 0194 in 5 mins</p>
+          </div>
+        </div>
+        <button id="request-callback-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm shrink-0">
+          <span id="request-callback-label" data-design-text-token="label-sm">Request</span>
+        </button>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('support-theme-toggle');
+      var icon = document.getElementById('support-theme-icon');
+      if (toggle && icon) {
+        toggle.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      var tabChat = document.getElementById('tab-chat');
+      var tabCall = document.getElementById('tab-call');
+      var panelChat = document.getElementById('panel-chat');
+      var panelCall = document.getElementById('panel-call');
+      var headerCallBtn = document.getElementById('header-call-btn');
+      var switchToChatBtn = document.getElementById('call-switch-chat-btn');
+
+      function setMode(mode) {
+        var isCall = mode === 'call';
+        if (panelChat) panelChat.classList.toggle('hidden', isCall);
+        if (panelCall) panelCall.classList.toggle('hidden', !isCall);
+
+        if (tabChat && tabCall) {
+          tabChat.setAttribute('aria-selected', String(!isCall));
+          tabCall.setAttribute('aria-selected', String(isCall));
+
+          if (isCall) {
+            tabCall.className = 'inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-sm font-body text-label-lg transition-colors duration-state-change';
+            tabChat.className = 'inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-lg transition-colors duration-state-change';
+          } else {
+            tabChat.className = 'inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-sm font-body text-label-lg transition-colors duration-state-change';
+            tabCall.className = 'inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-lg transition-colors duration-state-change';
+          }
+        }
+      }
+
+      if (tabChat) tabChat.addEventListener('click', function () { setMode('chat'); });
+      if (tabCall) tabCall.addEventListener('click', function () { setMode('call'); });
+      if (headerCallBtn) headerCallBtn.addEventListener('click', function () { setMode('call'); });
+      if (switchToChatBtn) switchToChatBtn.addEventListener('click', function () { setMode('chat'); });
+
+      // Live Chat Messaging + Auto Care Specialist Reply
+      var input = document.getElementById('support-chat-input');
+      var sendBtn = document.getElementById('support-chat-send');
+      var list = document.getElementById('support-chat-messages');
+
+      function appendCustomerMessage(text) {
+        if (!text || !list) return;
+        var bubble = document.createElement('div');
+        bubble.className = 'max-w-[82%] self-end rounded-lg bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary p-gutter-md flex flex-col gap-gutter-xs';
+        bubble.innerHTML = '<p class="font-body text-body-md text-pretty" data-design-text-token="body-md"></p><span class="font-mono text-mono-sm opacity-90 tabular-nums self-end" data-design-text-token="mono-sm">Just now</span>';
+        bubble.querySelector('p').textContent = text;
+        list.appendChild(bubble);
+
+        setTimeout(function () {
+          var reply = document.createElement('div');
+          reply.className = 'max-w-[85%] self-start rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-xs';
+          reply.innerHTML = '<div class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary" aria-hidden="true">support_agent</span><span class="font-body text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Hannah · Care Specialist</span></div><p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">Got it! I have logged this note on Order #TF-4082. You can also tap Voice Call anytime if you prefer to talk.</p><span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Just now</span>';
+          list.appendChild(reply);
+        }, 450);
+      }
+
+      document.querySelectorAll('.support-quick-reply, .topic-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          appendCustomerMessage(btn.textContent.trim());
+        });
+      });
+
+      if (sendBtn && input) {
+        sendBtn.addEventListener('click', function () {
+          var val = input.value.trim();
+          if (!val) return;
+          appendCustomerMessage(val);
+          input.value = '';
+        });
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            sendBtn.click();
+          }
+        });
+      }
+
+      // In-App Voice Call Timer & Controls
+      var startCallBtn = document.getElementById('start-inapp-call-btn');
+      var endCallBtn = document.getElementById('end-inapp-call-btn');
+      var readyControls = document.getElementById('call-ready-controls');
+      var activeControls = document.getElementById('call-active-controls');
+      var callStatusText = document.getElementById('call-status-text');
+      var callTimerText = document.getElementById('call-timer-text');
+      var muteBtn = document.getElementById('call-mute-btn');
+      var speakerBtn = document.getElementById('call-speaker-btn');
+      var timerId = null;
+      var seconds = 0;
+
+      function formatTime(sec) {
+        var m = String(Math.floor(sec / 60)).padStart(2, '0');
+        var s = String(sec % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      if (startCallBtn) {
+        startCallBtn.addEventListener('click', function () {
+          if (readyControls) readyControls.classList.add('hidden');
+          if (activeControls) activeControls.classList.remove('hidden');
+          if (callTimerText) {
+            callTimerText.classList.remove('hidden');
+            callTimerText.textContent = '00:00';
+          }
+          if (callStatusText) callStatusText.textContent = 'Connected with Hannah · Care Desk';
+          seconds = 0;
+          if (timerId) clearInterval(timerId);
+          timerId = setInterval(function () {
+            seconds += 1;
+            if (callTimerText) callTimerText.textContent = formatTime(seconds);
+          }, 1000);
+        });
+      }
+
+      if (endCallBtn) {
+        endCallBtn.addEventListener('click', function () {
+          if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+          }
+          if (activeControls) activeControls.classList.add('hidden');
+          if (readyControls) readyControls.classList.remove('hidden');
+          if (callTimerText) callTimerText.classList.add('hidden');
+          if (callStatusText) callStatusText.textContent = 'Call ended · Ready to reconnect anytime';
+        });
+      }
+
+      if (muteBtn) {
+        muteBtn.addEventListener('click', function () {
+          var muted = muteBtn.getAttribute('aria-pressed') === 'true';
+          muteBtn.setAttribute('aria-pressed', String(!muted));
+          muteBtn.classList.toggle('bg-light-primary', !muted);
+          muteBtn.classList.toggle('text-light-on-primary', !muted);
+        });
+      }
+
+      if (speakerBtn) {
+        speakerBtn.addEventListener('click', function () {
+          var on = speakerBtn.getAttribute('aria-pressed') === 'true';
+          speakerBtn.setAttribute('aria-pressed', String(!on));
+          speakerBtn.classList.toggle('bg-light-primary', !on);
+          speakerBtn.classList.toggle('text-light-on-primary', !on);
+        });
+      }
+
+      var callbackBtn = document.getElementById('request-callback-btn');
+      var callbackLabel = document.getElementById('request-callback-label');
+      var callbackSubtext = document.getElementById('callback-subtext');
+      if (callbackBtn && callbackLabel && callbackSubtext) {
+        callbackBtn.addEventListener('click', function () {
+          callbackLabel.textContent = 'Requested';
+          callbackSubtext.textContent = 'Callback queued · Care team will ring shortly';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

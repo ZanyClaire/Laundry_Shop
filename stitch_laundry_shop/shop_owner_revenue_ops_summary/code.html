@@ -1,0 +1,682 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Owner Revenue &amp; Ops Summary — Tide &amp; Fold</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-blue': '#0077B6',
+        'bright-coral': '#FF6B6B',
+        'ice-blue': '#F0F8FF',
+        'charcoal': '#1E293B',
+        'success': '#0D9488',
+        'warning': '#D97706',
+        'light-primary': '#005D90',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0077B6',
+        'light-on-primary-container': '#F3F7FF',
+        'light-secondary': '#AE2F34',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B6B',
+        'light-on-secondary-container': '#6D0010',
+        'light-tertiary': '#864A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A95F00',
+        'light-on-tertiary-container': '#FFF6F1',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F0F8FF',
+        'light-on-background': '#1E293B',
+        'light-surface': '#F0F8FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#DCE3EE',
+        'light-on-surface-variant': '#404850',
+        'light-outline': '#707881',
+        'light-outline-variant': '#BFC7D1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#94CCFF',
+        'dark-primary': '#94CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#0077B6',
+        'dark-on-primary-container': '#F3F7FF',
+        'dark-secondary': '#FFB3B0',
+        'dark-on-secondary': '#68000F',
+        'dark-secondary-container': '#901822',
+        'dark-on-secondary-container': '#FF9E9B',
+        'dark-tertiary': '#FFB877',
+        'dark-on-tertiary': '#4B2700',
+        'dark-tertiary-container': '#A95F00',
+        'dark-on-tertiary-container': '#FFF6F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#404850',
+        'dark-on-surface-variant': '#BFC7D1',
+        'dark-outline': '#8A919B',
+        'dark-outline-variant': '#404850',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#006399',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'theme-switch': '300ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'theme-switch': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'theme-switch': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface transition-colors duration-theme-switch ease-theme-switch">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Owner Header -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 px-gutter-xl py-gutter-md transition-colors duration-theme-switch ease-theme-switch">
+      <div class="max-w-[1280px] mx-auto flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../staff-machines/ShopMachineBoard.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span class="font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Machine Board</span>
+          </a>
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Daily Revenue &amp; Ops Summary</h1>
+            <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Downtown Hub · Nov 28, 2026</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../staff-intake/ShopStaffIntakeQueue.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">storefront</span>
+            <span class="font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Floor Queue</span>
+          </a>
+
+          <a href="../staff-directory/ShopOwnerTeamAndCustomers.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">group</span>
+            <span class="font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Drivers &amp; Customers</span>
+          </a>
+
+          <a href="../staff-profile/EditStaffProfile.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">manage_accounts</span>
+            <span class="font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Account</span>
+          </a>
+
+          <div class="flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container shrink-0">
+            <button type="button" data-period="today" class="period-tab px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Today</button>
+            <button type="button" data-period="week" class="period-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">This Week</button>
+            <button type="button" data-period="month" class="period-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">This Month</button>
+            <button type="button" data-period="year" class="period-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">This Year</button>
+          </div>
+
+          <button id="owner-theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface shrink-0">
+            <span id="owner-theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Owner-Only Access Guard (shown if tf_ops_role === 'staff') -->
+      <section id="owner-access-guard" class="hidden rounded-lg bg-light-secondary-container/25 dark:bg-dark-secondary-container/40 border border-light-secondary/40 dark:border-dark-secondary/40 px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-secondary dark:text-dark-on-secondary-container" aria-hidden="true">lock</span>
+          <div>
+            <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Owner-only view · Staff session detected</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Revenue, payouts, and staff permission limits are restricted to pre-registered Owner accounts.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <a href="../staff-intake/ShopStaffIntakeQueue.html" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-body text-label-sm whitespace-nowrap">Back to Staff Queue</a>
+          <a href="../staff-auth/OwnerSignIn.html" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm whitespace-nowrap">Owner Sign In</a>
+        </div>
+      </section>
+
+      <!-- KPI Row -->
+      <section class="grid grid-cols-4 items-stretch gap-gutter-md">
+        <div class="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Gross revenue</span>
+          <p id="kpi-revenue" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">₱18,450</p>
+          <span id="kpi-rev-delta" class="font-body text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">+14% vs daily avg</span>
+        </div>
+
+        <div class="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Laundry processed</span>
+          <p id="kpi-weight" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">364 kg</p>
+          <span id="kpi-orders" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">48 completed orders</span>
+        </div>
+
+        <div class="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">On-time delivery</span>
+          <p class="font-headline text-headline-lg text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="headline-lg">98.2%</p>
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">Avg 2h 18m turnaround</span>
+        </div>
+
+        <div class="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Weekly plan members</span>
+          <p class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">34</p>
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">₱10,880 recurring/wk</span>
+        </div>
+      </section>
+
+      <!-- Payment Split & Service Mix -->
+      <section class="grid grid-cols-12 items-stretch gap-gutter-md">
+        <div class="col-span-7 h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-body text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Payment method split</h2>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">GCash (QR Ph)</span>
+              <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">₱9,840 · 53%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+              <div class="h-full w-[53%] rounded-full bg-light-primary dark:bg-dark-primary"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Maya Wallet</span>
+              <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">₱5,120 · 28%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+              <div class="h-full w-[28%] rounded-full bg-ocean-blue"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Cash on Delivery (COD)</span>
+              <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">₱3,490 · 19%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+              <div class="h-full w-[19%] rounded-full bg-light-outline dark:bg-dark-outline"></div>
+            </div>
+          </div>
+
+          <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">COD cash reconciliation</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">₱2,200 remitted · ₱1,290 with Marcus R. (#D-12)</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" data-design-text-token="label-sm">
+              <span class="w-2 h-2 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+              <span>63% settled</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="col-span-5 h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-body text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Channel &amp; service mix</h2>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex items-center justify-between">
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Mobile Pickup &amp; Delivery</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">31 orders · Wash &amp; Fold</p>
+              </div>
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-md">₱12,640</span>
+            </div>
+
+            <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex items-center justify-between">
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">In-Store Self-Service Kiosk</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">17 loads · Walk-in</p>
+              </div>
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-md">₱5,810</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sales Trend & Service Sales Matrix -->
+      <section class="grid grid-cols-12 items-stretch gap-gutter-md">
+        <!-- Sales Trend Chart -->
+        <div class="col-span-5 h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 id="sales-chart-title" class="font-body text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Hourly sales trend</h2>
+              <p id="sales-chart-subtitle" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Peak window: 4 PM – 6 PM (₱4,820)</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-mono text-mono-sm tabular-nums" id="sales-chart-badge" data-design-text-token="mono-sm">+14%</span>
+          </div>
+
+          <div id="sales-bars" class="grid grid-cols-7 items-end gap-gutter-sm h-44 pt-gutter-md border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 pb-gutter-sm">
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1.4k</span>
+              <div class="w-full rounded-t-md bg-light-primary/35 dark:bg-dark-primary/40 h-[28%]"></div>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">8a</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2.3k</span>
+              <div class="w-full rounded-t-md bg-light-primary/50 dark:bg-dark-primary/55 h-[48%]"></div>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">10a</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2.8k</span>
+              <div class="w-full rounded-t-md bg-light-primary/65 dark:bg-dark-primary/70 h-[58%]"></div>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">12p</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2.1k</span>
+              <div class="w-full rounded-t-md bg-light-primary/50 dark:bg-dark-primary/55 h-[44%]"></div>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">2p</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">4.8k</span>
+              <div class="w-full rounded-t-md bg-light-primary dark:bg-dark-primary h-[95%]"></div>
+              <span class="font-body text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">4p</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3.4k</span>
+              <div class="w-full rounded-t-md bg-light-primary/75 dark:bg-dark-primary/80 h-[70%]"></div>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">6p</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1.6k</span>
+              <div class="w-full rounded-t-md bg-light-primary/40 dark:bg-dark-primary/45 h-[34%]"></div>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">8p</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Avg ticket size</span>
+            <span id="avg-ticket" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">₱384 / order</span>
+          </div>
+        </div>
+
+        <!-- Service Sales Matrix -->
+        <div class="col-span-7 h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-body text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Service &amp; sales matrix</h2>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Revenue breakdown by service tier and volume</p>
+            </div>
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" id="matrix-total-badge" data-design-text-token="mono-sm">48 orders · ₱18,450</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+                  <th class="py-gutter-xs pr-gutter-sm font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Service</th>
+                  <th class="py-gutter-xs px-gutter-sm font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right" data-design-text-token="label-sm">Orders</th>
+                  <th class="py-gutter-xs px-gutter-sm font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right" data-design-text-token="label-sm">Volume</th>
+                  <th class="py-gutter-xs px-gutter-sm font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right" data-design-text-token="label-sm">Avg Ticket</th>
+                  <th class="py-gutter-xs pl-gutter-sm font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right" data-design-text-token="label-sm">Sales</th>
+                </tr>
+              </thead>
+              <tbody id="sales-matrix-body" class="divide-y divide-light-outline-variant/30 dark:divide-dark-outline-variant/30">
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Wash &amp; Fold (Standard)</td>
+                  <td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface text-right tabular-nums" data-design-text-token="mono-sm">22</td>
+                  <td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">186 kg</td>
+                  <td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">₱380</td>
+                  <td class="py-gutter-sm pl-gutter-sm font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface text-right tabular-nums" data-design-text-token="mono-md">₱8,360</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Express 3-Hour</td>
+                  <td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface text-right tabular-nums" data-design-text-token="mono-sm">9</td>
+                  <td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">64 kg</td>
+                  <td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">₱475</td>
+                  <td class="py-gutter-sm pl-gutter-sm font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface text-right tabular-nums" data-design-text-token="mono-md">₱4,280</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Dry Clean &amp; Delicates</td>
+                  <td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface text-right tabular-nums" data-design-text-token="mono-sm">6</td>
+                  <td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">18 pcs</td>
+                  <td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">₱415</td>
+                  <td class="py-gutter-sm pl-gutter-sm font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface text-right tabular-nums" data-design-text-token="mono-md">₱2,490</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">In-Store Self-Service</td>
+                  <td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface text-right tabular-nums" data-design-text-token="mono-sm">11</td>
+                  <td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">114 kg</td>
+                  <td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">₱302</td>
+                  <td class="py-gutter-sm pl-gutter-sm font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface text-right tabular-nums" data-design-text-token="mono-md">₱3,320</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Owner-Only Feature: Staff Access Limits & Shift Control -->
+      <section class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-body text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Staff access limits &amp; shift control</h2>
+            <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Owner-only permissions separating floor operations from revenue, pricing &amp; payouts</p>
+          </div>
+          <span id="owner-limits-status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container font-body text-label-sm text-light-primary dark:text-dark-primary whitespace-nowrap" data-design-text-token="label-sm">Policy synced to floor terminals</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-md">
+          <label class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 p-gutter-md flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <div>
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Lock revenue &amp; pricing</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Hide sales, claims &amp; driver payouts from Staff</p>
+            </div>
+            <input type="checkbox" data-limit-key="lockRevenue" checked class="owner-limit-toggle h-5 w-5 rounded border-light-outline text-light-primary focus:ring-light-primary shrink-0">
+          </label>
+
+          <label class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 p-gutter-md flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <div>
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Owner PIN for refunds</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Require Owner approval for COD voids</p>
+            </div>
+            <input type="checkbox" data-limit-key="pinRefunds" checked class="owner-limit-toggle h-5 w-5 rounded border-light-outline text-light-primary focus:ring-light-primary shrink-0">
+          </label>
+
+          <label class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 p-gutter-md flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <div>
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Allow Kiosk cash drawer</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Permit Shift Lead to reconcile walk-in cash</p>
+            </div>
+            <input type="checkbox" data-limit-key="kioskCash" class="owner-limit-toggle h-5 w-5 rounded border-light-outline text-light-primary focus:ring-light-primary shrink-0">
+          </label>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('owner-theme-toggle');
+      var icon = document.getElementById('owner-theme-icon');
+      if (toggle && icon) {
+        toggle.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      var kpiRev = document.getElementById('kpi-revenue');
+      var kpiRevDelta = document.getElementById('kpi-rev-delta');
+      var kpiWeight = document.getElementById('kpi-weight');
+      var kpiOrders = document.getElementById('kpi-orders');
+      var chartTitle = document.getElementById('sales-chart-title');
+      var chartSubtitle = document.getElementById('sales-chart-subtitle');
+      var chartBadge = document.getElementById('sales-chart-badge');
+      var avgTicket = document.getElementById('avg-ticket');
+      var matrixBadge = document.getElementById('matrix-total-badge');
+      var matrixBody = document.getElementById('sales-matrix-body');
+      var salesBars = document.getElementById('sales-bars');
+      var tabs = document.querySelectorAll('.period-tab');
+
+      var periods = {
+        today: {
+          rev: '₱18,450',
+          delta: '+14% vs daily avg',
+          weight: '364 kg',
+          orders: '48 completed orders',
+          chartTitle: 'Hourly sales trend',
+          chartSubtitle: 'Peak window: 4 PM – 6 PM (₱4,820)',
+          badge: '+14%',
+          avgTicket: '₱384 / order',
+          matrixBadge: '48 orders · ₱18,450',
+          bars: [
+            { top: '1.4k', h: 'h-[28%]', lbl: '8a', peak: false },
+            { top: '2.3k', h: 'h-[48%]', lbl: '10a', peak: false },
+            { top: '2.8k', h: 'h-[58%]', lbl: '12p', peak: false },
+            { top: '2.1k', h: 'h-[44%]', lbl: '2p', peak: false },
+            { top: '4.8k', h: 'h-[95%]', lbl: '4p', peak: true },
+            { top: '3.4k', h: 'h-[70%]', lbl: '6p', peak: false },
+            { top: '1.6k', h: 'h-[34%]', lbl: '8p', peak: false }
+          ],
+          rows: [
+            ['Wash & Fold (Standard)', '22', '186 kg', '₱380', '₱8,360'],
+            ['Express 3-Hour', '9', '64 kg', '₱475', '₱4,280'],
+            ['Dry Clean & Delicates', '6', '18 pcs', '₱415', '₱2,490'],
+            ['In-Store Self-Service', '11', '114 kg', '₱302', '₱3,320']
+          ]
+        },
+        week: {
+          rev: '₱118,920',
+          delta: '+19% vs last week',
+          weight: '2,410 kg',
+          orders: '312 completed orders',
+          chartTitle: 'Daily sales trend',
+          chartSubtitle: 'Peak day: Saturday (₱22,840)',
+          badge: '+19%',
+          avgTicket: '₱381 / order',
+          matrixBadge: '312 orders · ₱118,920',
+          bars: [
+            { top: '13.2k', h: 'h-[52%]', lbl: 'Mon', peak: false },
+            { top: '15.8k', h: 'h-[64%]', lbl: 'Tue', peak: false },
+            { top: '14.5k', h: 'h-[58%]', lbl: 'Wed', peak: false },
+            { top: '16.9k', h: 'h-[69%]', lbl: 'Thu', peak: false },
+            { top: '18.4k', h: 'h-[76%]', lbl: 'Fri', peak: false },
+            { top: '22.8k', h: 'h-[95%]', lbl: 'Sat', peak: true },
+            { top: '17.3k', h: 'h-[71%]', lbl: 'Sun', peak: false }
+          ],
+          rows: [
+            ['Wash & Fold (Standard)', '146', '1,240 kg', '₱378', '₱55,180'],
+            ['Express 3-Hour', '58', '412 kg', '₱472', '₱27,370'],
+            ['Dry Clean & Delicates', '39', '116 pcs', '₱418', '₱16,300'],
+            ['In-Store Self-Service', '69', '758 kg', '₱291', '₱20,070']
+          ]
+        },
+        month: {
+          rev: '₱486,200',
+          delta: '+18% vs Oct',
+          weight: '9,640 kg',
+          orders: '1,248 completed orders',
+          chartTitle: 'Monthly sales trend (Nov)',
+          chartSubtitle: 'Peak stretch: Nov 21 – 24 (₱84,500)',
+          badge: '+18%',
+          avgTicket: '₱390 / order',
+          matrixBadge: '1,248 orders · ₱486,200',
+          bars: [
+            { top: '58k', h: 'h-[58%]', lbl: 'N1–4', peak: false },
+            { top: '64k', h: 'h-[66%]', lbl: 'N5–8', peak: false },
+            { top: '61k', h: 'h-[62%]', lbl: 'N9–12', peak: false },
+            { top: '72k', h: 'h-[78%]', lbl: 'N13–16', peak: false },
+            { top: '76k', h: 'h-[84%]', lbl: 'N17–20', peak: false },
+            { top: '85k', h: 'h-[95%]', lbl: 'N21–24', peak: true },
+            { top: '70k', h: 'h-[75%]', lbl: 'N25–28', peak: false }
+          ],
+          rows: [
+            ['Wash & Fold (Standard)', '584', '4,980 kg', '₱382', '₱223,080'],
+            ['Express 3-Hour', '232', '1,650 kg', '₱478', '₱110,900'],
+            ['Dry Clean & Delicates', '156', '468 pcs', '₱425', '₱66,300'],
+            ['In-Store Self-Service', '276', '3,010 kg', '₱311', '₱85,920']
+          ]
+        },
+        year: {
+          rev: '₱5,640,800',
+          delta: '+24% YoY (2026)',
+          weight: '112,800 kg',
+          orders: '14,620 completed orders',
+          chartTitle: 'Annual sales trend (2026)',
+          chartSubtitle: 'Peak month: October (₱524,600)',
+          badge: '+24%',
+          avgTicket: '₱386 / order',
+          matrixBadge: '14,620 orders · ₱5,640,800',
+          bars: [
+            { top: '390k', h: 'h-[58%]', lbl: 'May', peak: false },
+            { top: '425k', h: 'h-[66%]', lbl: 'Jun', peak: false },
+            { top: '448k', h: 'h-[72%]', lbl: 'Jul', peak: false },
+            { top: '462k', h: 'h-[76%]', lbl: 'Aug', peak: false },
+            { top: '495k', h: 'h-[86%]', lbl: 'Sep', peak: false },
+            { top: '525k', h: 'h-[95%]', lbl: 'Oct', peak: true },
+            { top: '486k', h: 'h-[84%]', lbl: 'Nov', peak: false }
+          ],
+          rows: [
+            ['Wash & Fold (Standard)', '6,840', '58,200 kg', '₱380', '₱2,599,200'],
+            ['Express 3-Hour', '2,710', '19,300 kg', '₱476', '₱1,289,960'],
+            ['Dry Clean & Delicates', '1,820', '5,460 pcs', '₱422', '₱768,040'],
+            ['In-Store Self-Service', '3,250', '35,300 kg', '₱303', '₱983,600']
+          ]
+        }
+      };
+
+      function renderPeriod(key) {
+        var data = periods[key] || periods.today;
+        if (kpiRev) kpiRev.textContent = data.rev;
+        if (kpiRevDelta) kpiRevDelta.textContent = data.delta;
+        if (kpiWeight) kpiWeight.textContent = data.weight;
+        if (kpiOrders) kpiOrders.textContent = data.orders;
+        if (chartTitle) chartTitle.textContent = data.chartTitle;
+        if (chartSubtitle) chartSubtitle.textContent = data.chartSubtitle;
+        if (chartBadge) chartBadge.textContent = data.badge;
+        if (avgTicket) avgTicket.textContent = data.avgTicket;
+        if (matrixBadge) matrixBadge.textContent = data.matrixBadge;
+
+        if (salesBars) {
+          salesBars.innerHTML = data.bars.map(function (b) {
+            var barClass = b.peak
+              ? 'w-full rounded-t-md bg-light-primary dark:bg-dark-primary ' + b.h
+              : 'w-full rounded-t-md bg-light-primary/55 dark:bg-dark-primary/60 ' + b.h;
+            var labelClass = b.peak
+              ? 'font-body text-label-sm text-light-primary dark:text-dark-primary'
+              : 'font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+            var topClass = b.peak
+              ? 'font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums'
+              : 'font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums';
+            return '<div class="flex flex-col items-center gap-gutter-xs h-full justify-end">' +
+              '<span class="' + topClass + '" data-design-text-token="mono-sm">' + b.top + '</span>' +
+              '<div class="' + barClass + '"></div>' +
+              '<span class="' + labelClass + '" data-design-text-token="label-sm">' + b.lbl + '</span>' +
+              '</div>';
+          }).join('');
+        }
+
+        if (matrixBody) {
+          matrixBody.innerHTML = data.rows.map(function (r) {
+            return '<tr>' +
+              '<td class="py-gutter-sm pr-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">' + r[0] + '</td>' +
+              '<td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface text-right tabular-nums" data-design-text-token="mono-sm">' + r[1] + '</td>' +
+              '<td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">' + r[2] + '</td>' +
+              '<td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">' + r[3] + '</td>' +
+              '<td class="py-gutter-sm pl-gutter-sm font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface text-right tabular-nums" data-design-text-token="mono-md">' + r[4] + '</td>' +
+              '</tr>';
+          }).join('');
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var period = tab.getAttribute('data-period');
+          tabs.forEach(function (item) {
+            var active = item === tab;
+            item.classList.toggle('bg-light-primary', active);
+            item.classList.toggle('dark:bg-dark-primary', active);
+            item.classList.toggle('text-light-on-primary', active);
+            item.classList.toggle('dark:text-dark-on-primary', active);
+            item.classList.toggle('text-light-on-surface-variant', !active);
+            item.classList.toggle('dark:text-dark-on-surface-variant', !active);
+          });
+          renderPeriod(period);
+        });
+      });
+
+      try {
+        var role = localStorage.getItem('tf_ops_role') || 'owner';
+        var guard = document.getElementById('owner-access-guard');
+        if (guard && role === 'staff') {
+          guard.classList.remove('hidden');
+        }
+        var savedLimits = JSON.parse(localStorage.getItem('tf_owner_staff_limits') || '{}');
+        var limitToggles = document.querySelectorAll('.owner-limit-toggle');
+        var limitStatus = document.getElementById('owner-limits-status');
+        limitToggles.forEach(function (chk) {
+          var key = chk.getAttribute('data-limit-key');
+          if (typeof savedLimits[key] === 'boolean') chk.checked = savedLimits[key];
+          chk.addEventListener('change', function () {
+            var next = {};
+            limitToggles.forEach(function (c) { next[c.getAttribute('data-limit-key')] = c.checked; });
+            localStorage.setItem('tf_owner_staff_limits', JSON.stringify(next));
+            if (limitStatus) limitStatus.textContent = 'Saved & synced to floor terminals';
+          });
+        });
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

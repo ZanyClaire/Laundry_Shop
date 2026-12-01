@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Launch &amp; Intro — Tide &amp; Fold</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-blue': '#0077B6',
+        'bright-coral': '#FF6B6B',
+        'ice-blue': '#F0F8FF',
+        'charcoal': '#1E293B',
+        'success': '#0D9488',
+        'warning': '#D97706',
+        'light-primary': '#005D90',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0077B6',
+        'light-on-primary-container': '#F3F7FF',
+        'light-secondary': '#AE2F34',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B6B',
+        'light-on-secondary-container': '#6D0010',
+        'light-tertiary': '#864A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A95F00',
+        'light-on-tertiary-container': '#FFF6F1',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F0F8FF',
+        'light-on-background': '#1E293B',
+        'light-surface': '#F0F8FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#DCE3EE',
+        'light-on-surface-variant': '#404850',
+        'light-outline': '#707881',
+        'light-outline-variant': '#BFC7D1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#94CCFF',
+        'dark-primary': '#94CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#0077B6',
+        'dark-on-primary-container': '#F3F7FF',
+        'dark-secondary': '#FFB3B0',
+        'dark-on-secondary': '#68000F',
+        'dark-secondary-container': '#901822',
+        'dark-on-secondary-container': '#FF9E9B',
+        'dark-tertiary': '#FFB877',
+        'dark-on-tertiary': '#4B2700',
+        'dark-tertiary-container': '#A95F00',
+        'dark-on-tertiary-container': '#FFF6F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#404850',
+        'dark-on-surface-variant': '#BFC7D1',
+        'dark-outline': '#8A919B',
+        'dark-outline-variant': '#404850',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#006399',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'theme-switch': '300ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'theme-switch': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'theme-switch': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes drumSpin {
+      0% { transform: rotate(0deg) scale(0.92); opacity: 0.7; }
+      50% { transform: rotate(180deg) scale(1.04); opacity: 1; }
+      100% { transform: rotate(360deg) scale(1); opacity: 1; }
+    }
+    @keyframes bubbleFloat {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.55; }
+      50% { transform: translateY(-8px) scale(1.08); opacity: 1; }
+    }
+    @keyframes slideFadeUp {
+      0% { transform: translateY(10px); opacity: 0; }
+      100% { transform: translateY(0px); opacity: 1; }
+    }
+    .anim-drum { animation: drumSpin 1.4s cubic-bezier(0.2, 0, 0, 1) infinite; }
+    .anim-bubble-1 { animation: bubbleFloat 1.8s ease-in-out infinite; }
+    .anim-bubble-2 { animation: bubbleFloat 2.2s ease-in-out 0.3s infinite; }
+    .anim-enter { animation: slideFadeUp 280ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface transition-colors duration-theme-switch ease-theme-switch">
+
+  <!-- Animated Laundry-Shop Splash Overlay -->
+  <div id="intro-splash" aria-label="Tide &amp; Fold launch animation" class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-gutter-lg bg-light-surface dark:bg-dark-surface px-gutter-lg transition-opacity duration-theme-switch ease-theme-switch">
+    <div class="relative flex items-center justify-center w-28 h-28">
+      <span class="anim-bubble-1 absolute -top-2 -right-2 w-5 h-5 rounded-full bg-light-primary-container/25 dark:bg-dark-primary/25" aria-hidden="true"></span>
+      <span class="anim-bubble-2 absolute -bottom-1 -left-2 w-4 h-4 rounded-full bg-bright-coral/35" aria-hidden="true"></span>
+      <div class="w-24 h-24 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-sm flex items-center justify-center">
+        <span class="material-symbols-outlined text-display-lg text-light-primary dark:text-dark-primary anim-drum" aria-hidden="true">local_laundry_service</span>
+      </div>
+    </div>
+
+    <div class="text-center flex flex-col gap-gutter-xs anim-enter">
+      <h1 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg-mobile">
+        Tide &amp; Fold
+      </h1>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+        Fresh laundry, folded &amp; delivered
+      </p>
+    </div>
+  </div>
+
+  <!-- 3-Step Laundry Shop Walkthrough -->
+  <div id="intro-walkthrough" class="min-h-[884px] flex flex-col justify-between px-gutter-md py-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header: Brand + Replay Splash + Skip + Theme -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_laundry_service</span>
+        </span>
+        <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Tide &amp; Fold</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="intro-replay-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Replay</span>
+        </button>
+
+        <a href="../mobile-auth/SignIn.html" class="px-gutter-sm py-gutter-xs font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+          Skip
+        </a>
+
+        <button id="intro-theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+          <span id="intro-theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Walkthrough Card -->
+    <main class="my-auto py-gutter-md flex flex-col gap-gutter-lg">
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-md shadow-sm transition-colors duration-theme-switch ease-theme-switch">
+        <!-- Hero Image -->
+        <div class="relative rounded-md overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+          <img id="intro-slide-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDITgt1lrLZZHhPECP6P0U2mEkmpo8Mg-FDys67mr7_diTUOXSz57_UfImG5Vw18SAzRi9tZF958K6t2777DzGwp_S025qg-jZMPWw0VM_37WNtx45Yz4IOLk6wfgRlLz0mUg85dxzm6mlGcO5UVz-AuBot56y9gTwusqTISM1w23PjIgyU-lvucuAskXVLjB72lcxUBc6IgJPs9ILVS4f-p-hilS5uignLkgk_2pV_VLlqBT2qtuP9Oc-pMts" alt="Tide &amp; Fold laundry studio sorting and folding station" class="w-full h-56 object-cover transition-opacity duration-surface-enter ease-surface-enter">
+          <span class="absolute top-3 left-3 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 text-light-primary dark:text-dark-primary shadow-sm">
+            <span id="intro-slide-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">local_shipping</span>
+            <span id="intro-slide-tag" class="font-body text-label-sm" data-design-text-token="label-sm">Doorstep pickup</span>
+          </span>
+        </div>
+
+        <!-- Slide Copy -->
+        <div id="intro-slide-copy" class="flex flex-col gap-gutter-xs anim-enter">
+          <h2 id="intro-slide-title" class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+            Pickup at your door
+          </h2>
+          <p id="intro-slide-body" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Book a rider in seconds. We weigh, tag, and sort your laundry by fabric and color before every wash.
+          </p>
+        </div>
+
+        <!-- Step Dots -->
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+          <div class="flex items-center gap-gutter-xs" role="tablist" aria-label="Intro steps">
+            <button type="button" data-step="0" aria-label="Step 1" aria-selected="true" class="intro-dot h-2 w-6 rounded-full bg-light-primary dark:bg-dark-primary transition-opacity duration-state-change"></button>
+            <button type="button" data-step="1" aria-label="Step 2" aria-selected="false" class="intro-dot h-2 w-2 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant transition-opacity duration-state-change"></button>
+            <button type="button" data-step="2" aria-label="Step 3" aria-selected="false" class="intro-dot h-2 w-2 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant transition-opacity duration-state-change"></button>
+          </div>
+          <span id="intro-step-count" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1 / 3</span>
+        </div>
+      </section>
+
+      <!-- Primary Action -->
+      <div class="flex flex-col gap-gutter-sm">
+        <button id="intro-next-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-ocean-blue transition-colors duration-state-change ease-state-change">
+          <span id="intro-next-label" class="font-body text-label-lg" data-design-text-token="label-lg">Next: Wash &amp; Care</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <a id="intro-get-started-link" href="../mobile-auth/SignIn.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-ocean-blue transition-colors duration-state-change ease-state-change">
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Get Started · Sign In</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </main>
+
+    <!-- Bottom Account Prompt -->
+    <footer class="text-center pb-gutter-sm">
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+        New to Tide &amp; Fold?
+        <a href="../mobile-auth/CreateAccount.html" class="font-body text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">Create account</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="8fe71c9fbe433de9===../../images/hero_laundry_studio.jpg|||622d33b578598f79===../../images/laundromat_interior.jpg|||453fb7a3eac55547===../../images/dispatch_proof_bag.jpg">
+    (function () {
+      var toggle = document.getElementById('intro-theme-toggle');
+      var icon = document.getElementById('intro-theme-icon');
+      if (toggle && icon) {
+        toggle.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      // Splash launch animation controller
+      var splash = document.getElementById('intro-splash');
+      var walkthrough = document.getElementById('intro-walkthrough');
+      var replayBtn = document.getElementById('intro-replay-btn');
+      var splashTimer = null;
+
+      function hideSplash() {
+        if (!splash) return;
+        splash.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(function () {
+          splash.classList.add('hidden');
+          if (walkthrough) walkthrough.classList.remove('hidden');
+        }, 320);
+      }
+
+      function playSplash() {
+        if (!splash) return;
+        if (splashTimer) clearTimeout(splashTimer);
+        if (walkthrough) walkthrough.classList.add('hidden');
+        splash.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+        splashTimer = setTimeout(hideSplash, 1200);
+      }
+
+      playSplash();
+      if (replayBtn) {
+        replayBtn.addEventListener('click', playSplash);
+      }
+
+      // 3-step laundry shop walkthrough
+      var slides = [
+        {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDITgt1lrLZZHhPECP6P0U2mEkmpo8Mg-FDys67mr7_diTUOXSz57_UfImG5Vw18SAzRi9tZF958K6t2777DzGwp_S025qg-jZMPWw0VM_37WNtx45Yz4IOLk6wfgRlLz0mUg85dxzm6mlGcO5UVz-AuBot56y9gTwusqTISM1w23PjIgyU-lvucuAskXVLjB72lcxUBc6IgJPs9ILVS4f-p-hilS5uignLkgk_2pV_VLlqBT2qtuP9Oc-pMts',
+          alt: 'Tide & Fold laundry studio sorting and folding station',
+          icon: 'local_shipping',
+          tag: 'Doorstep pickup',
+          title: 'Pickup at your door',
+          body: 'Book a rider in seconds. We weigh, tag, and sort your laundry by fabric and color before every wash.',
+          cta: 'Next: Wash & Care'
+        },
+        {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBzwEaPfExJSc4oZeelkLB4PY_QrHBMXwEd12g4yuYcYg7cvAb7N4D8zOGQn8rh0c1uqwQgwiho90RUHmNIt5HnMXgPzphx1lsR03gMjbReJQE2jGAg5HWZLZpyKLbFVm6eWjfAcABKQ8G3k3Bezx6B30loEZK8hdtRSu9C5AbqQaOskm0a_0NGoCSZp3vaSeot8uf8eLejK3aQgklBE9KPXqU9nyveNB9JGItl2d7uVOJksJrONcvmzvaOmA',
+          alt: 'Clean modern washers and dryers inside Tide & Fold shop',
+          icon: 'local_laundry_service',
+          tag: 'Live wash tracking',
+          title: 'Wash, dry & care notes',
+          body: 'Follow every wash, dry, and fold stage in real time, with custom stain and delicate garment notes.',
+          cta: 'Next: Easy Checkout'
+        },
+        {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrC0hzNNJaPO3DIe5EOpid726f3815eL27Vo43jqXjnYDPxqF11MZ7cCAIlDo7uayx4dRjX2wujw1aaLPg5O3qemRq1zDj1tf4N6naCmCgPcoOwF5srOkIFnk6Allv9VCYJRIxqaNf9ROiF5flU4B4ImSUJqpeY47HcvjcYKWPD6WljDQf4bV4bxaAIntVme2YGSle2zliTh2CPtfEwB3X1UwunICxQssRQkcgu5wL-Icw_qdTnOnU3ANiLFFA',
+          alt: 'Sealed Tide & Fold laundry bag ready for doorstep delivery',
+          icon: 'verified',
+          tag: 'Cashless delivery',
+          title: 'Freshly folded back home',
+          body: 'Pay with GCash, Maya, or your linked bank account, and get crisp folded clothes back on your schedule.',
+          cta: 'Get Started'
+        }
+      ];
+
+      var currentStep = 0;
+      var slideImg = document.getElementById('intro-slide-img');
+      var slideIcon = document.getElementById('intro-slide-icon');
+      var slideTag = document.getElementById('intro-slide-tag');
+      var slideTitle = document.getElementById('intro-slide-title');
+      var slideBody = document.getElementById('intro-slide-body');
+      var slideCopy = document.getElementById('intro-slide-copy');
+      var stepCount = document.getElementById('intro-step-count');
+      var dots = document.querySelectorAll('.intro-dot');
+      var nextBtn = document.getElementById('intro-next-btn');
+      var nextLabel = document.getElementById('intro-next-label');
+      var getStartedLink = document.getElementById('intro-get-started-link');
+
+      function renderStep(idx) {
+        currentStep = idx;
+        var s = slides[idx];
+        if (slideImg) {
+          slideImg.src = s.img;
+          slideImg.alt = s.alt;
+        }
+        if (slideIcon) slideIcon.textContent = s.icon;
+        if (slideTag) slideTag.textContent = s.tag;
+        if (slideTitle) slideTitle.textContent = s.title;
+        if (slideBody) slideBody.textContent = s.body;
+        if (stepCount) stepCount.textContent = (idx + 1) + ' / ' + slides.length;
+
+        if (slideCopy) {
+          slideCopy.classList.remove('anim-enter');
+          void slideCopy.offsetWidth;
+          slideCopy.classList.add('anim-enter');
+        }
+
+        dots.forEach(function (dot, i) {
+          var active = i === idx;
+          dot.setAttribute('aria-selected', String(active));
+          dot.className = active
+            ? 'intro-dot h-2 w-6 rounded-full bg-light-primary dark:bg-dark-primary transition-opacity duration-state-change'
+            : 'intro-dot h-2 w-2 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant transition-opacity duration-state-change';
+        });
+
+        var isLast = idx === slides.length - 1;
+        if (nextBtn) nextBtn.classList.toggle('hidden', isLast);
+        if (getStartedLink) getStartedLink.classList.toggle('hidden', !isLast);
+        if (nextLabel && !isLast) nextLabel.textContent = s.cta;
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          if (currentStep < slides.length - 1) {
+            renderStep(currentStep + 1);
+          }
+        });
+      }
+
+      dots.forEach(function (dot, i) {
+        dot.addEventListener('click', function () {
+          renderStep(i);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

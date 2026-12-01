@@ -1,0 +1,629 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Profile &amp; About — Tide &amp; Fold</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-blue': '#0077B6',
+        'bright-coral': '#FF6B6B',
+        'ice-blue': '#F0F8FF',
+        'charcoal': '#1E293B',
+        'success': '#0D9488',
+        'warning': '#D97706',
+        'light-primary': '#005D90',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0077B6',
+        'light-on-primary-container': '#F3F7FF',
+        'light-secondary': '#AE2F34',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B6B',
+        'light-on-secondary-container': '#6D0010',
+        'light-tertiary': '#864A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A95F00',
+        'light-on-tertiary-container': '#FFF6F1',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F0F8FF',
+        'light-on-background': '#1E293B',
+        'light-surface': '#F0F8FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#DCE3EE',
+        'light-on-surface-variant': '#404850',
+        'light-outline': '#707881',
+        'light-outline-variant': '#BFC7D1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#94CCFF',
+        'dark-primary': '#94CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#0077B6',
+        'dark-on-primary-container': '#F3F7FF',
+        'dark-secondary': '#FFB3B0',
+        'dark-on-secondary': '#68000F',
+        'dark-secondary-container': '#901822',
+        'dark-on-secondary-container': '#FF9E9B',
+        'dark-tertiary': '#FFB877',
+        'dark-on-tertiary': '#4B2700',
+        'dark-tertiary-container': '#A95F00',
+        'dark-on-tertiary-container': '#FFF6F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#404850',
+        'dark-on-surface-variant': '#BFC7D1',
+        'dark-outline': '#8A919B',
+        'dark-outline-variant': '#404850',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#006399',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'theme-switch': '300ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'theme-switch': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'theme-switch': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface transition-colors duration-theme-switch ease-theme-switch">
+  <div class="min-h-[884px] flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Driver Header (Shell parity with DriverDispatchRoute) -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 px-gutter-md py-gutter-md transition-colors duration-theme-switch ease-theme-switch">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Courier #D-12 · Downtown Hub</span>
+          <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Driver Profile</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs">
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Verified</span>
+          </span>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="driver-profile-theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span id="driver-profile-theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Driver Identity Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-md shadow-sm transition-colors duration-theme-switch ease-theme-switch">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <span class="w-14 h-14 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_shipping</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h2 class="font-body text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Marcus Reyes</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="body-md">marcus.driver@tidefold.app</p>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary self-start">
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4.9 ★ · 142 trips</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-outlined -->
+        <a href="../driver-edit-profile/EditDriverProfile.html" data-component-id="button-outlined" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change shrink-0">
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Edit</span>
+        </a>
+      </section>
+
+      <!-- Vehicle & License Setup -->
+      <section class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+            Vehicle &amp; license setup
+          </h2>
+          <span id="profile-setup-saved" class="hidden font-body text-label-sm text-success" data-design-text-token="label-sm">Saved</span>
+        </div>
+        <div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="prof-drv-vehicle" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Vehicle type</label>
+              <select id="prof-drv-vehicle" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-sm font-body text-body-md focus:border-ocean-blue focus:ring-ocean-blue">
+                <option>Delivery Van</option>
+                <option>Motorcycle Box</option>
+                <option>Compact Hatchback</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="prof-drv-plate" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Plate number</label>
+              <input id="prof-drv-plate" type="text" value="NGR 4821" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-mono text-mono-md focus:border-ocean-blue focus:ring-ocean-blue">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="prof-drv-license" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Driver&#39;s license ID</label>
+            <input id="prof-drv-license" type="text" value="N04-18-029411" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-mono text-mono-md focus:border-ocean-blue focus:ring-ocean-blue">
+          </div>
+
+          <button id="prof-save-vehicle-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Save Vehicle &amp; License</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Verification Photos -->
+      <section class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+            Verification photos
+          </h2>
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">4 / 4 attached</span>
+        </div>
+
+        <div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+          <!-- Re-upload Request Banner (shown when hub owner flags a photo) -->
+          <div id="driver-reupload-banner" class="hidden rounded-md bg-light-secondary-container/25 dark:bg-dark-secondary-container/40 border border-light-secondary/30 dark:border-dark-secondary/30 px-gutter-sm py-gutter-xs flex items-start gap-gutter-xs">
+            <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary text-body-md shrink-0 mt-0.5" aria-hidden="true">photo_camera</span>
+            <div class="min-w-0 flex-1">
+              <p id="driver-reupload-heading" class="font-body text-label-sm text-light-secondary dark:text-dark-on-secondary-container" data-design-text-token="label-sm">Re-upload requested</p>
+              <p id="driver-reupload-note" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Please retake the flagged photo in bright light.</p>
+            </div>
+          </div>
+
+          <div data-doc-key="Vehicle" class="proof-card rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 overflow-hidden flex flex-col">
+            <img id="prof-preview-vehicle-photo" src="https://lh3.googleusercontent.com/aida/ALJJyrBHYGRYZseqQtcj2-f4woOZTMKXG9Yuo6M6nql5VNEz-i3UqB6eow6gxsLPRiXsIeWZ2ZhiYezM1sFo1bNsUIQuljuaTZXHb3gxa44a0Kh9HMfhXefW7kcOHCAtZ46UTE8wfjhCOFNgdQjOdcDYsIoDf574SBvrZ5M6foS09sKyKflycz2Bl79sOCUWr7NQFBg02Bj0B4C0wceJ2--dqMeCcN7oFvHkEy2y4WBlJzZyY_FXY3N4ulJmtouS0ILR" alt="Registered white delivery van photo for courier verification" class="w-full h-28 object-cover">
+            <div class="px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="proof-status-icon material-symbols-outlined text-success text-body-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-sm">Proof of vehicle</span>
+              </div>
+              <label class="cursor-pointer inline-flex items-center font-body text-label-sm whitespace-nowrap text-light-primary dark:text-dark-primary shrink-0" data-design-text-token="label-sm">
+                Retake
+                <input type="file" accept="image/*" capture="environment" data-preview-target="prof-preview-vehicle-photo" class="proof-file-input sr-only">
+              </label>
+            </div>
+          </div>
+
+          <div data-doc-key="Plate" class="proof-card rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 overflow-hidden flex flex-col">
+            <img id="prof-preview-plate-photo" src="https://lh3.googleusercontent.com/aida/ALJJyrBGff7AC0t6fAPpS10jJh4FRj3nqQPw6yhS1QCfUwzMT03PF_KeJGyl2_ZxD20hfsNp5KP2rwCJHcjDtbUoeBO0D-TxeXZiNI41_7zNpkTvB7OsL0hAW72y0VTx09j7n4V6zCU1QDTjm1K7cJm6uUP2F9PWz9KJ_WKVFQ5ua8mmHDnmLkpBWZtnpiWiqXAqV8UwwFY88N2RNHKY_4nk_Jp09ltKS3-cHne2FEZKJBcNad-ShxDMLDx-QcaQpg" alt="Close-up photo of vehicle license plate NGR 4821" class="w-full h-28 object-cover">
+            <div class="px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="proof-status-icon material-symbols-outlined text-success text-body-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-sm">Proof of plate number</span>
+              </div>
+              <label class="cursor-pointer inline-flex items-center font-body text-label-sm whitespace-nowrap text-light-primary dark:text-dark-primary shrink-0" data-design-text-token="label-sm">
+                Retake
+                <input type="file" accept="image/*" capture="environment" data-preview-target="prof-preview-plate-photo" class="proof-file-input sr-only">
+              </label>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Driver&#39;s license (front &amp; back)</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div data-doc-key="License Front" class="proof-card rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 overflow-hidden flex flex-col">
+                <img id="prof-preview-license-front-photo" src="https://lh3.googleusercontent.com/aida/ALJJyrCnDZV9HWjQssJwpbukv9hNuDFVPWywStG9fHhtAiQpJNA_SMiQ7QAdaq_ZjihBFxf_pDslIGUtztf5vqnctkztdsstWKHXCvchY5WMh3OH6cH4FVCrkb-eKQLkQ6fS6hpqGpBojolU4UrYmAx1DDwGpSpAD2MtmSq9lekGV82zD3S7CuksSYL1mFC1FFdOrn1XDtSixaLoQM864-anuQGIY8lgDtQbpS8xnZfaZwuUDybOmy3oXHT63UO0xzk" alt="Driver&#39;s license front side photo" class="w-full h-24 object-cover">
+                <div class="px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs min-w-0">
+                    <span class="proof-status-icon material-symbols-outlined text-success text-body-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Front</span>
+                  </div>
+                  <label class="cursor-pointer inline-flex items-center font-body text-label-sm whitespace-nowrap text-light-primary dark:text-dark-primary shrink-0" data-design-text-token="label-sm">
+                    Retake
+                    <input type="file" accept="image/*" capture="environment" data-preview-target="prof-preview-license-front-photo" class="proof-file-input sr-only">
+                  </label>
+                </div>
+              </div>
+
+              <div data-doc-key="License Back" class="proof-card rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 overflow-hidden flex flex-col">
+                <img id="prof-preview-license-back-photo" src="https://lh3.googleusercontent.com/aida/ALJJyrCNc0QzJtBhx72OdxOzoWv7jBGtuRdC8rvmiGSG7jYULUgMFLCDygjqrc0GCfrxSLPQ03Cd1wV-1XW_pYajbAu252bb2Bbep9Ip5gh9AaW39FpDxm8qKZzEhDh7XtR6v10GwuijPwylcwirpL_kqa1psq40fqvqZs-Xei6QT8Yo0ANGIwYS40ipBra6h1utkSW_-k7z3x9NgY7PvijhBSO57eT5rg9RGPP22LcFYu0DVyVln4FhHD8ojIoFSQVBSOTrsgU" alt="Driver&#39;s license back side photo" class="w-full h-24 object-cover">
+                <div class="px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs min-w-0">
+                    <span class="proof-status-icon material-symbols-outlined text-success text-body-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Back</span>
+                  </div>
+                  <label class="cursor-pointer inline-flex items-center font-body text-label-sm whitespace-nowrap text-light-primary dark:text-dark-primary shrink-0" data-design-text-token="label-sm">
+                    Retake
+                    <input type="file" accept="image/*" capture="environment" data-preview-target="prof-preview-license-back-photo" class="proof-file-input sr-only">
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payout Setup -->
+      <section class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+            Payout setup
+          </h2>
+          <a href="../driver-payout/BankAccountSetup.html" class="font-body text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Full bank setup</a>
+        </div>
+        <div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Payout e-wallet</span>
+            <div class="grid grid-cols-4 gap-gutter-xs" role="radiogroup" aria-label="Select payout e-wallet">
+              <button type="button" data-wallet="GCash" data-label="GCash payout number" data-placeholder="+63 918 442 7104" aria-pressed="true" class="prof-payout-wallet-btn py-gutter-xs px-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">GCash</span>
+              </button>
+              <button type="button" data-wallet="Maya" data-label="Maya payout number" data-placeholder="+63 918 442 7104" aria-pressed="false" class="prof-payout-wallet-btn py-gutter-xs px-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Maya</span>
+              </button>
+              <button type="button" data-wallet="GoTyme" data-label="GoTyme account number" data-placeholder="0918 442 7104" aria-pressed="false" class="prof-payout-wallet-btn py-gutter-xs px-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">GoTyme</span>
+              </button>
+              <button type="button" data-wallet="Bank" data-label="Bank account number" data-placeholder="1029 4481 9203" aria-pressed="false" class="prof-payout-wallet-btn py-gutter-xs px-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Bank</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="prof-payout-ewallet-group" class="flex flex-col gap-gutter-xs">
+            <label id="prof-payout-label" for="prof-payout" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">GCash payout number</label>
+            <input id="prof-payout" type="tel" value="+63 918 442 7104" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-mono text-mono-md focus:border-ocean-blue focus:ring-ocean-blue">
+          </div>
+
+          <!-- Bank Setup Fields (shown when Bank is selected) -->
+          <div id="prof-bank-setup-panel" class="hidden rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+            <span class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Bank account setup</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="prof-bank-name" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Bank name</label>
+              <select id="prof-bank-name" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-sm font-body text-body-md focus:border-ocean-blue focus:ring-ocean-blue">
+                <option>BPI (Bank of the Philippine Islands)</option>
+                <option>BDO Unibank</option>
+                <option>UnionBank</option>
+                <option>Metrobank</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="prof-bank-account" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Bank account number</label>
+              <input id="prof-bank-account" type="text" value="1029 4481 9203" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-mono text-mono-md focus:border-ocean-blue focus:ring-ocean-blue">
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="prof-payout-saved" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate min-w-0" data-design-text-token="label-sm">Active: GCash · +63 918 442 7104</span>
+            <button id="prof-save-payout-btn" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm whitespace-nowrap shrink-0">
+              <span data-design-text-token="label-sm">Update Payout</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Tide & Fold Courier -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs" data-design-text-token="label-sm">
+          About &amp; courier info
+        </h2>
+        <div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">
+          <div class="px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">info</span>
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">About Tide &amp; Fold Courier</p>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Tide &amp; Fold couriers connect Downtown Hub with doorstep customers. Scan every garment bag at pickup and drop-off, keep delicate hangers upright, and capture proof photos at concierge or porch delivery.
+            </p>
+          </div>
+
+          <a href="../driver-support/DriverDispatchSupport.html" class="px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">support_agent</span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Dispatch &amp; driver support</p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">24/7 live chat &amp; hub hotline</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-outline dark:text-dark-outline" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <div class="px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">verified_user</span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">App version &amp; terms</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">v2.4.1 · Courier Partner SOP</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sign Out -->
+      <section class="pt-gutter-sm pb-gutter-lg">
+        <a href="../driver-auth/DriverSignIn.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Sign Out</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Driver Bottom Navigation (Shell parity with DriverDispatchRoute, Me active) -->
+    <nav aria-label="Driver navigation" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-md py-gutter-sm transition-colors duration-theme-switch ease-theme-switch">
+      <div class="grid grid-cols-4 items-center gap-gutter-xs">
+        <a href="../driver-dispatch/DriverDispatchRoute.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">route</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Route</span>
+        </a>
+        <a href="../driver-scan/DriverScanBag.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_scanner</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Scan Bag</span>
+        </a>
+        <a href="../driver-earnings/DriverEarnings.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Earnings</span>
+        </a>
+        <a href="DriverProfileAndAbout.html" class="flex flex-col items-center gap-gutter-xs text-light-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Me</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('driver-profile-theme-toggle');
+      var icon = document.getElementById('driver-profile-theme-icon');
+      if (toggle && icon) {
+        toggle.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      function persistDriverProfileSync() {
+        try {
+          var vEl = document.getElementById('prof-drv-vehicle');
+          var pEl = document.getElementById('prof-drv-plate');
+          var lEl = document.getElementById('prof-drv-license');
+          var bNameEl = document.getElementById('prof-bank-name');
+          var bAcctEl = document.getElementById('prof-bank-account');
+          var payload = {
+            vehicleType: vEl ? vEl.value : 'Delivery Van',
+            plate: pEl ? pEl.value.trim() : 'NGR 4821',
+            license: lEl ? lEl.value.trim() : 'N04-18-029411',
+            payoutMethod: activeWallet,
+            payoutAccount: activeWallet === 'Bank'
+              ? ((bNameEl ? bNameEl.value.split(' ')[0] : 'Bank') + ' · ' + (bAcctEl ? bAcctEl.value.trim() : ''))
+              : (payoutInput ? payoutInput.value.trim() : '+63 918 442 7104')
+          };
+          localStorage.setItem('tf_driver_profile_sync', JSON.stringify(payload));
+        } catch (err) {}
+      }
+
+      var saveVehicleBtn = document.getElementById('prof-save-vehicle-btn');
+      var savedBadge = document.getElementById('profile-setup-saved');
+      if (saveVehicleBtn && savedBadge) {
+        saveVehicleBtn.addEventListener('click', function () {
+          persistDriverProfileSync();
+          savedBadge.classList.remove('hidden');
+          setTimeout(function () {
+            savedBadge.classList.add('hidden');
+          }, 2200);
+        });
+      }
+
+      var walletBtns = document.querySelectorAll('.prof-payout-wallet-btn');
+      var payoutLabel = document.getElementById('prof-payout-label');
+      var payoutInput = document.getElementById('prof-payout');
+      var ewalletGroup = document.getElementById('prof-payout-ewallet-group');
+      var bankPanel = document.getElementById('prof-bank-setup-panel');
+      var payoutSavedText = document.getElementById('prof-payout-saved');
+      var activeWallet = 'GCash';
+
+      function selectWallet(walletName) {
+        walletBtns.forEach(function (b) {
+          var match = b.dataset.wallet === walletName;
+          b.setAttribute('aria-pressed', match ? 'true' : 'false');
+          b.className = match
+            ? 'prof-payout-wallet-btn py-gutter-xs px-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm transition-colors duration-state-change'
+            : 'prof-payout-wallet-btn py-gutter-xs px-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm transition-colors duration-state-change';
+          if (match) {
+            activeWallet = walletName;
+            var isBank = activeWallet === 'Bank';
+            if (ewalletGroup) ewalletGroup.classList.toggle('hidden', isBank);
+            if (bankPanel) bankPanel.classList.toggle('hidden', !isBank);
+            if (payoutLabel && b.dataset.label) payoutLabel.textContent = b.dataset.label;
+            if (payoutInput && b.dataset.placeholder) payoutInput.setAttribute('placeholder', b.dataset.placeholder);
+          }
+        });
+      }
+
+      walletBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectWallet(btn.dataset.wallet || 'GCash');
+        });
+      });
+
+      var savePayoutBtn = document.getElementById('prof-save-payout-btn');
+      var bankNameEl = document.getElementById('prof-bank-name');
+      var bankAcctEl = document.getElementById('prof-bank-account');
+      if (savePayoutBtn && payoutSavedText) {
+        savePayoutBtn.addEventListener('click', function () {
+          persistDriverProfileSync();
+          if (activeWallet === 'Bank') {
+            var bName = bankNameEl ? bankNameEl.value.split(' ')[0] : 'Bank';
+            var bAcct = bankAcctEl ? bankAcctEl.value.trim() : '';
+            payoutSavedText.textContent = 'Updated: ' + bName + ' · ' + bAcct;
+          } else {
+            var val = payoutInput ? payoutInput.value.trim() : '';
+            payoutSavedText.textContent = 'Updated: ' + activeWallet + ' · ' + val;
+          }
+          payoutSavedText.className = 'font-body text-label-sm text-success truncate min-w-0';
+        });
+      }
+
+      try {
+        var syncedProfile = localStorage.getItem('tf_driver_profile_sync');
+        if (syncedProfile) {
+          var parsedProfile = JSON.parse(syncedProfile);
+          var vEl = document.getElementById('prof-drv-vehicle');
+          var pEl = document.getElementById('prof-drv-plate');
+          var lEl = document.getElementById('prof-drv-license');
+          if (vEl && parsedProfile.vehicleType) vEl.value = parsedProfile.vehicleType;
+          if (pEl && parsedProfile.plate) pEl.value = parsedProfile.plate;
+          if (lEl && parsedProfile.license) lEl.value = parsedProfile.license;
+          if (parsedProfile.payoutMethod) {
+            selectWallet(parsedProfile.payoutMethod);
+            if (parsedProfile.payoutMethod === 'Bank' && parsedProfile.payoutAccount) {
+              var parts = parsedProfile.payoutAccount.split(' · ');
+              if (bankAcctEl && parts[1]) bankAcctEl.value = parts[1];
+            } else if (payoutInput && parsedProfile.payoutAccount) {
+              payoutInput.value = parsedProfile.payoutAccount;
+            }
+            if (payoutSavedText && parsedProfile.payoutAccount) {
+              payoutSavedText.textContent = 'Active: ' + parsedProfile.payoutMethod + ' · ' + parsedProfile.payoutAccount;
+            }
+          }
+        }
+      } catch (err) {}
+
+      try {
+        var storedReq = localStorage.getItem('tf_driver_reupload_req');
+        if (storedReq) {
+          var parsedReq = JSON.parse(storedReq);
+          var bannerEl = document.getElementById('driver-reupload-banner');
+          var headingEl = document.getElementById('driver-reupload-heading');
+          var noteEl = document.getElementById('driver-reupload-note');
+          var flaggedDocs = Array.isArray(parsedReq.docs) && parsedReq.docs.length ? parsedReq.docs : ['License Front'];
+          if (bannerEl) bannerEl.classList.remove('hidden');
+          if (headingEl) headingEl.textContent = 'Re-upload requested · ' + flaggedDocs.join(', ');
+          if (noteEl && parsedReq.note) noteEl.textContent = parsedReq.note;
+          document.querySelectorAll('.proof-card').forEach(function (card) {
+            var key = card.getAttribute('data-doc-key');
+            var isFlagged = flaggedDocs.indexOf(key) !== -1;
+            card.className = 'proof-card rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border ' + (isFlagged ? 'border-light-secondary dark:border-dark-secondary' : 'border-light-outline-variant/60 dark:border-dark-outline-variant/60') + ' overflow-hidden flex flex-col';
+            var statusIcon = card.querySelector('.proof-status-icon');
+            if (statusIcon) {
+              statusIcon.textContent = isFlagged ? 'warning' : 'check_circle';
+              statusIcon.className = 'proof-status-icon material-symbols-outlined ' + (isFlagged ? 'text-light-secondary dark:text-dark-secondary' : 'text-success') + ' text-body-md shrink-0';
+              statusIcon.style.fontVariationSettings = isFlagged ? '' : "'FILL' 1";
+            }
+          });
+        }
+      } catch (err) {}
+
+      document.querySelectorAll('.proof-file-input').forEach(function (input) {
+        input.addEventListener('change', function () {
+          var file = input.files && input.files[0];
+          var targetId = input.getAttribute('data-preview-target');
+          var img = targetId ? document.getElementById(targetId) : null;
+          if (file && img) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+              if (e.target && e.target.result) img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            var card = input.closest('.proof-card');
+            if (card) {
+              card.className = 'proof-card rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 overflow-hidden flex flex-col';
+              var statusIcon = card.querySelector('.proof-status-icon');
+              if (statusIcon) {
+                statusIcon.textContent = 'check_circle';
+                statusIcon.className = 'proof-status-icon material-symbols-outlined text-success text-body-md shrink-0';
+                statusIcon.style.fontVariationSettings = "'FILL' 1";
+              }
+            }
+            var remainingWarnings = document.querySelectorAll('.proof-card .proof-status-icon');
+            var anyLeft = false;
+            remainingWarnings.forEach(function (ic) {
+              if (ic.textContent.trim() === 'warning') anyLeft = true;
+            });
+            var banner = document.getElementById('driver-reupload-banner');
+            if (banner && !anyLeft) banner.classList.add('hidden');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

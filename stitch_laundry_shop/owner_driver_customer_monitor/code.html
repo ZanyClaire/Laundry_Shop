@@ -1,0 +1,1075 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Driver &amp; Customer Monitor — Tide &amp; Fold</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-blue': '#0077B6',
+        'bright-coral': '#FF6B6B',
+        'ice-blue': '#F0F8FF',
+        'charcoal': '#1E293B',
+        'success': '#0D9488',
+        'warning': '#D97706',
+        'light-primary': '#005D90',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0077B6',
+        'light-on-primary-container': '#F3F7FF',
+        'light-secondary': '#AE2F34',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B6B',
+        'light-on-secondary-container': '#6D0010',
+        'light-tertiary': '#864A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A95F00',
+        'light-on-tertiary-container': '#FFF6F1',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F0F8FF',
+        'light-on-background': '#1E293B',
+        'light-surface': '#F0F8FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#DCE3EE',
+        'light-on-surface-variant': '#404850',
+        'light-outline': '#707881',
+        'light-outline-variant': '#BFC7D1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#94CCFF',
+        'dark-primary': '#94CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#0077B6',
+        'dark-on-primary-container': '#F3F7FF',
+        'dark-secondary': '#FFB3B0',
+        'dark-on-secondary': '#68000F',
+        'dark-secondary-container': '#901822',
+        'dark-on-secondary-container': '#FF9E9B',
+        'dark-tertiary': '#FFB877',
+        'dark-on-tertiary': '#4B2700',
+        'dark-tertiary-container': '#A95F00',
+        'dark-on-tertiary-container': '#FFF6F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#404850',
+        'dark-on-surface-variant': '#BFC7D1',
+        'dark-outline': '#8A919B',
+        'dark-outline-variant': '#404850',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#006399',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'theme-switch': '300ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'theme-switch': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'theme-switch': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface transition-colors duration-theme-switch ease-theme-switch">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Owner Header -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 px-gutter-xl py-gutter-md transition-colors duration-theme-switch ease-theme-switch">
+      <div class="max-w-[1280px] mx-auto flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../staff-analytics/ShopOwnerRevenueSummary.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span class="font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Revenue &amp; Sales</span>
+          </a>
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Drivers, Customers &amp; Owner Account</h1>
+            <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Downtown Hub · Pre-registered owner console</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container shrink-0">
+            <button type="button" data-directory-tab="drivers" class="dir-tab px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Drivers (4)</button>
+            <button type="button" data-directory-tab="staff" class="dir-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Staff (3)</button>
+            <button type="button" data-directory-tab="customers" class="dir-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Customers (428)</button>
+            <button type="button" data-directory-tab="claims" class="dir-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Claims (2)</button>
+            <button type="button" data-directory-tab="pricing" class="dir-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Pricing</button>
+          </div>
+
+          <a href="../staff-profile/EditStaffProfile.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">manage_accounts</span>
+            <span class="font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Account</span>
+          </a>
+
+          <button id="owner-dir-theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface shrink-0">
+            <span id="owner-dir-theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Console -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Owner-Only Access Guard (shown if tf_ops_role === 'staff') -->
+      <section id="dir-owner-guard" class="hidden rounded-lg bg-light-secondary-container/25 dark:bg-dark-secondary-container/40 border border-light-secondary/40 dark:border-dark-secondary/40 px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-secondary dark:text-dark-on-secondary-container" aria-hidden="true">lock</span>
+          <div>
+            <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Owner-only view · Staff session detected</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Driver approvals, customer directory, claims, and service pricing are restricted to Owner accounts.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <a href="../staff-intake/ShopStaffIntakeQueue.html" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-body text-label-sm whitespace-nowrap">Back to Staff Queue</a>
+          <a href="../staff-auth/OwnerSignIn.html" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm whitespace-nowrap">Owner Sign In</a>
+        </div>
+      </section>
+
+      <!-- Pre-Registered Owner Account Card -->
+      <section class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-12 h-12 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+            </span>
+            <div>
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="font-body text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Elena Santos · Shop Owner</h2>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-sm" data-design-text-token="label-sm">Pre-registered</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                Account email: <span id="owner-current-email" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">owner@tidefold.app</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button id="quick-open-add-staff" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-ocean-blue transition-colors duration-state-change whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_add</span>
+              <span class="font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Add New Staff</span>
+            </button>
+
+            <button id="toggle-email-edit" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">mail</span>
+              <span class="font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Change Owner Email</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Email Change Drawer -->
+        <div id="owner-email-panel" class="hidden pt-gutter-md border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 grid grid-cols-12 gap-gutter-md items-end">
+          <div class="col-span-5 flex flex-col gap-gutter-xs">
+            <label for="new-owner-email" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">New owner email</label>
+            <input id="new-owner-email" type="email" value="elena.santos@tidefold.app" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-ocean-blue focus:ring-ocean-blue">
+          </div>
+          <div class="col-span-4 flex flex-col gap-gutter-xs">
+            <label for="owner-verify-code" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Email verification code</label>
+            <input id="owner-verify-code" type="text" value="849210" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-mono text-mono-md focus:border-ocean-blue focus:ring-ocean-blue">
+          </div>
+          <div class="col-span-3 flex items-center gap-gutter-xs">
+            <button id="save-owner-email" type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-ocean-blue transition-colors duration-state-change font-body text-label-sm">
+              <span data-design-text-token="label-sm">Update Email</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Monitoring KPI Strip -->
+      <section class="grid grid-cols-4 items-stretch gap-gutter-md">
+        <div class="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Active drivers</span>
+          <p class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">3 / 4</p>
+          <span id="pending-driver-count" class="font-body text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">1 pending approval</span>
+        </div>
+
+        <div class="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Active pickups now</span>
+          <p class="font-headline text-headline-lg text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="headline-lg">14</p>
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">All routes on schedule</span>
+        </div>
+
+        <div class="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Registered customers</span>
+          <p class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">428</p>
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">34 Tide+ weekly plans</span>
+        </div>
+
+        <div class="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Customer care flags</span>
+          <p class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">1</p>
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">Collar stain note · #TF-4082</span>
+        </div>
+      </section>
+
+      <!-- Drivers Monitor Panel -->
+      <section id="panel-drivers" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-body text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Driver fleet &amp; onboarding</h2>
+            <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Approve new driver sign-ups, monitor live routes, or pause accounts</p>
+          </div>
+          <a href="../driver-register/DriverRegistration.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-sm">Open Driver Sign-Up Form</span>
+          </a>
+        </div>
+
+        <div class="divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">
+          <!-- Driver 1 -->
+          <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+            <div class="col-span-3">
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Marcus Reyes</p>
+              <p id="marcus-vehicle-meta" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Van · NGR 4821 · 4.9 ★</p>
+              <p id="marcus-payout-meta" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Payout: GCash · +63 918 442 7104</p>
+            </div>
+            <div class="col-span-3">
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Makati North Route</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">6 stops remaining</p>
+            </div>
+            <div class="col-span-3">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary">
+                <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+                <span class="font-body text-label-sm" data-design-text-token="label-sm">On Route</span>
+              </span>
+            </div>
+            <div class="col-span-3 flex justify-end gap-gutter-xs">
+              <a href="../driver-dispatch/DriverDispatchRoute.html" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">Track Route</a>
+            </div>
+          </div>
+
+          <!-- Driver 2 -->
+          <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+            <div class="col-span-3">
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Jeric Dela Cruz</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Moto · 712-UQX · 4.8 ★</p>
+            </div>
+            <div class="col-span-3">
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">BGC Express Zone</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">4 stops remaining</p>
+            </div>
+            <div class="col-span-3">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary">
+                <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+                <span class="font-body text-label-sm" data-design-text-token="label-sm">On Route</span>
+              </span>
+            </div>
+            <div class="col-span-3 flex justify-end gap-gutter-xs">
+              <a href="../driver-dispatch/DriverDispatchRoute.html" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">Track Route</a>
+            </div>
+          </div>
+
+          <!-- Driver 3 -->
+          <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+            <div class="col-span-3">
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Paolo Villanueva</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Van · NBA 9032 · 4.9 ★</p>
+            </div>
+            <div class="col-span-3">
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Downtown Hub Standby</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">12 trips completed today</p>
+            </div>
+            <div class="col-span-3">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm" data-design-text-token="label-sm">Available</span>
+            </div>
+            <div class="col-span-3 flex justify-end gap-gutter-xs">
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">Assign Batch</button>
+            </div>
+          </div>
+
+          <!-- Driver 4 (Pending Applicant) -->
+          <div class="px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-12 gap-gutter-md items-center">
+              <div class="col-span-3">
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Carlo Mendoza</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Van · NGR 4821 · New</p>
+              </div>
+              <div class="col-span-3">
+                <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">License N04-18-029411</p>
+                <p id="carlo-photo-summary" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">4 verification photos attached</p>
+              </div>
+              <div class="col-span-2">
+                <span id="carlo-status-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container/25 dark:bg-dark-secondary-container text-light-secondary dark:text-dark-on-secondary-container font-body text-label-sm" data-design-text-token="label-sm">Pending Approval</span>
+              </div>
+              <div class="col-span-4 flex justify-end items-center gap-gutter-xs flex-wrap">
+                <button id="reupload-carlo-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">Request Re-upload</button>
+                <button id="reject-carlo-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full border border-light-error/50 dark:border-dark-error/50 text-light-error dark:text-dark-error font-body text-label-sm hover:bg-light-error/10 dark:hover:bg-dark-error/10 transition-colors duration-state-change">Reject</button>
+                <button id="approve-carlo-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm">Approve Driver</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-gutter-sm">
+              <button type="button" data-doc-src="../../images/driver_vehicle_proof.jpg" data-doc-title="Carlo Mendoza · Proof of Vehicle (Van)" class="doc-preview-trigger text-left rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 overflow-hidden hover:border-ocean-blue dark:hover:border-dark-primary transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHYGRYZseqQtcj2-f4woOZTMKXG9Yuo6M6nql5VNEz-i3UqB6eow6gxsLPRiXsIeWZ2ZhiYezM1sFo1bNsUIQuljuaTZXHb3gxa44a0Kh9HMfhXefW7kcOHCAtZ46UTE8wfjhCOFNgdQjOdcDYsIoDf574SBvrZ5M6foS09sKyKflycz2Bl79sOCUWr7NQFBg02Bj0B4C0wceJ2--dqMeCcN7oFvHkEy2y4WBlJzZyY_FXY3N4ulJmtouS0ILR" alt="Carlo Mendoza vehicle photo" class="w-full h-20 object-cover">
+                <p class="px-gutter-sm py-gutter-xs font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Vehicle · Van</p>
+              </button>
+              <button type="button" data-doc-src="../../images/driver_plate_proof.jpg" data-doc-title="Carlo Mendoza · Proof of Plate (NGR 4821)" class="doc-preview-trigger text-left rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 overflow-hidden hover:border-ocean-blue dark:hover:border-dark-primary transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGff7AC0t6fAPpS10jJh4FRj3nqQPw6yhS1QCfUwzMT03PF_KeJGyl2_ZxD20hfsNp5KP2rwCJHcjDtbUoeBO0D-TxeXZiNI41_7zNpkTvB7OsL0hAW72y0VTx09j7n4V6zCU1QDTjm1K7cJm6uUP2F9PWz9KJ_WKVFQ5ua8mmHDnmLkpBWZtnpiWiqXAqV8UwwFY88N2RNHKY_4nk_Jp09ltKS3-cHne2FEZKJBcNad-ShxDMLDx-QcaQpg" alt="Carlo Mendoza plate NGR 4821 photo" class="w-full h-20 object-cover">
+                <p class="px-gutter-sm py-gutter-xs font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Plate · NGR 4821</p>
+              </button>
+              <button type="button" data-doc-src="../../images/driver_license_proof.jpg" data-doc-title="Carlo Mendoza · Driver&#39;s License (Front)" class="doc-preview-trigger text-left rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 overflow-hidden hover:border-ocean-blue dark:hover:border-dark-primary transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnDZV9HWjQssJwpbukv9hNuDFVPWywStG9fHhtAiQpJNA_SMiQ7QAdaq_ZjihBFxf_pDslIGUtztf5vqnctkztdsstWKHXCvchY5WMh3OH6cH4FVCrkb-eKQLkQ6fS6hpqGpBojolU4UrYmAx1DDwGpSpAD2MtmSq9lekGV82zD3S7CuksSYL1mFC1FFdOrn1XDtSixaLoQM864-anuQGIY8lgDtQbpS8xnZfaZwuUDybOmy3oXHT63UO0xzk" alt="Carlo Mendoza driver license front photo" class="w-full h-20 object-cover">
+                <p class="px-gutter-sm py-gutter-xs font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">License · Front</p>
+              </button>
+              <button type="button" data-doc-src="../../images/driver_license_back_proof.jpg" data-doc-title="Carlo Mendoza · Driver&#39;s License (Back)" class="doc-preview-trigger text-left rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 overflow-hidden hover:border-ocean-blue dark:hover:border-dark-primary transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNc0QzJtBhx72OdxOzoWv7jBGtuRdC8rvmiGSG7jYULUgMFLCDygjqrc0GCfrxSLPQ03Cd1wV-1XW_pYajbAu252bb2Bbep9Ip5gh9AaW39FpDxm8qKZzEhDh7XtR6v10GwuijPwylcwirpL_kqa1psq40fqvqZs-Xei6QT8Yo0ANGIwYS40ipBra6h1utkSW_-k7z3x9NgY7PvijhBSO57eT5rg9RGPP22LcFYu0DVyVln4FhHD8ojIoFSQVBSOTrsgU" alt="Carlo Mendoza driver license back photo" class="w-full h-20 object-cover">
+                <p class="px-gutter-sm py-gutter-xs font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">License · Back</p>
+              </button>
+            </div>
+
+            <!-- Inline Re-upload / Reject Note Drawer -->
+            <div id="carlo-review-drawer" class="hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <p id="carlo-review-title" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Request clearer verification photo(s)</p>
+                <button id="carlo-review-cancel" type="button" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Cancel</button>
+              </div>
+              <div id="carlo-reupload-chips" class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" data-flag-doc="Vehicle" class="carlo-doc-flag px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">Vehicle</button>
+                <button type="button" data-flag-doc="Plate" class="carlo-doc-flag px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">Plate</button>
+                <button type="button" data-flag-doc="License Front" class="carlo-doc-flag px-gutter-sm py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm">License Front</button>
+                <button type="button" data-flag-doc="License Back" class="carlo-doc-flag px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">License Back</button>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <input id="carlo-review-note" type="text" value="Glare on license front — please retake in bright light" class="flex-1 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-body text-body-md focus:border-ocean-blue focus:ring-ocean-blue">
+                <button id="carlo-review-submit" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm shrink-0">Send Re-upload Request</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customers Monitor Panel -->
+      <section id="panel-customers" class="hidden rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-body text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Customer accounts &amp; order activity</h2>
+            <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Monitor Tide+ subscribers, recent bookings, and garment care flags</p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">428 registered</span>
+        </div>
+
+        <div class="divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">
+          <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+            <div class="col-span-3">
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Maya Lin</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+63 917 ••• 4829</p>
+            </div>
+            <div class="col-span-3">
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Tide+ Weekly Plan</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Last order #TF-4095 · ₱360</p>
+            </div>
+            <div class="col-span-3">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-sm" data-design-text-token="label-sm">Active · 14 orders</span>
+            </div>
+            <div class="col-span-3 flex justify-end">
+              <a href="../staff-intake/ShopStaffIntakeQueue.html" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">View Queue</a>
+            </div>
+          </div>
+
+          <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+            <div class="col-span-3">
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Liam K.</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+63 917 ••• 1192</p>
+            </div>
+            <div class="col-span-3">
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Express 3-Hour</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Last order #TF-4085 · ₱490</p>
+            </div>
+            <div class="col-span-3">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm" data-design-text-token="label-sm">Active · 6 orders</span>
+            </div>
+            <div class="col-span-3 flex justify-end">
+              <a href="../staff-intake/ShopStaffIntakeQueue.html" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">View Queue</a>
+            </div>
+          </div>
+
+          <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+            <div class="col-span-3">
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Priya S.</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+63 918 ••• 3304</p>
+            </div>
+            <div class="col-span-3">
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Wash &amp; Fold</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Last order #TF-4079 · ₱740</p>
+            </div>
+            <div class="col-span-3">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-sm" data-design-text-token="label-sm">Ready · 9 orders</span>
+            </div>
+            <div class="col-span-3 flex justify-end">
+              <a href="../staff-intake/ShopStaffIntakeQueue.html" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">View Queue</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Claims & Care Flags Panel -->
+      <section id="panel-claims" class="hidden rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-body text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Lost &amp; found and care claims</h2>
+            <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Review garment flags, match unclaimed items, or issue store credit</p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">2 open</span>
+        </div>
+
+        <div class="divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">
+          <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+            <div class="col-span-3">
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">#TF-4082 · Maya Lin</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Collar pre-treat note</p>
+            </div>
+            <div class="col-span-4">
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Espresso stain on white linen shirt</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Handled at Dryer #07 · Photo verified</p>
+            </div>
+            <div class="col-span-2">
+              <span class="claim-badge inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container/25 dark:bg-dark-secondary-container text-light-secondary dark:text-dark-on-secondary-container font-body text-label-sm" data-design-text-token="label-sm">In Review</span>
+            </div>
+            <div class="col-span-3 flex justify-end gap-gutter-xs">
+              <button type="button" class="resolve-claim-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm">Mark Resolved</button>
+            </div>
+          </div>
+
+          <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+            <div class="col-span-3">
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">#TF-4074 · Noah T.</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Lost &amp; found report</p>
+            </div>
+            <div class="col-span-4">
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Missing navy wool sweater from rack</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Found in Rack B-02 · Ready for courier</p>
+            </div>
+            <div class="col-span-2">
+              <span class="claim-badge inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container/25 dark:bg-dark-secondary-container text-light-secondary dark:text-dark-on-secondary-container font-body text-label-sm" data-design-text-token="label-sm">Item Found</span>
+            </div>
+            <div class="col-span-3 flex justify-end gap-gutter-xs">
+              <button type="button" class="resolve-claim-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm">Dispatch &amp; Close</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Staff Roster Panel -->
+      <section id="panel-staff" class="hidden rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-body text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Shop staff roster &amp; shifts</h2>
+            <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Manage counter, washer, and folding staff accounts at Downtown Hub</p>
+          </div>
+          <button id="toggle-add-staff-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-sm">Add Staff Member</span>
+          </button>
+        </div>
+
+        <!-- Add Staff Drawer -->
+        <div id="add-staff-drawer" class="hidden px-gutter-lg py-gutter-md bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 grid grid-cols-12 gap-gutter-md items-end">
+          <div class="col-span-3 flex flex-col gap-gutter-xs">
+            <label for="new-staff-name" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Full name</label>
+            <input id="new-staff-name" type="text" placeholder="e.g. Marco Tan" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-body text-body-md focus:border-ocean-blue focus:ring-ocean-blue">
+          </div>
+          <div class="col-span-3 flex flex-col gap-gutter-xs">
+            <label for="new-staff-role" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Floor role</label>
+            <select id="new-staff-role" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs font-body text-body-md focus:border-ocean-blue focus:ring-ocean-blue">
+              <option>Front Desk &amp; Intake</option>
+              <option>Washer &amp; Dryer Tech</option>
+              <option>QC &amp; Folding</option>
+            </select>
+          </div>
+          <div class="col-span-2 flex flex-col gap-gutter-xs">
+            <label for="new-staff-shift" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Shift</label>
+            <select id="new-staff-shift" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs font-body text-body-md focus:border-ocean-blue focus:ring-ocean-blue">
+              <option>7:00 AM – 4:00 PM</option>
+              <option>10:00 AM – 7:00 PM</option>
+              <option>1:00 PM – 10:00 PM</option>
+            </select>
+          </div>
+          <div class="col-span-2 flex flex-col gap-gutter-xs">
+            <label for="new-staff-email" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Staff email</label>
+            <input id="new-staff-email" type="email" placeholder="marco@tidefold.app" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-body text-body-md focus:border-ocean-blue focus:ring-ocean-blue">
+          </div>
+          <div class="col-span-2">
+            <button id="save-new-staff-btn" type="button" class="w-full px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm whitespace-nowrap">Create Staff</button>
+          </div>
+        </div>
+
+        <div id="staff-added-banner" class="hidden px-gutter-lg py-gutter-sm bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+          <span id="staff-added-msg" class="font-body text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">New floor-only staff account created.</span>
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Scope: Intake · Machines · Kiosk</span>
+        </div>
+
+        <div id="staff-roster-list" class="divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">
+          <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+            <div class="col-span-3">
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Hannah Lim</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">hannah.staff@tidefold.app</p>
+            </div>
+            <div class="col-span-3">
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Front Desk &amp; Intake</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">7:00 AM – 4:00 PM</p>
+            </div>
+            <div class="col-span-3">
+              <span class="staff-shift-badge inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-sm" data-design-text-token="label-sm">On Shift</span>
+            </div>
+            <div class="col-span-3 flex justify-end gap-gutter-xs">
+              <button type="button" class="toggle-staff-shift-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">End Shift</button>
+            </div>
+          </div>
+
+          <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+            <div class="col-span-3">
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Benito Cruz</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">benito.staff@tidefold.app</p>
+            </div>
+            <div class="col-span-3">
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Washer &amp; Dryer Tech</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">10:00 AM – 7:00 PM</p>
+            </div>
+            <div class="col-span-3">
+              <span class="staff-shift-badge inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-sm" data-design-text-token="label-sm">On Shift</span>
+            </div>
+            <div class="col-span-3 flex justify-end gap-gutter-xs">
+              <button type="button" class="toggle-staff-shift-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">End Shift</button>
+            </div>
+          </div>
+
+          <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+            <div class="col-span-3">
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Lea Navarro</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">lea.staff@tidefold.app</p>
+            </div>
+            <div class="col-span-3">
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">QC &amp; Folding</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">1:00 PM – 10:00 PM</p>
+            </div>
+            <div class="col-span-3">
+              <span class="staff-shift-badge inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm" data-design-text-token="label-sm">Off Shift</span>
+            </div>
+            <div class="col-span-3 flex justify-end gap-gutter-xs">
+              <button type="button" class="toggle-staff-shift-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">Start Shift</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Service Pricing Editor Panel -->
+      <section id="panel-pricing" class="hidden rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-body text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Service catalog &amp; ₱/kg rates</h2>
+            <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Adjust base laundry rates synced to the mobile app and in-store kiosk</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="pricing-saved-badge" class="hidden font-body text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Rates saved</span>
+            <button id="save-pricing-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm">Save Rates</button>
+          </div>
+        </div>
+
+        <div class="divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">
+          <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+            <div class="col-span-5">
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Wash &amp; Fold</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Everyday clothes · 4 kg minimum</p>
+            </div>
+            <div class="col-span-4">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Unit: per kg</span>
+            </div>
+            <div class="col-span-3 flex items-center justify-end gap-gutter-xs">
+              <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-md">₱</span>
+              <input type="number" value="45" class="w-24 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs font-mono text-mono-md text-right tabular-nums focus:border-ocean-blue focus:ring-ocean-blue">
+            </div>
+          </div>
+
+          <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+            <div class="col-span-5">
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Express 3-Hour</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Priority washer &amp; dryer lane</p>
+            </div>
+            <div class="col-span-4">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Unit: per kg</span>
+            </div>
+            <div class="col-span-3 flex items-center justify-end gap-gutter-xs">
+              <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-md">₱</span>
+              <input type="number" value="75" class="w-24 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs font-mono text-mono-md text-right tabular-nums focus:border-ocean-blue focus:ring-ocean-blue">
+            </div>
+          </div>
+
+          <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+            <div class="col-span-5">
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Delicates &amp; Dry Clean</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Barong, blazers &amp; silk</p>
+            </div>
+            <div class="col-span-4">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Unit: per piece</span>
+            </div>
+            <div class="col-span-3 flex items-center justify-end gap-gutter-xs">
+              <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-md">₱</span>
+              <input type="number" value="160" class="w-24 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs font-mono text-mono-md text-right tabular-nums focus:border-ocean-blue focus:ring-ocean-blue">
+            </div>
+          </div>
+
+          <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+            <div class="col-span-5">
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Comforter &amp; Bedding</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Heavy-load sanitize cycle</p>
+            </div>
+            <div class="col-span-4">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Unit: per piece</span>
+            </div>
+            <div class="col-span-3 flex items-center justify-end gap-gutter-xs">
+              <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-md">₱</span>
+              <input type="number" value="220" class="w-24 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs font-mono text-mono-md text-right tabular-nums focus:border-ocean-blue focus:ring-ocean-blue">
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('owner-dir-theme-toggle');
+      var icon = document.getElementById('owner-dir-theme-icon');
+      if (toggle && icon) {
+        toggle.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      var emailEditBtn = document.getElementById('toggle-email-edit');
+      var emailPanel = document.getElementById('owner-email-panel');
+      var saveEmailBtn = document.getElementById('save-owner-email');
+      var newEmailInput = document.getElementById('new-owner-email');
+      var currentEmailLabel = document.getElementById('owner-current-email');
+
+      if (emailEditBtn && emailPanel) {
+        emailEditBtn.addEventListener('click', function () {
+          emailPanel.classList.toggle('hidden');
+        });
+      }
+
+      if (saveEmailBtn && newEmailInput && currentEmailLabel && emailPanel) {
+        saveEmailBtn.addEventListener('click', function () {
+          var val = newEmailInput.value.trim();
+          if (val) {
+            currentEmailLabel.textContent = val;
+            emailPanel.classList.add('hidden');
+          }
+        });
+      }
+
+      var approveBtn = document.getElementById('approve-carlo-btn');
+      var reuploadBtn = document.getElementById('reupload-carlo-btn');
+      var rejectBtn = document.getElementById('reject-carlo-btn');
+      var carloBadge = document.getElementById('carlo-status-badge');
+      var carloSummary = document.getElementById('carlo-photo-summary');
+      var pendingCount = document.getElementById('pending-driver-count');
+      var reviewDrawer = document.getElementById('carlo-review-drawer');
+      var reviewTitle = document.getElementById('carlo-review-title');
+      var reuploadChips = document.getElementById('carlo-reupload-chips');
+      var reviewNote = document.getElementById('carlo-review-note');
+      var reviewSubmit = document.getElementById('carlo-review-submit');
+      var reviewCancel = document.getElementById('carlo-review-cancel');
+      var reviewMode = 'reupload';
+
+      document.querySelectorAll('.carlo-doc-flag').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var selected = chip.classList.contains('bg-light-primary');
+          chip.classList.toggle('bg-light-primary', !selected);
+          chip.classList.toggle('dark:bg-dark-primary', !selected);
+          chip.classList.toggle('text-light-on-primary', !selected);
+          chip.classList.toggle('dark:text-dark-on-primary', !selected);
+          chip.classList.toggle('border', selected);
+          chip.classList.toggle('border-light-outline-variant', selected);
+          chip.classList.toggle('dark:border-dark-outline-variant', selected);
+          chip.classList.toggle('text-light-on-surface', selected);
+          chip.classList.toggle('dark:text-dark-on-surface', selected);
+        });
+      });
+
+      if (reuploadBtn && reviewDrawer && reviewTitle && reuploadChips && reviewNote && reviewSubmit) {
+        reuploadBtn.addEventListener('click', function () {
+          reviewMode = 'reupload';
+          reviewTitle.textContent = 'Request clearer verification photo(s)';
+          reuploadChips.classList.remove('hidden');
+          reviewNote.value = 'Glare on license front — please retake in bright light';
+          reviewSubmit.textContent = 'Send Re-upload Request';
+          reviewSubmit.className = 'px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm shrink-0';
+          reviewDrawer.classList.remove('hidden');
+        });
+      }
+
+      if (rejectBtn && reviewDrawer && reviewTitle && reuploadChips && reviewNote && reviewSubmit) {
+        rejectBtn.addEventListener('click', function () {
+          reviewMode = 'reject';
+          reviewTitle.textContent = 'Reject driver application';
+          reuploadChips.classList.add('hidden');
+          reviewNote.value = 'Expired or mismatched license details';
+          reviewSubmit.textContent = 'Confirm Reject';
+          reviewSubmit.className = 'px-gutter-md py-gutter-xs rounded-full bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error font-body text-label-sm shrink-0';
+          reviewDrawer.classList.remove('hidden');
+        });
+      }
+
+      if (reviewCancel && reviewDrawer) {
+        reviewCancel.addEventListener('click', function () {
+          reviewDrawer.classList.add('hidden');
+        });
+      }
+
+      if (reviewSubmit && reviewDrawer && carloBadge) {
+        reviewSubmit.addEventListener('click', function () {
+          var noteText = reviewNote ? reviewNote.value.trim() : '';
+          if (reviewMode === 'reupload') {
+            var flagged = [];
+            document.querySelectorAll('.carlo-doc-flag').forEach(function (chip) {
+              if (chip.classList.contains('bg-light-primary')) {
+                flagged.push(chip.getAttribute('data-flag-doc'));
+              }
+            });
+            carloBadge.textContent = 'Re-upload Requested';
+            carloBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container/25 dark:bg-dark-secondary-container text-light-secondary dark:text-dark-on-secondary-container font-body text-label-sm';
+            if (carloSummary) {
+              carloSummary.textContent = flagged.length ? 'Re-upload needed: ' + flagged.join(', ') : (noteText || 'Re-upload requested');
+            }
+            try {
+              localStorage.setItem('tf_driver_app_status', 'reupload');
+              localStorage.setItem('tf_driver_reupload_req', JSON.stringify({
+                docs: flagged.length ? flagged : ['License Front'],
+                note: noteText || 'Please retake in bright light'
+              }));
+            } catch (err) {}
+          } else {
+            carloBadge.textContent = 'Rejected';
+            carloBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container/25 dark:bg-dark-error-container text-light-error dark:text-dark-on-error-container font-body text-label-sm';
+            if (carloSummary && noteText) carloSummary.textContent = 'Rejected: ' + noteText;
+            try {
+              localStorage.setItem('tf_driver_app_status', 'rejected');
+              localStorage.setItem('tf_driver_reject_note', noteText || 'Application did not meet hub requirements.');
+            } catch (err) {}
+            if (reuploadBtn) reuploadBtn.classList.add('hidden');
+            if (rejectBtn) rejectBtn.classList.add('hidden');
+            if (approveBtn) {
+              approveBtn.textContent = 'Reconsider';
+              approveBtn.className = 'px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm';
+            }
+            if (pendingCount) pendingCount.textContent = '0 pending approval';
+          }
+          reviewDrawer.classList.add('hidden');
+        });
+      }
+
+      if (approveBtn && carloBadge) {
+        approveBtn.addEventListener('click', function () {
+          try {
+            localStorage.setItem('tf_driver_app_status', 'approved');
+            localStorage.removeItem('tf_driver_reupload_req');
+            localStorage.removeItem('tf_driver_reject_note');
+          } catch (err) {}
+          if (reviewDrawer) reviewDrawer.classList.add('hidden');
+          if (reuploadBtn) reuploadBtn.classList.add('hidden');
+          if (rejectBtn) rejectBtn.classList.add('hidden');
+          carloBadge.textContent = 'Approved · Active';
+          carloBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-sm';
+          if (carloSummary) carloSummary.textContent = '4 verification photos verified';
+          approveBtn.textContent = 'Assign Batch';
+          approveBtn.className = 'px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm';
+          if (pendingCount) pendingCount.textContent = '0 pending approval';
+        });
+      }
+
+      var dirTabs = document.querySelectorAll('.dir-tab');
+      var driversPanel = document.getElementById('panel-drivers');
+      var staffPanel = document.getElementById('panel-staff');
+      var customersPanel = document.getElementById('panel-customers');
+      var claimsPanel = document.getElementById('panel-claims');
+      var pricingPanel = document.getElementById('panel-pricing');
+      dirTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-directory-tab');
+          dirTabs.forEach(function (item) {
+            var active = item === tab;
+            item.classList.toggle('bg-light-primary', active);
+            item.classList.toggle('dark:bg-dark-primary', active);
+            item.classList.toggle('text-light-on-primary', active);
+            item.classList.toggle('dark:text-dark-on-primary', active);
+            item.classList.toggle('text-light-on-surface-variant', !active);
+            item.classList.toggle('dark:text-dark-on-surface-variant', !active);
+          });
+          if (driversPanel) driversPanel.classList.toggle('hidden', target !== 'drivers');
+          if (staffPanel) staffPanel.classList.toggle('hidden', target !== 'staff');
+          if (customersPanel) customersPanel.classList.toggle('hidden', target !== 'customers');
+          if (claimsPanel) claimsPanel.classList.toggle('hidden', target !== 'claims');
+          if (pricingPanel) pricingPanel.classList.toggle('hidden', target !== 'pricing');
+        });
+      });
+
+      var addStaffBtn = document.getElementById('toggle-add-staff-btn');
+      var quickAddStaffBtn = document.getElementById('quick-open-add-staff');
+      var addStaffDrawer = document.getElementById('add-staff-drawer');
+      var saveStaffBtn = document.getElementById('save-new-staff-btn');
+      var staffList = document.getElementById('staff-roster-list');
+      var staffAddedBanner = document.getElementById('staff-added-banner');
+      var staffAddedMsg = document.getElementById('staff-added-msg');
+      var staffTabBtn = document.querySelector('[data-directory-tab="staff"]');
+
+      function updateStaffTabCount() {
+        if (staffTabBtn && staffList) {
+          staffTabBtn.textContent = 'Staff (' + staffList.children.length + ')';
+        }
+      }
+
+      if (addStaffBtn && addStaffDrawer) {
+        addStaffBtn.addEventListener('click', function () {
+          addStaffDrawer.classList.toggle('hidden');
+        });
+      }
+      if (quickAddStaffBtn && addStaffDrawer) {
+        quickAddStaffBtn.addEventListener('click', function () {
+          if (staffTabBtn) staffTabBtn.click();
+          addStaffDrawer.classList.remove('hidden');
+          var nameInput = document.getElementById('new-staff-name');
+          if (nameInput) nameInput.focus();
+        });
+      }
+
+      function bindShiftButtons() {
+        document.querySelectorAll('.toggle-staff-shift-btn').forEach(function (btn) {
+          btn.onclick = function () {
+            var row = btn.closest('.grid');
+            var badge = row ? row.querySelector('.staff-shift-badge') : null;
+            var onShift = badge && badge.textContent.trim() === 'On Shift';
+            if (badge) {
+              badge.textContent = onShift ? 'Off Shift' : 'On Shift';
+              badge.className = onShift
+                ? 'staff-shift-badge inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm'
+                : 'staff-shift-badge inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-sm';
+            }
+            btn.textContent = onShift ? 'Start Shift' : 'End Shift';
+          };
+        });
+      }
+      bindShiftButtons();
+
+      function appendStaffRow(entry) {
+        if (!staffList) return;
+        var row = document.createElement('div');
+        row.className = 'px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center';
+        row.innerHTML = '<div class="col-span-3"><p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">' + entry.name + ' <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">' + entry.id + '</span></p><p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + entry.email + '</p></div>'
+          + '<div class="col-span-3"><p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">' + entry.role + '</p><p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + entry.shift + '</p></div>'
+          + '<div class="col-span-3"><span class="staff-shift-badge inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-sm">On Shift</span></div>'
+          + '<div class="col-span-3 flex justify-end gap-gutter-xs"><button type="button" class="toggle-staff-shift-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">End Shift</button></div>';
+        staffList.appendChild(row);
+        bindShiftButtons();
+        updateStaffTabCount();
+      }
+
+      try {
+        var savedStaff = JSON.parse(localStorage.getItem('tf_owner_staff_list') || '[]');
+        if (Array.isArray(savedStaff)) {
+          savedStaff.forEach(appendStaffRow);
+        }
+      } catch (e) {}
+
+      if (saveStaffBtn && staffList && addStaffDrawer) {
+        saveStaffBtn.addEventListener('click', function () {
+          var nameEl = document.getElementById('new-staff-name');
+          var roleEl = document.getElementById('new-staff-role');
+          var shiftEl = document.getElementById('new-staff-shift');
+          var emailEl = document.getElementById('new-staff-email');
+          var name = (nameEl.value || '').trim() || 'Marco Tan';
+          var role = roleEl.value || 'Front Desk & Intake';
+          var shift = shiftEl ? shiftEl.value : '7:00 AM – 4:00 PM';
+          var email = (emailEl.value || '').trim() || 'marco.staff@tidefold.app';
+          var nextId = 'TF-STF-0' + (staffList.children.length + 2);
+          var entry = { id: nextId, name: name, role: role, shift: shift, email: email };
+          appendStaffRow(entry);
+          try {
+            var cur = JSON.parse(localStorage.getItem('tf_owner_staff_list') || '[]');
+            cur.push(entry);
+            localStorage.setItem('tf_owner_staff_list', JSON.stringify(cur));
+          } catch (e) {}
+          if (staffAddedBanner && staffAddedMsg) {
+            staffAddedMsg.textContent = 'Added ' + name + ' (' + nextId + ') · Floor-only access active';
+            staffAddedBanner.classList.remove('hidden');
+          }
+          nameEl.value = '';
+          emailEl.value = '';
+          addStaffDrawer.classList.add('hidden');
+        });
+      }
+
+      var savePricingBtn = document.getElementById('save-pricing-btn');
+      var pricingBadge = document.getElementById('pricing-saved-badge');
+      if (savePricingBtn && pricingBadge) {
+        savePricingBtn.addEventListener('click', function () {
+          pricingBadge.classList.remove('hidden');
+        });
+      }
+
+      document.querySelectorAll('.resolve-claim-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('.grid');
+          var badge = row ? row.querySelector('.claim-badge') : null;
+          if (badge) {
+            badge.textContent = 'Resolved';
+            badge.className = 'claim-badge inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-sm';
+          }
+          btn.textContent = 'Closed';
+          btn.disabled = true;
+          btn.className = 'px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm';
+        });
+      });
+
+      var lightbox = document.getElementById('doc-lightbox');
+      var lightboxImg = document.getElementById('doc-lightbox-img');
+      var lightboxTitle = document.getElementById('doc-lightbox-title');
+      var lightboxClose = document.getElementById('doc-lightbox-close');
+
+      function closeLightbox() {
+        if (lightbox) lightbox.classList.add('hidden');
+      }
+
+      document.querySelectorAll('.doc-preview-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var src = trigger.getAttribute('data-doc-src');
+          var title = trigger.getAttribute('data-doc-title');
+          if (lightboxImg && src) lightboxImg.src = src;
+          if (lightboxTitle && title) lightboxTitle.textContent = title;
+          if (lightbox) lightbox.classList.remove('hidden');
+        });
+      });
+
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      try {
+        var syncedDriver = localStorage.getItem('tf_driver_profile_sync');
+        if (syncedDriver) {
+          var d = JSON.parse(syncedDriver);
+          var marcusVeh = document.getElementById('marcus-vehicle-meta');
+          var marcusPay = document.getElementById('marcus-payout-meta');
+          if (marcusVeh && (d.vehicleType || d.plate)) {
+            var shortType = d.vehicleType === 'Motorcycle Box' ? 'Moto' : (d.vehicleType === 'Compact Hatchback' ? 'Hatch' : 'Van');
+            marcusVeh.textContent = shortType + ' · ' + (d.plate || 'NGR 4821') + ' · 4.9 ★';
+          }
+          if (marcusPay && d.payoutMethod) {
+            marcusPay.textContent = 'Payout: ' + d.payoutMethod + (d.payoutAccount ? ' · ' + d.payoutAccount : '');
+          }
+        }
+      } catch (err) {}
+      try {
+        var opsRole = localStorage.getItem('tf_ops_role') || 'owner';
+        var dirGuard = document.getElementById('dir-owner-guard');
+        if (dirGuard && opsRole === 'staff') {
+          dirGuard.classList.remove('hidden');
+        }
+      } catch (err) {}
+    })();
+  </script>
+
+  <!-- Document Lightbox Modal -->
+  <div id="doc-lightbox" role="dialog" aria-modal="true" aria-labelledby="doc-lightbox-title" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-gutter-xl">
+    <div class="max-w-2xl w-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 overflow-hidden shadow-lg">
+      <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-md">
+        <p id="doc-lightbox-title" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Verification Photo</p>
+        <button id="doc-lightbox-close" type="button" aria-label="Close preview" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-gutter-md bg-light-surface-container-low dark:bg-dark-surface-container">
+        <img id="doc-lightbox-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBHYGRYZseqQtcj2-f4woOZTMKXG9Yuo6M6nql5VNEz-i3UqB6eow6gxsLPRiXsIeWZ2ZhiYezM1sFo1bNsUIQuljuaTZXHb3gxa44a0Kh9HMfhXefW7kcOHCAtZ46UTE8wfjhCOFNgdQjOdcDYsIoDf574SBvrZ5M6foS09sKyKflycz2Bl79sOCUWr7NQFBg02Bj0B4C0wceJ2--dqMeCcN7oFvHkEy2y4WBlJzZyY_FXY3N4ulJmtouS0ILR" alt="Driver verification document full-size preview" class="w-full max-h-[716px] object-contain rounded-md" data-stitch-vh="max-h-[716px]===max-h-[70vh]">
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgot Password &amp; Email Reset — Tide &amp; Fold</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-blue': '#0077B6',
+        'bright-coral': '#FF6B6B',
+        'ice-blue': '#F0F8FF',
+        'charcoal': '#1E293B',
+        'success': '#0D9488',
+        'warning': '#D97706',
+        'light-primary': '#005D90',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0077B6',
+        'light-on-primary-container': '#F3F7FF',
+        'light-secondary': '#AE2F34',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B6B',
+        'light-on-secondary-container': '#6D0010',
+        'light-tertiary': '#864A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A95F00',
+        'light-on-tertiary-container': '#FFF6F1',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F0F8FF',
+        'light-on-background': '#1E293B',
+        'light-surface': '#F0F8FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#DCE3EE',
+        'light-on-surface-variant': '#404850',
+        'light-outline': '#707881',
+        'light-outline-variant': '#BFC7D1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#94CCFF',
+        'dark-primary': '#94CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#0077B6',
+        'dark-on-primary-container': '#F3F7FF',
+        'dark-secondary': '#FFB3B0',
+        'dark-on-secondary': '#68000F',
+        'dark-secondary-container': '#901822',
+        'dark-on-secondary-container': '#FF9E9B',
+        'dark-tertiary': '#FFB877',
+        'dark-on-tertiary': '#4B2700',
+        'dark-tertiary-container': '#A95F00',
+        'dark-on-tertiary-container': '#FFF6F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#404850',
+        'dark-on-surface-variant': '#BFC7D1',
+        'dark-outline': '#8A919B',
+        'dark-outline-variant': '#404850',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#006399',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'theme-switch': '300ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'theme-switch': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'theme-switch': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface transition-colors duration-theme-switch ease-theme-switch">
+  <div class="min-h-[884px] flex flex-col justify-between px-gutter-md py-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Brand & Theme Toggle -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a id="reset-back-link" href="SignIn.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Sign In" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Reset Access</span>
+      </div>
+
+      <button id="reset-theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+        <span id="reset-theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+      </button>
+    </header>
+
+    <!-- Reset Card -->
+    <main class="my-auto py-gutter-lg">
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-lg shadow-sm transition-colors duration-theme-switch ease-theme-switch">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg-mobile">
+            Reset password
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Use your account email or mobile number to receive a 6-digit verification code.
+          </p>
+        </div>
+
+        <!-- Channel Toggle: Email vs Phone Number -->
+        <div class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container" role="tablist" aria-label="Reset method">
+          <button id="reset-tab-email" type="button" role="tab" aria-selected="true" class="py-gutter-xs px-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-sm font-body text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Email</span>
+          </button>
+          <button id="reset-tab-phone" type="button" role="tab" aria-selected="false" class="py-gutter-xs px-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Phone Number</span>
+          </button>
+        </div>
+
+        <form class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label id="reset-input-label" for="reset-contact-input" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Account email</label>
+            <input id="reset-contact-input" type="email" value="maya.lin@tidefold.app" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-ocean-blue focus:ring-ocean-blue">
+          </div>
+
+          <button id="send-code-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-ocean-blue transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Send Verification Code</span>
+          </button>
+        </form>
+
+        <!-- Step 2: Code & New Password -->
+        <div id="reset-step-2" class="hidden pt-gutter-md border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary">
+              <span id="reset-sent-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">mark_email_read</span>
+              <span id="reset-sent-text" class="font-body text-label-sm" data-design-text-token="label-sm">6-digit code sent to your email</span>
+            </div>
+            <a id="reset-otp-link" href="OtpVerification.html?context=reset&amp;channel=email" class="font-body text-label-sm text-light-primary dark:text-dark-primary shrink-0" data-design-text-token="label-sm">Verify OTP</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reset-code" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Verification code</label>
+            <input id="reset-code" type="text" value="849210" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-mono text-mono-md focus:border-ocean-blue focus:ring-ocean-blue">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reset-new-pw" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">New password</label>
+            <input id="reset-new-pw" type="password" value="••••••••••••" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-ocean-blue focus:ring-ocean-blue">
+          </div>
+
+          <a id="reset-return-link" href="SignIn.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-ocean-blue transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Save &amp; Return to Sign In</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Link -->
+    <footer class="text-center pb-gutter-sm">
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+        Remembered your password?
+        <a id="reset-footer-link" href="SignIn.html" class="font-body text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">Sign in</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('reset-theme-toggle');
+      var icon = document.getElementById('reset-theme-icon');
+      if (toggle && icon) {
+        toggle.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      var tabEmail = document.getElementById('reset-tab-email');
+      var tabPhone = document.getElementById('reset-tab-phone');
+      var inputLabel = document.getElementById('reset-input-label');
+      var contactInput = document.getElementById('reset-contact-input');
+      var sentIcon = document.getElementById('reset-sent-icon');
+      var sentText = document.getElementById('reset-sent-text');
+      var otpLink = document.getElementById('reset-otp-link');
+      var activeEmail = 'maya.lin@tidefold.app';
+      var activePhone = '+63 917 555 0194';
+
+      var params = new URLSearchParams(window.location.search);
+      var role = params.get('role');
+      if (role === 'driver') {
+        activeEmail = 'marcus.driver@tidefold.app';
+        activePhone = '+63 918 442 7810';
+        ['reset-back-link', 'reset-return-link', 'reset-footer-link'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.setAttribute('href', '../driver-auth/DriverSignIn.html');
+        });
+      } else if (role === 'owner') {
+        activeEmail = 'owner@tidefold.app';
+        ['reset-back-link', 'reset-return-link', 'reset-footer-link'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.setAttribute('href', '../staff-auth/OwnerSignIn.html');
+        });
+      } else if (role === 'staff') {
+        activeEmail = 'staff@tidefold.app';
+        ['reset-back-link', 'reset-return-link', 'reset-footer-link'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.setAttribute('href', '../staff-auth/StaffSignIn.html');
+        });
+      }
+      if (contactInput) contactInput.value = activeEmail;
+
+      var activeTabClass = 'py-gutter-xs px-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-sm font-body text-label-sm transition-colors duration-state-change';
+      var idleTabClass = 'py-gutter-xs px-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm transition-colors duration-state-change';
+
+      var currentChannel = 'email';
+      function updateOtpHref() {
+        if (!otpLink) return;
+        var targetVal = contactInput ? contactInput.value.trim() : '';
+        var href = 'OtpVerification.html?context=reset&channel=' + currentChannel;
+        if (role) href += '&role=' + encodeURIComponent(role);
+        if (targetVal) href += '&target=' + encodeURIComponent(targetVal);
+        otpLink.setAttribute('href', href);
+      }
+
+      function setResetChannel(ch) {
+        var isPhone = ch === 'phone';
+        currentChannel = isPhone ? 'phone' : 'email';
+        if (tabEmail) {
+          tabEmail.setAttribute('aria-selected', String(!isPhone));
+          tabEmail.className = !isPhone ? activeTabClass : idleTabClass;
+        }
+        if (tabPhone) {
+          tabPhone.setAttribute('aria-selected', String(isPhone));
+          tabPhone.className = isPhone ? activeTabClass : idleTabClass;
+        }
+        if (inputLabel) inputLabel.textContent = isPhone ? 'Mobile number' : 'Account email';
+        if (contactInput) {
+          contactInput.type = isPhone ? 'tel' : 'email';
+          contactInput.value = isPhone ? activePhone : activeEmail;
+        }
+        if (sentIcon) sentIcon.textContent = isPhone ? 'sms' : 'mark_email_read';
+        if (sentText) sentText.textContent = isPhone ? '6-digit SMS code sent' : '6-digit code sent to email';
+        updateOtpHref();
+      }
+
+      if (contactInput) contactInput.addEventListener('input', updateOtpHref);
+      if (tabEmail) tabEmail.addEventListener('click', function () { setResetChannel('email'); });
+      if (tabPhone) tabPhone.addEventListener('click', function () { setResetChannel('phone'); });
+      updateOtpHref();
+
+      var sendBtn = document.getElementById('send-code-btn');
+      var step2 = document.getElementById('reset-step-2');
+      if (sendBtn && step2) {
+        sendBtn.addEventListener('click', function () {
+          updateOtpHref();
+          step2.classList.remove('hidden');
+          sendBtn.classList.add('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
