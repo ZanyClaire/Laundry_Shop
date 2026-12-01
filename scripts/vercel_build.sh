@@ -15,4 +15,5 @@ flutter build web --release --no-wasm-dry-run \
   --dart-define=PAYMONGO_PUBLIC_KEY="${PAYMONGO_PUBLIC_KEY:-}" \
   --dart-define=DEMO_MODE="${DEMO_MODE:-true}"
 
+test -f build/web/index.html
 echo "✓ Tide & Fold Web release ready in build/web"
