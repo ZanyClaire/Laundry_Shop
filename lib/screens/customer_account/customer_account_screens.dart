@@ -4,6 +4,8 @@ import '../../models/app_models.dart';
 import '../../navigation/app_routes.dart';
 import '../../state/app_state.dart';
 import '../../theme/tide_fold_theme.dart';
+import '../../widgets/tf_backend_sheet.dart';
+import '../../widgets/tf_qr_and_map.dart';
 import '../../widgets/tf_shell.dart';
 import '../../widgets/tf_widgets.dart';
 
@@ -234,6 +236,13 @@ class ProfileAccountSettingsScreen extends StatelessWidget {
                     state.setDarkMode(state.isDarkMode);
                   },
                 ),
+              ),
+              rowTile(
+                icon: Icons.cloud_sync_rounded,
+                title: 'Backend & cloud sync',
+                subtitle:
+                    '${state.backendConfig.mode.label} · ${state.lastSyncStatus}',
+                onTap: () => showBackendSettingsSheet(context),
               ),
             ]),
             const SizedBox(height: 16),
@@ -572,7 +581,13 @@ class _SavedAddressesPinScreenState extends State<SavedAddressesPinScreen> {
               'Choose a saved pin and gate instructions so couriers find your bag without calling.',
               style: context.tfText.bodySmall,
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 14),
+            TfInteractiveMap(
+              height: 170,
+              allowPinDrop: true,
+              pinLabel: state.selectedAddress.label,
+            ),
+            const SizedBox(height: 14),
             for (final addr in state.addresses) ...[
               TfCard(
                 highlighted: addr.isDefault,

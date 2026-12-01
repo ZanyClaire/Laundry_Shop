@@ -3,6 +3,7 @@ import '../../models/app_models.dart';
 import '../../navigation/app_routes.dart';
 import '../../state/app_state.dart';
 import '../../theme/tide_fold_theme.dart';
+import '../../widgets/tf_qr_and_map.dart';
 import '../../widgets/tf_shell.dart';
 import '../../widgets/tf_widgets.dart';
 
@@ -810,18 +811,33 @@ class _InStoreSelfServiceKioskScreenState
           const SizedBox(height: 14),
           TfCard(
             tonal: true,
-            child: Row(
+            child: Column(
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(payInfo.$2, style: context.tfText.titleSmall),
-                      Text(payInfo.$3, style: context.tfText.bodySmall),
-                    ],
-                  ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(payInfo.$2, style: context.tfText.titleSmall),
+                          Text(payInfo.$3, style: context.tfText.bodySmall),
+                        ],
+                      ),
+                    ),
+                    Icon(payInfo.$1, size: 32, color: c.primary),
+                  ],
                 ),
-                Icon(payInfo.$1, size: 32, color: c.primary),
+                if (_payment == 'QR Ph') ...[
+                  const SizedBox(height: 12),
+                  Center(
+                    child: TfQrCodeWidget(
+                      data:
+                          'QRPH:TIDEFOLD:KIOSK02:${sel.name.replaceAll(' ', '')}:PHP${sel.price}',
+                      size: 112,
+                      caption: 'QR Ph · ${sel.name} · ₱${sel.price}',
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

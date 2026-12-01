@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../navigation/app_routes.dart';
 import '../../state/app_state.dart';
 import '../../theme/tide_fold_theme.dart';
+import '../../widgets/tf_backend_sheet.dart';
 import '../../widgets/tf_shell.dart';
 import '../../widgets/tf_widgets.dart';
 
@@ -2140,6 +2141,14 @@ class _StaffOwnerAccountSettingsScreenState
                       TfNav.go(context, AppRoutes.shopOwnerRevenueOps),
                 ),
               ],
+              const Divider(),
+              ListTile(
+                leading: Icon(Icons.cloud_sync_rounded, color: c.primary),
+                title: const Text('Backend & Cloud Sync'),
+                subtitle: const Text('Local, REST API, Supabase, or Firebase'),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => showBackendSettingsSheet(context),
+              ),
             ],
           ),
         ),

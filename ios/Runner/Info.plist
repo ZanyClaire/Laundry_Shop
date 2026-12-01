@@ -26,6 +26,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Tide &amp; Fold uses the camera to scan bag QR tags and capture garment stain or delivery proof photos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Tide &amp; Fold accesses photos to attach garment care pictures and driver verification documents.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

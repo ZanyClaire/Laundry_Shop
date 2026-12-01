@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../../navigation/app_routes.dart';
 import '../../state/app_state.dart';
 import '../../theme/tide_fold_theme.dart';
+import '../../widgets/tf_qr_and_map.dart';
 import '../../widgets/tf_shell.dart';
 import '../../widgets/tf_widgets.dart';
 
@@ -926,14 +927,22 @@ class _GarmentCareStainNotesScreenState
                 borderRadius: BorderRadius.circular(17),
                 child: Column(
                   children: [
-                    TfPhotoBanner(
-                      height: 156,
-                      icon: Icons.dry_cleaning_rounded,
-                      badgeText: 'Spot Pretreat',
-                      label: 'White Oxford Shirt',
-                      caption: 'Left collar coffee mark captured',
-                      accentColor: c.tertiary,
-                    ),
+                    if (state.stainPhotoBytes != null)
+                      Image.memory(
+                        state.stainPhotoBytes!,
+                        height: 156,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                      )
+                    else
+                      TfPhotoBanner(
+                        height: 156,
+                        icon: Icons.dry_cleaning_rounded,
+                        badgeText: 'Spot Pretreat',
+                        label: 'White Oxford Shirt',
+                        caption: 'Left collar coffee mark captured',
+                        accentColor: c.tertiary,
+                      ),
                     Padding(
                       padding: const EdgeInsets.all(14),
                       child: Row(
@@ -947,7 +956,9 @@ class _GarmentCareStainNotesScreenState
                                   style: context.tfText.titleSmall,
                                 ),
                                 Text(
-                                  'Collar edge · Spot pretreatment',
+                                  state.stainPhotoBytes != null
+                                      ? 'Custom photo attached · Spot pretreatment'
+                                      : 'Collar edge · Spot pretreatment',
                                   style: context.tfText.bodySmall,
                                 ),
                               ],
@@ -955,13 +966,22 @@ class _GarmentCareStainNotesScreenState
                           ),
                           TfOutlinedButton(
                             label: 'Retake',
+                            icon: Icons.photo_camera_rounded,
                             fullWidth: false,
                             compact: true,
-                            onPressed: () {
+                            onPressed: () async {
+                              final bytes = await TfMediaCapture.pickPhoto();
+                              if (!context.mounted) return;
+                              if (bytes != null) {
+                                state.setCapturedPhoto(stain: bytes);
+                              }
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content:
-                                      Text('Updated garment stain photo.'),
+                                SnackBar(
+                                  content: Text(
+                                    bytes != null
+                                        ? 'New garment stain photo attached.'
+                                        : 'Garment stain preview refreshed.',
+                                  ),
                                 ),
                               );
                             },
@@ -1545,34 +1565,12 @@ class EWalletConfirmationScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 18),
                     if (m == 'gcash' || m == 'maya')
-                      Container(
-                        width: 184,
-                        height: 184,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(
-                            color: c.outlineVariant.withValues(alpha: 0.7),
-                          ),
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.qr_code_2_rounded,
-                              size: 120,
-                              color: c.charcoal,
-                            ),
-                            Text(
-                              m == 'gcash' ? 'QR Ph · GCash' : 'QR Ph · Maya',
-                              style: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
-                                color: Color(0xFF005D90),
-                              ),
-                            ),
-                          ],
-                        ),
+                      TfQrCodeWidget(
+                        data:
+                            '00020101021227580012ph.ppmi.p2m0111TIDEFOLDHUB5204721153036085406${state.bookingTotal.toStringAsFixed(2)}5802PH62160512${refMap[m]}6304',
+                        size: 162,
+                        caption:
+                            m == 'gcash' ? 'QR Ph · GCash' : 'QR Ph · Maya',
                       )
                     else if (m == 'bank')
                       TfCard(
@@ -1864,6 +1862,14 @@ class _ActiveOrderTrackerScreenState extends State<ActiveOrderTrackerScreen> {
                   ),
                 ],
               ),
+            ),
+            const SizedBox(height: 12),
+
+            // Live Rider Route Map
+            TfInteractiveMap(
+              height: 162,
+              showRoute: true,
+              pinLabel: state.selectedAddress.street.split(',').first,
             ),
             const SizedBox(height: 12),
 

@@ -1,0 +1,9 @@
+{
+  "name": "tide-fold-backend",
+  "version": "1.0.0",
+  "description": "Tide & Fold Laundry Shop REST API server (Node.js 22 zero-dependency)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

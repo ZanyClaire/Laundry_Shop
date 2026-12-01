@@ -1,0 +1,50 @@
+name: Tide & Fold Flutter CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  analyze_test_and_build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Flutter dependencies
+        run: flutter pub get
+
+      - name: Static analysis
+        run: flutter analyze
+
+      - name: Run 42-screen widget & service tests
+        run: flutter test
+
+      - name: Build Flutter Web release
+        run: flutter build web --release
+
+      - name: Build Android Release APK
+        run: flutter build apk --release
+
+      - name: Upload Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tide-fold-android-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Upload Flutter Web Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tide-fold-web-bundle
+          path: build/web

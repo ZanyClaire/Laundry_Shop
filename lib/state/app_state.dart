@@ -1,6 +1,10 @@
+import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import '../models/app_models.dart';
 import '../navigation/app_routes.dart';
+import '../services/backend_config.dart';
+import '../services/backend_service.dart';
+import '../services/local_storage_service.dart';
 
 class StaffMember {
   const StaffMember({
@@ -115,6 +119,25 @@ class IntakeQueueItem {
 
 /// Central reactive application state shared across all 42 screens.
 class AppState extends ChangeNotifier {
+  AppState({
+    LocalStorageService? storage,
+    BackendService? backend,
+    BackendConfig? initialBackendConfig,
+  })  : _storage = storage ?? LocalStorageService(),
+        _backend = backend ?? BackendService(),
+        backendConfig = initialBackendConfig ?? BackendConfig.fromEnvironment();
+
+  final LocalStorageService _storage;
+  final BackendService _backend;
+  BackendConfig backendConfig;
+  String lastSyncStatus = 'Offline-first local persistence active';
+  bool _hydrating = false;
+
+  // Real captured photo bytes (Camera / Gallery via ImagePicker)
+  Uint8List? stainPhotoBytes;
+  Uint8List? proofPhotoBytes;
+  Uint8List? avatarPhotoBytes;
+
   ThemeMode _themeMode = ThemeMode.light;
   ThemeMode get themeMode => _themeMode;
   bool get isDarkMode => _themeMode == ThemeMode.dark;
@@ -1051,6 +1074,179 @@ class AppState extends ChangeNotifier {
     if (ownerPin != null) requireOwnerPinRefunds = ownerPin;
     if (kioskCash != null) allowKioskCashDrawer = kioskCash;
     notifyListeners();
+  }
+
+  void setCapturedPhoto({
+    Uint8List? stain,
+    Uint8List? proof,
+    Uint8List? avatar,
+  }) {
+    if (stain != null) stainPhotoBytes = stain;
+    if (proof != null) proofPhotoBytes = proof;
+    if (avatar != null) avatarPhotoBytes = avatar;
+    notifyListeners();
+  }
+
+  void updateBackendConfig(BackendConfig config) {
+    backendConfig = config;
+    lastSyncStatus = 'Switched to ${config.mode.label}';
+    notifyListeners();
+  }
+
+  Future<BackendSyncResult> testBackendConnection() async {
+    final res = await _backend.healthCheck(backendConfig);
+    lastSyncStatus = res.message;
+    notifyListeners();
+    return res;
+  }
+
+  Future<BackendSyncResult> authenticateUser({
+    required String email,
+    required String password,
+    required String role,
+  }) async {
+    final res = await _backend.signIn(
+      config: backendConfig,
+      email: email,
+      password: password,
+      role: role,
+    );
+    lastSyncStatus = res.message;
+    notifyListeners();
+    return res;
+  }
+
+  Map<String, dynamic> toSnapshot() => {
+        'isDark': isDarkMode,
+        'portalSessionRole': _portalSessionRole,
+        'selectedServiceId': selectedServiceId,
+        'selectedPaymentMethod': selectedPaymentMethod,
+        'appliedVoucherCode': appliedVoucherCode,
+        'applicantStatus': applicantStatus,
+        'applicantReviewNote': applicantReviewNote,
+        'ownerEmail': ownerEmail,
+        'rateWashFoldPerKg': rateWashFoldPerKg,
+        'rateExpressPerKg': rateExpressPerKg,
+        'rateDryCleanPiece': rateDryCleanPiece,
+        'rateBeddingPiece': rateBeddingPiece,
+        'driverPayoutMethod': driverPayoutMethod,
+        'customerName': customerProfile.fullName,
+        'customerEmail': customerProfile.email,
+        'customerPhone': customerProfile.phone,
+        'stainNotes': carePreference.stainNotes,
+        'taggedStains': carePreference.taggedStains,
+        'backendConfig': backendConfig.toJson(),
+      };
+
+  Future<void> hydrate() async {
+    _hydrating = true;
+    try {
+      final snap = await _storage.loadSnapshot();
+      if (snap == null) return;
+      if (snap['isDark'] is bool) {
+        _themeMode = (snap['isDark'] as bool) ? ThemeMode.dark : ThemeMode.light;
+      }
+      if (snap['portalSessionRole'] is String) {
+        _portalSessionRole = snap['portalSessionRole'] as String;
+      }
+      if (snap['selectedServiceId'] is String) {
+        selectedServiceId = snap['selectedServiceId'] as String;
+      }
+      if (snap['selectedPaymentMethod'] is String) {
+        selectedPaymentMethod = snap['selectedPaymentMethod'] as String;
+      }
+      if (snap['appliedVoucherCode'] is String) {
+        appliedVoucherCode = snap['appliedVoucherCode'] as String;
+      }
+      if (snap['applicantStatus'] is String) {
+        applicantStatus = snap['applicantStatus'] as String;
+      }
+      if (snap['applicantReviewNote'] is String) {
+        applicantReviewNote = snap['applicantReviewNote'] as String;
+      }
+      if (snap['ownerEmail'] is String) {
+        ownerEmail = snap['ownerEmail'] as String;
+      }
+      if (snap['rateWashFoldPerKg'] is num) {
+        rateWashFoldPerKg = (snap['rateWashFoldPerKg'] as num).toDouble();
+      }
+      if (snap['rateExpressPerKg'] is num) {
+        rateExpressPerKg = (snap['rateExpressPerKg'] as num).toDouble();
+      }
+      if (snap['rateDryCleanPiece'] is num) {
+        rateDryCleanPiece = (snap['rateDryCleanPiece'] as num).toDouble();
+      }
+      if (snap['rateBeddingPiece'] is num) {
+        rateBeddingPiece = (snap['rateBeddingPiece'] as num).toDouble();
+      }
+      if (snap['driverPayoutMethod'] is String) {
+        driverPayoutMethod = snap['driverPayoutMethod'] as String;
+      }
+      if (snap['customerName'] is String) {
+        customerProfile = customerProfile.copyWith(
+          fullName: snap['customerName'] as String,
+          email: (snap['customerEmail'] as String?) ?? customerProfile.email,
+          phone: (snap['customerPhone'] as String?) ?? customerProfile.phone,
+        );
+      }
+      if (snap['stainNotes'] is String) {
+        final rawStains = snap['taggedStains'];
+        carePreference = carePreference.copyWith(
+          stainNotes: snap['stainNotes'] as String,
+          taggedStains: rawStains is List
+              ? rawStains.map((e) => e.toString()).toList()
+              : carePreference.taggedStains,
+        );
+      }
+      if (snap['backendConfig'] is Map<String, dynamic>) {
+        backendConfig = BackendConfig.fromJson(
+          snap['backendConfig'] as Map<String, dynamic>,
+        );
+      }
+      lastSyncStatus = 'Restored local state · ${backendConfig.mode.label}';
+    } finally {
+      _hydrating = false;
+      super.notifyListeners();
+    }
+  }
+
+  Future<void> resetLocalData() async {
+    await _storage.clearSnapshot();
+    _themeMode = ThemeMode.light;
+    selectedServiceId = 'wash_fold';
+    selectedPaymentMethod = 'gcash';
+    appliedVoucherCode = null;
+    applicantStatus = 'reupload';
+    rateWashFoldPerKg = 45;
+    rateExpressPerKg = 75;
+    rateDryCleanPiece = 160;
+    rateBeddingPiece = 220;
+    stainPhotoBytes = null;
+    proofPhotoBytes = null;
+    avatarPhotoBytes = null;
+    backendConfig = const BackendConfig();
+    lastSyncStatus = 'Demo data reset cleanly';
+    super.notifyListeners();
+  }
+
+  Future<void> flushPersistence() => _storage.flush();
+
+  @override
+  void notifyListeners() {
+    super.notifyListeners();
+    if (!_hydrating) {
+      final snap = toSnapshot();
+      _storage.saveSnapshot(snap);
+      if (backendConfig.mode != BackendMode.localPersisted) {
+        _backend.pushSnapshot(config: backendConfig, snapshot: snap);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _backend.dispose();
+    super.dispose();
   }
 }
 

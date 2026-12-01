@@ -28,6 +28,9 @@ class _TideFoldAppState extends State<TideFoldApp> {
     super.initState();
     _ownsState = widget.appState == null;
     _state = widget.appState ?? AppState();
+    if (_ownsState) {
+      _state.hydrate();
+    }
     _routes = buildScreenRoutes();
   }
 

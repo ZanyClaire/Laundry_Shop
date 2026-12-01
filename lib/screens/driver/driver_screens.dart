@@ -4,6 +4,7 @@ import '../../models/app_models.dart';
 import '../../navigation/app_routes.dart';
 import '../../state/app_state.dart';
 import '../../theme/tide_fold_theme.dart';
+import '../../widgets/tf_qr_and_map.dart';
 import '../../widgets/tf_shell.dart';
 import '../../widgets/tf_widgets.dart';
 
@@ -991,6 +992,12 @@ class _DriverDispatchRouteScreenState extends State<DriverDispatchRouteScreen> {
                     ],
                   ),
                   const SizedBox(height: 12),
+                  TfInteractiveMap(
+                    height: 152,
+                    showRoute: true,
+                    pinLabel: activeStop.address.split(',').first,
+                  ),
+                  const SizedBox(height: 12),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(14),
                     child: TfPhotoBanner(
@@ -1141,38 +1148,30 @@ class _DriverScanBagScreenState extends State<DriverScanBagScreen> {
                 child: Column(
                   children: [
                     Container(
-                      height: 210,
+                      height: 215,
                       color: const Color(0xFF031427),
                       child: Center(
-                        child: Container(
-                          width: 152,
-                          height: 152,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(
-                              color: const Color(0xFFF0F8FF),
-                              width: 2.5,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const TfQrCodeWidget(
+                              data: 'TIDEFOLD:BAG:TF-4082-A:MAYA_LIN:8KG',
+                              size: 118,
+                              caption: 'TAG #TF-4082-A',
                             ),
-                          ),
-                          child: const Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.qr_code_2_rounded,
-                                size: 72,
-                                color: Color(0xFF94CCFF),
-                              ),
-                              SizedBox(height: 6),
-                              Text(
-                                'TAG #TF-4082-A',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
+                            if (_flashOn)
+                              const Padding(
+                                padding: EdgeInsets.only(top: 6),
+                                child: Text(
+                                  'Flashlight Active',
+                                  style: TextStyle(
+                                    color: Color(0xFF94CCFF),
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
                               ),
-                            ],
-                          ),
+                          ],
                         ),
                       ),
                     ),
@@ -1199,8 +1198,40 @@ class _DriverScanBagScreenState extends State<DriverScanBagScreen> {
                             fullWidth: false,
                             compact: true,
                             onPressed: () {
-                              state.addScannedBag(
-                                'Manual Scan · #TF-4095-A · Pickup · 1 bag · 7 kg · Just now',
+                              final ctrl = TextEditingController(
+                                text: '#TF-4095-A',
+                              );
+                              showDialog<void>(
+                                context: context,
+                                builder: (ctx) => AlertDialog(
+                                  title: const Text('Manual Bag Tag Entry'),
+                                  content: TextField(
+                                    controller: ctrl,
+                                    style: TideFoldTypography.mono(context),
+                                    decoration: const InputDecoration(
+                                      labelText: 'Bag Tag ID',
+                                      hintText: '#TF-4095-A',
+                                    ),
+                                  ),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(ctx),
+                                      child: const Text('Cancel'),
+                                    ),
+                                    FilledButton(
+                                      onPressed: () {
+                                        final tag = ctrl.text.trim().isEmpty
+                                            ? '#TF-4095-A'
+                                            : ctrl.text.trim();
+                                        state.addScannedBag(
+                                          'Manual Scan · $tag · Pickup · 1 bag · 7 kg · Just now',
+                                        );
+                                        Navigator.pop(ctx);
+                                      },
+                                      child: const Text('Log Bag Tag'),
+                                    ),
+                                  ],
+                                ),
                               );
                             },
                           ),
