@@ -1,14 +1,13 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'navigation/app_router.dart';
-import 'navigation/app_routes.dart';
 import 'state/app_state.dart';
 import 'theme/tide_fold_theme.dart';
 
 class TideFoldApp extends StatefulWidget {
   const TideFoldApp({
     super.key,
-    this.initialRoute = AppRoutes.homeQuickOrder,
+    this.initialRoute = '/',
     this.appState,
   });
 
@@ -23,12 +22,16 @@ class _TideFoldAppState extends State<TideFoldApp> {
   late final AppState _state;
   late final bool _ownsState;
   late final GoRouter _router;
+  late final ThemeData _lightTheme;
+  late final ThemeData _darkTheme;
 
   @override
   void initState() {
     super.initState();
     _ownsState = widget.appState == null;
     _state = widget.appState ?? AppState();
+    _lightTheme = TideFoldTheme.light();
+    _darkTheme = TideFoldTheme.dark();
     if (_ownsState) {
       _state.hydrate();
     }
@@ -49,16 +52,16 @@ class _TideFoldAppState extends State<TideFoldApp> {
   Widget build(BuildContext context) {
     return AppStateScope(
       state: _state,
-      child: AnimatedBuilder(
-        animation: _state,
+      child: ListenableBuilder(
+        listenable: _state,
         builder: (context, _) {
           return MaterialApp.router(
-            title: 'Tide & Fold — Laundry Shop',
+            title: 'Tide & Fold — Smart Laundry Platform',
             debugShowCheckedModeBanner: false,
-            theme: TideFoldTheme.light(),
-            darkTheme: TideFoldTheme.dark(),
+            theme: _lightTheme,
+            darkTheme: _darkTheme,
             themeMode: _state.themeMode,
-            themeAnimationDuration: const Duration(milliseconds: 300),
+            themeAnimationDuration: const Duration(milliseconds: 240),
             themeAnimationCurve: Curves.easeInOut,
             routerConfig: _router,
           );

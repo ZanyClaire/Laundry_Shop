@@ -2,58 +2,124 @@ import 'package:material_ui/material_ui.dart';
 import '../../navigation/app_routes.dart';
 import '../../state/app_state.dart';
 import '../../theme/tide_fold_theme.dart';
+import '../../utils/date_utils.dart';
 import '../../widgets/tf_backend_sheet.dart';
 import '../../widgets/tf_shell.dart';
 import '../../widgets/tf_widgets.dart';
 
-/// 38. Tide & Fold — Web & App Download (`tide_fold_web_app_download`)
-class TideFoldWebAppDownloadScreen extends StatelessWidget {
+/// 38. Tide & Fold — Public Web Platform, Live Tracker & Portal Entry (`/`, `/download`)
+class TideFoldWebAppDownloadScreen extends StatefulWidget {
   const TideFoldWebAppDownloadScreen({super.key});
+
+  @override
+  State<TideFoldWebAppDownloadScreen> createState() =>
+      _TideFoldWebAppDownloadScreenState();
+}
+
+class _TideFoldWebAppDownloadScreenState
+    extends State<TideFoldWebAppDownloadScreen> {
+  final _trackCtrl = TextEditingController(text: 'TF-4082');
+
+  @override
+  void dispose() {
+    _trackCtrl.dispose();
+    super.dispose();
+  }
+
+  void _lookupOrder(BuildContext context, AppState state) {
+    final raw = _trackCtrl.text.trim().replaceFirst('#', '');
+    final id = raw.isEmpty ? 'TF-4082' : raw.toUpperCase();
+    state.selectTrackedOrder(id);
+    TfNav.go(context, '/track/$id');
+  }
 
   @override
   Widget build(BuildContext context) {
     final c = context.tfColors;
     final state = AppStateScope.of(context);
+    final openWashers = state.washersAvailableCount;
+    final openDryers = state.dryersAvailableCount;
 
     final heroLeft = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        TfStatusPill(
-          label: 'Pickup in 45 mins · Downtown & Midtown',
-          color: c.brightCoral,
+        Text(
+          'DOORSTEP PICKUP IN 45 MINS · MAKATI & BGC',
+          style: TideFoldTypography.mono(
+            context,
+            size: 11.5,
+            weight: FontWeight.w700,
+            color: c.primary,
+          ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 10),
         Text(
           'Fresh laundry, folded right—booked from web or phone.',
-          style: TideFoldTypography.display(context, size: 36),
+          style: TideFoldTypography.display(context, size: 38),
         ),
         const SizedBox(height: 12),
         Text(
-          'Schedule doorstep pickup, unlock self-service washers in-store, and track every garment from wash to drop-off in one calm workspace.',
+          'Schedule doorstep pickup, unlock in-store self-service washers via QR Ph, and follow every load from pickup to crisp concierge drop-off.',
           style: context.tfText.bodyLarge?.copyWith(color: c.onSurfaceVariant),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 22),
         Wrap(
           spacing: 10,
           runSpacing: 10,
           children: [
             TfPrimaryButton(
-              label: 'Schedule Pickup',
+              label: 'Book Pickup Now',
+              icon: Icons.local_laundry_service_rounded,
               fullWidth: false,
-              onPressed: () =>
-                  TfNav.go(context, AppRoutes.pickupDeliveryScheduler),
+              onPressed: () => TfNav.go(context, AppRoutes.homeQuickOrder),
             ),
             TfOutlinedButton(
-              label: 'Get Mobile App',
-              icon: Icons.smartphone_rounded,
+              label: 'Sign In / Portals',
+              icon: Icons.login_rounded,
               fullWidth: false,
-              onPressed: () => TfNav.go(context, AppRoutes.appLaunchIntro),
+              onPressed: () => TfNav.go(context, AppRoutes.signIn),
             ),
           ],
         ),
-        const SizedBox(height: 22),
+        const SizedBox(height: 18),
+        // Live interactive order tracker lookup right on the landing page
+        TfCard(
+          padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+          borderRadius: 16,
+          child: Row(
+            children: [
+              Icon(Icons.search_rounded, size: 20, color: c.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: TextField(
+                  controller: _trackCtrl,
+                  decoration: const InputDecoration(
+                    hintText: 'Track Order ID (e.g. TF-4082)',
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    filled: false,
+                    isDense: true,
+                    contentPadding: EdgeInsets.symmetric(vertical: 8),
+                  ),
+                  onSubmitted: (_) => _lookupOrder(context, state),
+                ),
+              ),
+              FilledButton(
+                onPressed: () => _lookupOrder(context, state),
+                style: FilledButton.styleFrom(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  minimumSize: Size.zero,
+                ),
+                child: const Text('Track Live'),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
         Wrap(
-          spacing: 24,
+          spacing: 28,
           runSpacing: 12,
           children: [
             _HeroStat(
@@ -61,6 +127,10 @@ class TideFoldWebAppDownloadScreen extends StatelessWidget {
               label: 'Wash & Fold',
             ),
             const _HeroStat(value: '2 hrs', label: 'Express Turnaround'),
+            _HeroStat(
+              value: '$openWashers W · $openDryers D',
+              label: 'Open In-Store Now',
+            ),
             const _HeroStat(value: '4.9 ★', label: '12,400+ Local Orders'),
           ],
         ),
@@ -75,12 +145,13 @@ class TideFoldWebAppDownloadScreen extends StatelessWidget {
         child: Column(
           children: [
             TfPhotoBanner(
-              height: 260,
+              height: 290,
               icon: Icons.checkroom_rounded,
               badgeText: 'Crisp Boutique Fold',
               label: 'Fresh cotton towels & pressed linen shirts',
               caption: 'Sorted by color · Hypoallergenic cold wash',
               accentColor: c.oceanBlue,
+              imageAsset: 'assets/images/hero_folded_linen.jpg',
             ),
             Padding(
               padding: const EdgeInsets.all(16),
@@ -91,16 +162,17 @@ class TideFoldWebAppDownloadScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Next pickup: Today 6:00 – 8:00 PM',
+                          'Next pickup: ${AppDateUtils.todayLabel()} · 6–8 PM',
                           style: context.tfText.titleSmall,
                         ),
                         Text(
-                          'Free reusable garment bag on first order',
+                          'Free reusable canvas garment bag on first order',
                           style: context.tfText.bodySmall,
                         ),
                       ],
                     ),
                   ),
+                  const SizedBox(width: 8),
                   TfStatusPill(label: '6 Slots Open', color: c.success),
                 ],
               ),
@@ -115,60 +187,135 @@ class TideFoldWebAppDownloadScreen extends StatelessWidget {
         'Wash & Fold',
         '24-hour doorstep return',
         '₱${state.rateWashFoldPerKg.round()}/kg',
-        'Sorted by color, washed cold with hypoallergenic detergent, and folded crisp.',
+        'Color-sorted, washed cold with hypoallergenic detergent, and folded crisp.',
+        Icons.local_laundry_service_rounded,
         AppRoutes.homeQuickOrder,
       ),
       (
         'Dry Cleaning',
         'Pressed & hung garments',
-        'From ₱250',
+        'From ₱${state.rateDryCleanPiece.round()}',
         'Eco-solvent care for wool coats, tailored suits, and silk blouses.',
+        Icons.checkroom_rounded,
         AppRoutes.servicePricing,
       ),
       (
-        'Self-Serve',
-        'Tap-to-start machines',
-        '₱120',
-        'Check live washer availability and pay cashless by scanning the drum QR code.',
+        'Self-Serve Studio',
+        'Tap-to-start QR Ph machines',
+        '₱120/load',
+        'Live washer availability and cashless QR Ph activation—no coins required.',
+        Icons.qr_code_scanner_rounded,
         AppRoutes.inStoreKiosk,
       ),
       (
-        'Driver & Shop',
-        'Live dispatch & intake',
-        'Synced',
-        'Route dispatch for drivers and tag-scan queues for store staff.',
+        'Express 2-Hour',
+        'Same-day priority turnaround',
+        '₱${state.rateExpressPerKg.round()}/kg',
+        'Dedicated express drum & priority rider handoff straight back to your lobby.',
+        Icons.bolt_rounded,
+        AppRoutes.pickupDeliveryScheduler,
+      ),
+    ];
+
+    final portals = [
+      (
+        'Customer App',
+        'Quick booking, live tracker, stain notes & e-wallet checkout',
+        Icons.shopping_bag_rounded,
+        'Open App',
+        AppRoutes.homeQuickOrder,
+      ),
+      (
+        'Driver Dispatch',
+        'Live Makati/BGC route map, bag QR scanner & shift earnings',
+        Icons.local_shipping_rounded,
+        'Driver View',
         AppRoutes.driverDispatchRoute,
+      ),
+      (
+        'Shop Staff Floor',
+        'Intake queue, ESC/POS thermal bag tags & washer assignment',
+        Icons.storefront_rounded,
+        'Floor Queue',
+        AppRoutes.shopStaffIntakeQueue,
+      ),
+      (
+        'Owner Console',
+        'Live revenue KPIs, fleet monitor, pricing & staff permissions',
+        Icons.analytics_rounded,
+        'Owner View',
+        AppRoutes.shopOwnerRevenueOps,
+      ),
+      (
+        'In-Store Kiosk',
+        'Walk-in touchscreen machine selection & QR Ph activation',
+        Icons.tablet_mac_rounded,
+        'Launch Kiosk',
+        AppRoutes.inStoreKiosk,
+      ),
+      (
+        'Live Machine Board',
+        'Real-time washer & dryer countdown screen for hub lobbies',
+        Icons.tv_rounded,
+        'Open Board',
+        AppRoutes.liveWasherDryerBoard,
       ),
     ];
 
     return TfResponsiveFrame(
       isWide: true,
+      showDesktopSidebar: false,
       child: Scaffold(
         appBar: TfSubAppBar(
           title: 'Tide & Fold',
-          subtitle: 'Web & App Download',
+          subtitle: 'Smart Laundry Platform',
           currentRoute: AppRoutes.webAppDownload,
           useBrandLogo: true,
           extraActions: [
+            if (MediaQuery.sizeOf(context).width >= 820) ...[
+              TextButton(
+                onPressed: () => TfNav.go(context, AppRoutes.homeQuickOrder),
+                child: const Text('Customer'),
+              ),
+              TextButton(
+                onPressed: () => TfNav.go(context, AppRoutes.inStoreKiosk),
+                child: const Text('Kiosk'),
+              ),
+              TextButton(
+                onPressed: () =>
+                    TfNav.go(context, AppRoutes.liveWasherDryerBoard),
+                child: const Text('Machine Board'),
+              ),
+              TextButton(
+                onPressed: () =>
+                    TfNav.go(context, AppRoutes.shopStaffIntakeQueue),
+                child: const Text('Staff & Owner'),
+              ),
+              const SizedBox(width: 6),
+            ],
             FilledButton.icon(
-              onPressed: () => TfNav.go(context, AppRoutes.appLaunchIntro),
-              icon: const Icon(Icons.download_rounded, size: 17),
-              label: const Text('Get App'),
+              onPressed: () => TfNav.go(context, AppRoutes.signIn),
+              icon: const Icon(Icons.login_rounded, size: 16),
+              label: const Text('Sign In'),
             ),
           ],
         ),
         body: LayoutBuilder(builder: (context, box) {
-          final wide = box.maxWidth >= 880;
+          final wide = box.maxWidth >= 900;
+          final mid = box.maxWidth >= 600;
           return ListView(
-            padding: const EdgeInsets.all(24),
+            padding: EdgeInsets.symmetric(
+              horizontal: wide ? 36 : 18,
+              vertical: 24,
+            ),
             children: [
               if (wide)
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Expanded(child: heroLeft),
-                    const SizedBox(width: 32),
-                    Expanded(child: heroRight),
+                    Expanded(flex: 6, child: heroLeft),
+                    const SizedBox(width: 36),
+                    Expanded(flex: 5, child: heroRight),
                   ],
                 )
               else ...[
@@ -177,9 +324,11 @@ class TideFoldWebAppDownloadScreen extends StatelessWidget {
                 heroRight,
               ],
               const Divider(height: 44),
+
+              // Connected Workspaces Section
               Wrap(
                 spacing: 12,
-                runSpacing: 10,
+                runSpacing: 8,
                 alignment: WrapAlignment.spaceBetween,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
@@ -187,150 +336,220 @@ class TideFoldWebAppDownloadScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Built for every laundry routine',
+                        'All-in-one laundry operations',
                         style: TideFoldTypography.display(context, size: 26),
                       ),
                       Text(
-                        'Doorstep pickup, in-store self-service machines, and real-time driver handoffs in one connected platform.',
+                        'Every booking updates the Staff Floor Queue, Driver Dispatch Route, Live Tracker, and Owner Revenue in real time.',
                         style: context.tfText.bodySmall,
                       ),
                     ],
                   ),
-                  TfStatusPill(
-                    label: 'Same-Day Express',
-                    icon: Icons.bolt_rounded,
-                    color: c.secondary,
+                  TfOutlinedButton(
+                    label: 'Cloud & Sync Settings',
+                    icon: Icons.cloud_done_outlined,
+                    fullWidth: false,
+                    compact: true,
+                    onPressed: () => showBackendSettingsSheet(context),
                   ),
                 ],
               ),
               const SizedBox(height: 16),
-              GridView.count(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                crossAxisCount: wide ? 4 : 2,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                childAspectRatio: wide ? 1.15 : 1.05,
-                children: services.map((s) {
-                  return TfCard(
-                    onTap: () => TfNav.go(context, s.$5),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              LayoutBuilder(builder: (context, pBox) {
+                final cols = pBox.maxWidth >= 900
+                    ? 3
+                    : pBox.maxWidth >= 560
+                        ? 2
+                        : 1;
+                final cardW = (pBox.maxWidth - (cols - 1) * 12) / cols;
+                return Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: portals.map((p) {
+                    return SizedBox(
+                      width: cardW,
+                      child: TfCard(
+                        padding: const EdgeInsets.all(16),
+                        onTap: () {
+                          if (p.$5 == AppRoutes.shopOwnerRevenueOps) {
+                            state.setPortalSessionRole('owner');
+                          }
+                          TfNav.go(context, p.$5);
+                        },
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Expanded(
-                              child: Text(s.$1,
-                                  style: context.tfText.titleMedium,
-                                  overflow: TextOverflow.ellipsis),
-                            ),
-                            Text(
-                              s.$3,
-                              style: TideFoldTypography.mono(
-                                context,
-                                size: 12.5,
-                                color: s.$3 == 'Synced'
-                                    ? c.secondary
-                                    : c.primary,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 2),
-                        Text(s.$2,
-                            style: context.tfText.labelSmall
-                                ?.copyWith(color: c.primary)),
-                        const SizedBox(height: 8),
-                        Expanded(
-                          child: Text(s.$4, style: context.tfText.bodySmall),
-                        ),
-                      ],
-                    ),
-                  );
-                }).toList(),
-              ),
-              const SizedBox(height: 24),
-              TfCard(
-                tonal: true,
-                borderRadius: 24,
-                padding: const EdgeInsets.all(22),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    TfStatusPill(
-                      label: 'Download from the Web App',
-                      icon: Icons.install_mobile_rounded,
-                      color: c.primary,
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      'Take Tide & Fold in your pocket—or install straight from your browser.',
-                      style: TideFoldTypography.display(context, size: 24),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      'Book pickups in two taps, get live cycle alerts when your dryer finishes, and unlock in-store machines without carrying coins.',
-                      style: context.tfText.bodySmall,
-                    ),
-                    const SizedBox(height: 16),
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      children: [
-                        TfPrimaryButton(
-                          label: 'Download for iOS',
-                          icon: Icons.phone_iphone_rounded,
-                          fullWidth: false,
-                          onPressed: () =>
-                              TfNav.go(context, AppRoutes.appLaunchIntro),
-                        ),
-                        TfOutlinedButton(
-                          label: 'Download for Android',
-                          icon: Icons.android_rounded,
-                          fullWidth: false,
-                          onPressed: () =>
-                              TfNav.go(context, AppRoutes.appLaunchIntro),
-                        ),
-                        FilledButton.tonalIcon(
-                          onPressed: () =>
-                              TfNav.go(context, AppRoutes.homeQuickOrder),
-                          icon: const Icon(Icons.install_desktop_rounded,
-                              size: 18),
-                          label: const Text('Install Web App (PWA)'),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    TfCard(
-                      onTap: () => TfNav.go(context, AppRoutes.inStoreKiosk),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                            Row(
                               children: [
-                                Text('Downtown Hub',
-                                    style: context.tfText.titleSmall),
-                                Text(
-                                  '4 Washers · 2 Dryers open',
-                                  style: TideFoldTypography.mono(context,
-                                      size: 12),
+                                Container(
+                                  width: 38,
+                                  height: 38,
+                                  decoration: BoxDecoration(
+                                    color: c.primary.withValues(alpha: 0.12),
+                                    borderRadius: BorderRadius.circular(11),
+                                  ),
+                                  child: Icon(p.$3, size: 20, color: c.primary),
+                                ),
+                                const Spacer(),
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      p.$4,
+                                      style: context.tfText.labelSmall?.copyWith(
+                                        color: c.primary,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 2),
+                                    Icon(
+                                      Icons.arrow_forward_rounded,
+                                      size: 14,
+                                      color: c.primary,
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),
+                            const SizedBox(height: 12),
+                            Text(p.$1, style: context.tfText.titleMedium),
+                            const SizedBox(height: 4),
+                            Text(p.$2, style: context.tfText.bodySmall),
+                          ],
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                );
+              }),
+              const SizedBox(height: 28),
+
+              // Services Pricing Strip (naturally sized, zero whitespace voids)
+              Text(
+                'Transparent laundry pricing',
+                style: TideFoldTypography.display(context, size: 24),
+              ),
+              const SizedBox(height: 12),
+              LayoutBuilder(builder: (context, sBox) {
+                final cols = wide ? 4 : (mid ? 2 : 1);
+                final cardW = (sBox.maxWidth - (cols - 1) * 12) / cols;
+                return Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: services.map((s) {
+                    return SizedBox(
+                      width: cardW,
+                      child: TfCard(
+                        padding: const EdgeInsets.all(16),
+                        onTap: () => TfNav.go(context, s.$6),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(s.$5, size: 20, color: c.primary),
+                                const Spacer(),
+                                Text(
+                                  s.$3,
+                                  style: TideFoldTypography.mono(
+                                    context,
+                                    size: 13,
+                                    weight: FontWeight.w700,
+                                    color: c.primary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                            Text(s.$1, style: context.tfText.titleMedium),
+                            Text(
+                              s.$2,
+                              style: context.tfText.labelSmall
+                                  ?.copyWith(color: c.primary),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(s.$4, style: context.tfText.bodySmall),
+                          ],
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                );
+              }),
+              const SizedBox(height: 24),
+
+              // Studio Showcase + Install CTA
+              TfCard(
+                tonal: true,
+                borderRadius: 24,
+                padding: EdgeInsets.zero,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(23),
+                  child: LayoutBuilder(builder: (context, cBox) {
+                    final split = cBox.maxWidth >= 740;
+                    final photo = TfPhotoBanner(
+                      height: split ? 230 : 180,
+                      icon: Icons.local_laundry_service_rounded,
+                      badgeText: 'Downtown Hub Studio',
+                      label: '$openWashers Washers · $openDryers Dryers Open Now',
+                      caption: 'Open daily 6:00 AM – 11:00 PM · Walk-in QR Ph',
+                      accentColor: c.oceanBlue,
+                      imageAsset: 'assets/images/modern_washers.jpg',
+                    );
+                    final copy = Padding(
+                      padding: const EdgeInsets.all(22),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Book online, install as a PWA, or visit our Makati studio.',
+                            style:
+                                TideFoldTypography.display(context, size: 22),
                           ),
-                          Icon(Icons.qr_code_2_rounded,
-                              size: 32, color: c.primary),
+                          const SizedBox(height: 8),
+                          Text(
+                            'Get live alerts when your dryer finishes, print 58mm thermal bag tags at intake, and pay cashless with GCash, Maya, or BPI InstaPay.',
+                            style: context.tfText.bodySmall,
+                          ),
+                          const SizedBox(height: 16),
+                          Wrap(
+                            spacing: 10,
+                            runSpacing: 10,
+                            children: [
+                              TfPrimaryButton(
+                                label: 'Open Customer App',
+                                icon: Icons.rocket_launch_rounded,
+                                fullWidth: false,
+                                onPressed: () =>
+                                    TfNav.go(context, AppRoutes.homeQuickOrder),
+                              ),
+                              TfOutlinedButton(
+                                label: 'Launch Self-Serve Kiosk',
+                                icon: Icons.tablet_mac_rounded,
+                                fullWidth: false,
+                                onPressed: () =>
+                                    TfNav.go(context, AppRoutes.inStoreKiosk),
+                              ),
+                            ],
+                          ),
                         ],
                       ),
-                    ),
-                  ],
+                    );
+                    if (split) {
+                      return Row(
+                        children: [
+                          Expanded(flex: 5, child: photo),
+                          Expanded(flex: 6, child: copy),
+                        ],
+                      );
+                    }
+                    return Column(children: [photo, copy]);
+                  }),
                 ),
               ),
               const SizedBox(height: 22),
               Text(
-                'Tide & Fold Laundry Co. · Open daily 6:00 AM – 11:00 PM',
+                'Tide & Fold Laundry Co. · Downtown Hub, Makati · Open daily 6:00 AM – 11:00 PM',
                 style: context.tfText.labelSmall,
                 textAlign: TextAlign.center,
               ),
@@ -353,11 +572,29 @@ class _HeroStat extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(value, style: TideFoldTypography.mono(context, size: 18)),
+        Text(
+          value,
+          style: TideFoldTypography.mono(
+            context,
+            size: 18,
+            weight: FontWeight.w700,
+          ),
+        ),
         Text(label, style: context.tfText.labelSmall),
       ],
     );
   }
+}
+
+String _formatPeso(int amount) {
+  final s = amount.toString();
+  final buf = StringBuffer();
+  for (var i = 0; i < s.length; i++) {
+    final fromEnd = s.length - i;
+    if (i > 0 && fromEnd % 3 == 0) buf.write(',');
+    buf.write(s[i]);
+  }
+  return buf.toString();
 }
 
 /// 39. Shop Owner Sign In (`shop_owner_sign_in`)
@@ -506,12 +743,13 @@ class _ShopOwnerSignInScreenState extends State<ShopOwnerSignInScreen> {
 
     return TfResponsiveFrame(
       isWide: true,
+      showDesktopSidebar: false,
       child: Scaffold(
         appBar: const TfSubAppBar(
           title: 'Tide & Fold',
           subtitle: 'Owner & Hub Management Portal',
           currentRoute: AppRoutes.shopOwnerSignIn,
-          leadingIcon: Icons.water_drop_rounded,
+          useBrandLogo: true,
         ),
         body: LayoutBuilder(builder: (context, box) {
           final wide = box.maxWidth >= 820;
@@ -641,15 +879,28 @@ class _ShopOwnerRevenueOpsSummaryScreenState
     final state = AppStateScope.of(context);
     final d = _periodData[_period]!;
     final isStaffBlocked = state.portalSessionRole == 'staff';
+    final isToday = _period == 'Today';
+    final liveGross = isToday
+        ? '₱${_formatPeso(18450 + state.sessionAddedRevenue.round())}'
+        : d.gross;
+    final liveKg =
+        isToday ? '${364 + state.sessionAddedKg} kg' : d.kg;
+    final liveOrders = isToday
+        ? '${48 + state.sessionAddedOrders} orders today'
+        : d.orders;
+    final liveGcash = 9840 + state.sessionGcashAdded.round();
+    final liveMaya = 5120 + state.sessionMayaAdded.round();
+    final liveCod = 3490 + state.sessionCodAdded.round();
+    final paySum = (liveGcash + liveMaya + liveCod).clamp(1, 9999999);
 
     return TfResponsiveFrame(
       isWide: true,
       child: Scaffold(
         appBar: TfSubAppBar(
           title: 'Daily Revenue & Ops Summary',
-          subtitle: 'Downtown Hub · Nov 28, 2026',
+          subtitle: 'Downtown Hub · ${AppDateUtils.fullToday()}',
           currentRoute: AppRoutes.shopOwnerRevenueOps,
-          backFallbackRoute: AppRoutes.liveWasherDryerBoard,
+          useBrandLogo: true,
           extraActions: [
             if (MediaQuery.sizeOf(context).width > 760) ...[
               TfOutlinedButton(
@@ -764,37 +1015,41 @@ class _ShopOwnerRevenueOpsSummaryScreenState
             // KPI Strip
             LayoutBuilder(builder: (context, box) {
               final cols = box.maxWidth >= 820 ? 4 : 2;
-              return GridView.count(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                crossAxisCount: cols,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                childAspectRatio: cols == 4 ? 1.85 : 1.5,
+              final cardW = (box.maxWidth - (cols - 1) * 12) / cols;
+              final cards = [
+                TfMetricCard(
+                  label: 'Gross revenue',
+                  value: liveGross,
+                  trendLabel: d.trend,
+                  icon: Icons.payments_rounded,
+                  accentColor: c.success,
+                ),
+                TfMetricCard(
+                  label: 'Laundry processed',
+                  value: liveKg,
+                  subtitle: liveOrders,
+                  icon: Icons.scale_rounded,
+                ),
+                TfMetricCard(
+                  label: 'On-time delivery',
+                  value: '98.2%',
+                  subtitle: 'Avg 2h 18m turnaround',
+                  icon: Icons.schedule_rounded,
+                  accentColor: c.primary,
+                ),
+                TfMetricCard(
+                  label: 'Weekly plan members',
+                  value: '34',
+                  trendLabel: '₱10,880/wk',
+                  icon: Icons.autorenew_rounded,
+                  accentColor: c.primary,
+                ),
+              ];
+              return Wrap(
+                spacing: 12,
+                runSpacing: 12,
                 children: [
-                  TfMetricCard(
-                    label: 'Gross revenue',
-                    value: d.gross,
-                    trendLabel: d.trend,
-                    accentColor: c.success,
-                  ),
-                  TfMetricCard(
-                    label: 'Laundry processed',
-                    value: d.kg,
-                    subtitle: d.orders,
-                  ),
-                  TfMetricCard(
-                    label: 'On-time delivery',
-                    value: '98.2%',
-                    subtitle: 'Avg 2h 18m turnaround',
-                    accentColor: c.primary,
-                  ),
-                  TfMetricCard(
-                    label: 'Weekly plan members',
-                    value: '34',
-                    trendLabel: '₱10,880/wk',
-                    accentColor: c.primary,
-                  ),
+                  for (final card in cards) SizedBox(width: cardW, child: card),
                 ],
               );
             }),
@@ -811,23 +1066,26 @@ class _ShopOwnerRevenueOpsSummaryScreenState
                         style: context.tfText.titleMedium),
                     const SizedBox(height: 14),
                     _SplitBar(
-                      label: 'GCash (QR Ph)',
-                      value: '₱9,840 · 53%',
-                      fraction: 0.53,
+                      label: 'GCash / Bank (QR Ph)',
+                      value:
+                          '₱${_formatPeso(liveGcash)} · ${(liveGcash * 100 / paySum).round()}%',
+                      fraction: liveGcash / paySum,
                       color: c.primary,
                     ),
                     const SizedBox(height: 10),
                     _SplitBar(
                       label: 'Maya Wallet',
-                      value: '₱5,120 · 28%',
-                      fraction: 0.28,
+                      value:
+                          '₱${_formatPeso(liveMaya)} · ${(liveMaya * 100 / paySum).round()}%',
+                      fraction: liveMaya / paySum,
                       color: c.oceanBlue,
                     ),
                     const SizedBox(height: 10),
                     _SplitBar(
                       label: 'Cash on Delivery (COD)',
-                      value: '₱3,490 · 19%',
-                      fraction: 0.19,
+                      value:
+                          '₱${_formatPeso(liveCod)} · ${(liveCod * 100 / paySum).round()}%',
+                      fraction: liveCod / paySum,
                       color: c.outline,
                     ),
                     const Divider(height: 24),
@@ -982,49 +1240,107 @@ class _ShopOwnerRevenueOpsSummaryScreenState
                     Text('Revenue breakdown by service tier and volume',
                         style: context.tfText.bodySmall),
                     const SizedBox(height: 12),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: DataTable(
-                        columnSpacing: 18,
-                        headingRowHeight: 36,
-                        dataRowMinHeight: 42,
-                        dataRowMaxHeight: 48,
-                        columns: const [
-                          DataColumn(label: Text('Service')),
-                          DataColumn(label: Text('Orders')),
-                          DataColumn(label: Text('Volume')),
-                          DataColumn(label: Text('Avg')),
-                          DataColumn(label: Text('Sales')),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            flex: 5,
+                            child: Text('Service',
+                                style: context.tfText.labelMedium),
+                          ),
+                          Expanded(
+                            flex: 2,
+                            child: Text('Orders',
+                                textAlign: TextAlign.right,
+                                style: context.tfText.labelMedium),
+                          ),
+                          Expanded(
+                            flex: 3,
+                            child: Text('Volume',
+                                textAlign: TextAlign.right,
+                                style: context.tfText.labelMedium),
+                          ),
+                          Expanded(
+                            flex: 3,
+                            child: Text('Avg',
+                                textAlign: TextAlign.right,
+                                style: context.tfText.labelMedium),
+                          ),
+                          Expanded(
+                            flex: 3,
+                            child: Text('Sales',
+                                textAlign: TextAlign.right,
+                                style: context.tfText.labelMedium),
+                          ),
                         ],
-                        rows: d.rows.map((r) {
-                          return DataRow(cells: [
-                            DataCell(Text(r.$1,
-                                style: context.tfText.titleSmall)),
-                            DataCell(Text(r.$2,
-                                softWrap: false,
-                                style: TideFoldTypography.mono(context,
-                                    size: 12.5))),
-                            DataCell(Text(r.$3,
-                                softWrap: false,
-                                style: TideFoldTypography.mono(context,
-                                    size: 12.5))),
-                            DataCell(Text(r.$4,
-                                softWrap: false,
-                                style: TideFoldTypography.mono(context,
-                                    size: 12.5))),
-                            DataCell(Text(
-                              r.$5,
-                              softWrap: false,
-                              style: TideFoldTypography.mono(
-                                context,
-                                size: 13,
-                                color: c.primary,
-                              ),
-                            )),
-                          ]);
-                        }).toList(),
                       ),
                     ),
+                    const Divider(height: 1),
+                    for (int i = 0; i < d.rows.length; i++) ...[
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 11),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              flex: 5,
+                              child: Text(
+                                d.rows[i].$1,
+                                style: context.tfText.titleSmall,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            Expanded(
+                              flex: 2,
+                              child: Text(
+                                d.rows[i].$2,
+                                textAlign: TextAlign.right,
+                                style: TideFoldTypography.mono(
+                                  context,
+                                  size: 12.5,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 3,
+                              child: Text(
+                                d.rows[i].$3,
+                                textAlign: TextAlign.right,
+                                style: TideFoldTypography.mono(
+                                  context,
+                                  size: 12.5,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 3,
+                              child: Text(
+                                d.rows[i].$4,
+                                textAlign: TextAlign.right,
+                                style: TideFoldTypography.mono(
+                                  context,
+                                  size: 12.5,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 3,
+                              child: Text(
+                                d.rows[i].$5,
+                                textAlign: TextAlign.right,
+                                style: TideFoldTypography.mono(
+                                  context,
+                                  size: 13,
+                                  color: c.primary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (i < d.rows.length - 1) const Divider(height: 1),
+                    ],
                   ],
                 ),
               );
@@ -1363,37 +1679,41 @@ class _OwnerDriverCustomerMonitorScreenState
             // 4 KPI Cards
             LayoutBuilder(builder: (context, box) {
               final cols = box.maxWidth >= 780 ? 4 : 2;
-              return GridView.count(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                crossAxisCount: cols,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                childAspectRatio: cols == 4 ? 1.9 : 1.5,
+              final cardW = (box.maxWidth - (cols - 1) * 12) / cols;
+              final cards = [
+                TfMetricCard(
+                  label: 'Active drivers',
+                  value: pendingCount == 0 ? '4 / 4' : '3 / 4',
+                  subtitle: '$pendingCount pending approval',
+                  icon: Icons.local_shipping_rounded,
+                ),
+                TfMetricCard(
+                  label: 'Active pickups now',
+                  value: '${state.driverStops.where((s) => !s.completed).length + 11}',
+                  subtitle: 'All routes on schedule',
+                  icon: Icons.alt_route_rounded,
+                  accentColor: c.primary,
+                ),
+                TfMetricCard(
+                  label: 'Registered customers',
+                  value: '428',
+                  trendLabel: '34 Tide+',
+                  icon: Icons.groups_rounded,
+                  accentColor: c.primary,
+                ),
+                TfMetricCard(
+                  label: 'Customer care flags',
+                  value: '$openClaims',
+                  subtitle: 'Collar stain note · #TF-4082',
+                  icon: Icons.flag_rounded,
+                  accentColor: c.warning,
+                ),
+              ];
+              return Wrap(
+                spacing: 12,
+                runSpacing: 12,
                 children: [
-                  TfMetricCard(
-                    label: 'Active drivers',
-                    value: pendingCount == 0 ? '4 / 4' : '3 / 4',
-                    subtitle: '$pendingCount pending approval',
-                  ),
-                  TfMetricCard(
-                    label: 'Active pickups now',
-                    value: '14',
-                    subtitle: 'All routes on schedule',
-                    accentColor: c.primary,
-                  ),
-                  TfMetricCard(
-                    label: 'Registered customers',
-                    value: '428',
-                    trendLabel: '34 Tide+',
-                    accentColor: c.primary,
-                  ),
-                  TfMetricCard(
-                    label: 'Customer care flags',
-                    value: '$openClaims',
-                    subtitle: 'Collar stain note · #TF-4082',
-                    accentColor: c.warning,
-                  ),
+                  for (final card in cards) SizedBox(width: cardW, child: card),
                 ],
               );
             }),
@@ -1454,11 +1774,11 @@ class _OwnerDriverCustomerMonitorScreenState
                 TfNav.push(context, AppRoutes.driverRegistration),
           ),
           const Divider(height: 22),
-          for (final d in const [
+          for (final d in [
             (
               'Marcus Reyes',
               'Van · NGR 4821 · 4.9 ★ · GCash',
-              'Makati North Route · 6 stops left',
+              'Makati North Route · ${state.driverStops.where((s) => !s.completed).length} stops left',
               'On Route',
               'Track Route',
             ),
@@ -2093,8 +2413,14 @@ class _StaffOwnerAccountSettingsScreenState
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Role access & limits',
-                      style: context.tfText.titleSmall),
+                  Expanded(
+                    child: Text(
+                      'Role access & limits',
+                      style: context.tfText.titleSmall,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
                   TfStatusPill(
                     label: isOwner ? 'Full Owner Access' : 'Floor Only',
                     color: isOwner ? c.success : c.primary,

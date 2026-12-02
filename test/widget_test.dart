@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tide_fold/app.dart';
+import 'package:tide_fold/models/app_models.dart';
 import 'package:tide_fold/navigation/app_routes.dart';
 import 'package:tide_fold/navigation/screen_registry.dart';
 import 'package:tide_fold/services/backend_config.dart';
@@ -34,12 +35,40 @@ void main() {
     }
   });
 
-  test('Persistence roundtrip, Backend healthCheck, and PayMongo sandbox work', () async {
-    final state1 = AppState();
-    state1.setDarkMode(true);
-    state1.setApplicantReview(status: 'approved');
-    state1.updatePricingRates(washFold: 50, express: 85, dryClean: 180, bedding: 240);
-    await state1.flushPersistence();
+  test('End-to-end order lifecycle syncs Customer, Staff, Driver, Kiosk & Owner', () async {
+    final state = AppState();
+    final initialOrders = state.orders.length;
+    final initialQueue = state.activeQueueCount;
+    final initialStops = state.driverStops.length;
+
+    // 1. Place a live booking order
+    final created = state.placeBookingOrder();
+    expect(state.orders.length, initialOrders + 1);
+    expect(state.activeQueueCount, initialQueue + 1);
+    expect(state.driverStops.length, initialStops + 1);
+    expect(state.trackedOrder.id, created.id);
+    expect(state.sessionAddedRevenue, greaterThan(0));
+
+    // 2. Staff advances order stage -> synced to customer order
+    state.completeIntakeAction(created.id);
+    expect(state.trackedOrder.stage, OrderStage.washing);
+
+    // 3. Kiosk starts an available machine -> synced to machine board & owner revenue
+    final openBefore = state.washersAvailableCount;
+    state.startKioskMachine(
+      machineId: 'WASHER #06',
+      pricePhp: 120,
+      washMode: 'Cold',
+      payMethod: 'QR Ph',
+    );
+    expect(state.washersAvailableCount, openBefore - 1);
+    expect(state.sessionKioskLoads, 1);
+
+    // 4. Persistence roundtrip & PayMongo sandbox
+    state.setDarkMode(true);
+    state.setApplicantReview(status: 'approved');
+    state.updatePricingRates(washFold: 50, express: 85, dryClean: 180, bedding: 240);
+    await state.flushPersistence();
 
     final state2 = AppState();
     await state2.hydrate();
@@ -53,20 +82,20 @@ void main() {
 
     final paySvc = PaymentGatewayService();
     final intent = await paySvc.createPhPaymentIntent(
-      orderId: '#TF-4082',
+      orderId: created.id,
       method: 'gcash',
       amountPhp: 360,
     );
     expect(intent.ok, isTrue);
     expect(intent.qrPayload, contains('360.00'));
 
-    state1.dispose();
+    state.dispose();
     state2.dispose();
     svc.dispose();
     paySvc.dispose();
   });
 
-  testWidgets('Every one of the 42 screens renders cleanly via GoRouter', (
+  testWidgets('Every one of the 42 screens renders cleanly on desktop & mobile', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1280, 900);
@@ -96,7 +125,7 @@ void main() {
     expect(failures, isEmpty, reason: failures.join('\n'));
   });
 
-  testWidgets('Deep-link /track/TF-4082 & Production Role Guard RBAC work', (
+  testWidgets('Root / opens public platform, /track/:id syncs order & RBAC blocks staff from Owner', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1280, 900);
@@ -104,18 +133,29 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    // 1. Shareable deep-link resolves directly to Active Order Tracker
+    // 1. Root `/` renders Public Web Platform & Portal Entry
+    final rootState = AppState();
+    addTearDown(rootState.dispose);
+    await tester.pumpWidget(TideFoldApp(appState: rootState));
+    await tester.pumpAndSettle();
+    expect(find.text('Book Pickup Now'), findsOneWidget);
+
+    // 2. Shareable deep-link resolves directly to matching order in Active Order Tracker
     final trackState = AppState();
     trackState.setProductionRoleGuard(false);
     addTearDown(trackState.dispose);
 
     await tester.pumpWidget(
-      TideFoldApp(initialRoute: '/track/TF-4082', appState: trackState),
+      TideFoldApp(
+        key: const ValueKey('track-test'),
+        initialRoute: '/track/TF-4082',
+        appState: trackState,
+      ),
     );
     await tester.pumpAndSettle();
     expect(find.text('Order #TF-4082'), findsOneWidget);
 
-    // 2. Production Role Guard redirects Floor Staff away from Owner Revenue
+    // 3. Production Role Guard redirects Floor Staff away from Owner Revenue
     final rbacState = AppState();
     rbacState.setPortalSessionRole('staff');
     rbacState.setProductionRoleGuard(true);
@@ -133,7 +173,7 @@ void main() {
     expect(rbacState.showRoleHub, isFalse);
   });
 
-  testWidgets('Dark mode toggle works smoothly', (tester) async {
+  testWidgets('Mobile Home screen renders synced active order & dark mode toggle', (tester) async {
     tester.view.physicalSize = const Size(430, 932);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -142,10 +182,16 @@ void main() {
     final state = AppState();
     addTearDown(state.dispose);
 
-    await tester.pumpWidget(TideFoldApp(appState: state));
+    await tester.pumpWidget(
+      TideFoldApp(
+        initialRoute: AppRoutes.homeQuickOrder,
+        appState: state,
+      ),
+    );
     await tester.pump();
 
     expect(find.text('Good evening, Maya'), findsOneWidget);
+    expect(find.text('Order #TF-4082'), findsOneWidget);
     expect(state.isDarkMode, isFalse);
 
     state.toggleTheme();

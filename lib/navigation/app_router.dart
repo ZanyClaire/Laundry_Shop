@@ -3,16 +3,17 @@ import '../state/app_state.dart';
 import 'app_routes.dart';
 import 'screen_registry.dart';
 
-/// Production GoRouter configuration covering all 42 Stitch routes,
-/// shareable deep-link aliases (`/track/:orderId`, `/kiosk`, `/board`, `/download`),
+/// Production GoRouter configuration covering all 42 Tide & Fold routes,
+/// clean shareable deep links (`/`, `/track/:orderId`, `/kiosk`, `/board`, `/download`),
 /// and role-based route protection when Production Role Guard is active.
 GoRouter createAppRouter({
   required AppState state,
-  String initialLocation = AppRoutes.homeQuickOrder,
+  String initialLocation = '/',
 }) {
   final screenBuilders = buildScreenRoutes();
 
   const publicRoutes = {
+    '/',
     AppRoutes.appLaunchIntro,
     AppRoutes.signIn,
     AppRoutes.createAccount,
@@ -23,6 +24,7 @@ GoRouter createAppRouter({
     AppRoutes.shopStaffSignIn,
     AppRoutes.shopOwnerSignIn,
     AppRoutes.inStoreKiosk,
+    AppRoutes.liveWasherDryerBoard,
     AppRoutes.webAppDownload,
   };
 
@@ -41,6 +43,7 @@ GoRouter createAppRouter({
       final isPublicDeepLink =
           path.startsWith('/track/') ||
           path == '/kiosk' ||
+          path == '/board' ||
           path == '/download';
 
       if (!state.isAuthenticated &&
@@ -54,15 +57,22 @@ GoRouter createAppRouter({
       return null;
     },
     routes: [
-      // Shareable deep-link aliases
+      // Root opens the public Tide & Fold Web Platform & Portal Entry
       GoRoute(
         path: '/',
-        redirect: (_, _) => AppRoutes.homeQuickOrder,
+        builder: (context, _) =>
+            screenBuilders[AppRoutes.webAppDownload]!(context),
       ),
+      // Shareable deep-link aliases
       GoRoute(
         path: '/track/:orderId',
-        builder: (context, _) =>
-            screenBuilders[AppRoutes.activeOrderTracker]!(context),
+        builder: (context, routerState) {
+          final orderId = routerState.pathParameters['orderId'];
+          if (orderId != null && orderId.isNotEmpty) {
+            state.selectTrackedOrderSilent(orderId);
+          }
+          return screenBuilders[AppRoutes.activeOrderTracker]!(context);
+        },
       ),
       GoRoute(
         path: '/kiosk',
@@ -85,6 +95,6 @@ GoRouter createAppRouter({
         ),
     ],
     errorBuilder: (context, _) =>
-        screenBuilders[AppRoutes.homeQuickOrder]!(context),
+        screenBuilders[AppRoutes.webAppDownload]!(context),
   );
 }

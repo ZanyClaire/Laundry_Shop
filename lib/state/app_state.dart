@@ -7,6 +7,7 @@ import '../services/backend_config.dart';
 import '../services/backend_service.dart';
 import '../services/local_storage_service.dart';
 import '../services/payment_gateway_service.dart';
+import '../utils/date_utils.dart';
 
 class StaffMember {
   const StaffMember({
@@ -145,9 +146,9 @@ class AppState extends ChangeNotifier {
   bool get showRoleHub => !productionRoleGuard;
 
   List<String> liveAlerts = [
-    'Order #TF-4082 · Delivered to lobby concierge at 6:28 PM',
+    'Order #TF-4082 · Drying in Dryer #07 (18 mins left)',
     'Washer #04 · Delicate cycle finished — ready to unload',
-    'Driver Marcus R. · 6 stops left on Makati North Route #D-12',
+    'Driver Marcus R. · 3 stops left on Makati North Route #D-12',
   ];
 
   // Real captured photo bytes (Camera / Gallery via ImagePicker)
@@ -236,12 +237,27 @@ class AppState extends ChangeNotifier {
   bool addonHypoallergenic = true;
   bool addonHangDry = false;
   bool addonExpress = false;
-  String selectedPickupDay = 'Today · Nov 28';
+  String selectedPickupDay = AppDateUtils.todayLabel();
   String selectedPickupWindow = '6:00 – 8:00 PM';
   String dropOffInstruction = 'Leave with concierge';
   bool repeatWeeklyBooking = false;
   String selectedPaymentMethod = 'gcash'; // gcash | maya | bank | cod
   String? appliedVoucherCode;
+
+  /// Active order ID selected for Live Tracker & `/track/:orderId` deep links.
+  String trackedOrderId = '#TF-4082';
+  int _nextOrderSeq = 4095;
+
+  /// Live session revenue/volume deltas added to Owner Daily Revenue summary
+  /// whenever customers book orders or walk-ins start a kiosk machine.
+  double sessionAddedRevenue = 0;
+  int sessionAddedOrders = 0;
+  int sessionAddedKg = 0;
+  double sessionGcashAdded = 0;
+  double sessionMayaAdded = 0;
+  double sessionCodAdded = 0;
+  double sessionKioskRevenue = 0;
+  int sessionKioskLoads = 0;
 
   CarePreference carePreference = const CarePreference(
     detergent: 'Hypoallergenic unscented',
@@ -328,7 +344,7 @@ class AppState extends ChangeNotifier {
     nextPickupLabel: 'Every Sun · 9–11 AM',
   );
 
-  // Active & Past Orders
+  // Active & Past Orders (single source of truth across Home, Tracker, History, Staff, Driver)
   List<LaundryOrder> orders = const [
     LaundryOrder(
       id: '#TF-4082',
@@ -337,14 +353,15 @@ class AppState extends ChangeNotifier {
       serviceName: 'Wash & Fold · 8 kg',
       weightLbs: 8,
       totalPrice: 360,
-      stage: OrderStage.delivered,
+      stage: OrderStage.drying,
       pickupWindow: 'Today · 4:10 PM',
-      deliveryEta: 'Dropped off today at 6:28 PM',
+      deliveryEta: 'Dryer #07 · 18 mins left · Est. drop-off 6:30 PM',
       addressLabel: '412 Elm St, Apt 4B',
       driverName: 'Marcus R.',
       machineId: 'Dryer #07',
       createdDate: 'TODAY',
       careNote: 'Collar pretreatment · Hang dry',
+      paymentMethod: 'gcash',
       rating: 5,
       driverTip: 50,
     ),
@@ -924,11 +941,189 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Live computed operational KPIs (eliminates stale hardcoded dashboard numbers).
+  LaundryOrder get primaryActiveOrder => orders.firstWhere(
+        (o) => o.stage != OrderStage.delivered,
+        orElse: () => orders.first,
+      );
+
+  LaundryOrder get trackedOrder {
+    final norm = trackedOrderId.trim().toUpperCase().replaceFirst('#', '');
+    return orders.firstWhere(
+      (o) => o.cleanId.toUpperCase() == norm,
+      orElse: () => primaryActiveOrder,
+    );
+  }
+
+  int get activeQueueCount => intakeQueue.length;
+  int get washersTotalCount =>
+      machines.where((m) => m.type == 'Washer').length;
+  int get washersAvailableCount => machines
+      .where((m) => m.type == 'Washer' && m.status == MachineStatus.available)
+      .length;
+  int get dryersTotalCount => machines.where((m) => m.type == 'Dryer').length;
+  int get dryersAvailableCount => machines
+      .where((m) => m.type == 'Dryer' && m.status == MachineStatus.available)
+      .length;
+  int get readyForDriverCount => intakeQueue
+      .where((q) =>
+          q.actionDone ||
+          q.statusLabel.toLowerCase().contains('ready') ||
+          q.doneStatusLabel.toLowerCase().contains('queued'))
+      .length;
+
+  void selectTrackedOrder(String orderId) {
+    final clean = orderId.trim().toUpperCase();
+    trackedOrderId = clean.startsWith('#') ? clean : '#$clean';
+    notifyListeners();
+  }
+
+  /// Updates trackedOrderId during router build without re-entering notifyListeners.
+  void selectTrackedOrderSilent(String orderId) {
+    final clean = orderId.trim().toUpperCase();
+    trackedOrderId = clean.startsWith('#') ? clean : '#$clean';
+  }
+
+  void setEstimatedKg(int kg) {
+    estimatedKg = kg.clamp(2, 30);
+    notifyListeners();
+  }
+
+  /// Creates a real live order across Customer, Staff Queue, Driver Route, and Owner Revenue.
+  LaundryOrder placeBookingOrder() {
+    final id = '#TF-${_nextOrderSeq++}';
+    final clean = id.replaceFirst('#', '');
+    final total = bookingTotal;
+    final pay = selectedPaymentMethod;
+    final payLabel = switch (pay) {
+      'maya' => 'Maya · Paid ₱${total.round()}',
+      'bank' => 'BPI · Paid ₱${total.round()}',
+      'cod' => 'COD · Collect ₱${total.round()}',
+      _ => 'GCash · Paid ₱${total.round()}',
+    };
+
+    final order = LaundryOrder(
+      id: id,
+      bagTag: '$clean-A',
+      customerName: customerProfile.fullName,
+      serviceName: selectedServiceLabel,
+      weightLbs: estimatedKg.toDouble(),
+      totalPrice: total,
+      stage: OrderStage.pickupScheduled,
+      pickupWindow: '$selectedPickupDay · $selectedPickupWindow',
+      deliveryEta: 'Rider ${driverProfile.fullName.split(' ').first} assigned · $selectedPickupWindow',
+      addressLabel: selectedAddress.street.split(',').take(2).join(','),
+      driverName: '${driverProfile.fullName.split(' ').first} R.',
+      machineId: 'Intake Staging',
+      createdDate: 'TODAY',
+      isExpress: addonExpress,
+      careNote: carePreference.stainNotes,
+      paymentMethod: pay,
+    );
+
+    orders = [order, ...orders];
+    trackedOrderId = id;
+
+    // Push into Shop Staff Floor Queue immediately
+    intakeQueue = [
+      IntakeQueueItem(
+        orderId: id,
+        customerName: customerProfile.fullName,
+        weightKg: estimatedKg,
+        station: 'Intake Staging',
+        stationNote: addonExpress
+            ? 'Express priority · ${carePreference.waterTemp} wash'
+            : '${carePreference.detergent} · ${carePreference.waterTemp} wash',
+        statusLabel: 'New Pickup',
+        paymentLabel: payLabel,
+        isCod: pay == 'cod',
+        ctaLabel: 'Assign Washer',
+        doneCtaLabel: 'Assigned Washer',
+        doneStatusLabel: 'Washing',
+        categoryTags: [
+          'all',
+          'intake',
+          if (addonExpress) 'express',
+          if (pay == 'cod') 'cod',
+        ],
+        hasCareNote: carePreference.taggedStains.isNotEmpty,
+      ),
+      ...intakeQueue,
+    ];
+
+    // Push into Driver Dispatch Route immediately
+    driverStops = [
+      DriverRouteStop(
+        id: 'stop-$clean',
+        orderId: id,
+        bagTag: '$clean-A',
+        type: 'PICKUP',
+        customerName: customerProfile.fullName,
+        address: selectedAddress.street.split(',').take(2).join(','),
+        window: selectedPickupWindow,
+        distanceMiles: 0.7,
+        bagsCount: (estimatedKg / 5).ceil().clamp(1, 4),
+        notes: '$dropOffInstruction · $payLabel',
+        completed: false,
+        isExpress: addonExpress,
+      ),
+      ...driverStops,
+    ];
+
+    // Live Owner Revenue sync
+    sessionAddedRevenue += total;
+    sessionAddedOrders += 1;
+    sessionAddedKg += estimatedKg;
+    if (pay == 'gcash' || pay == 'bank') sessionGcashAdded += total;
+    if (pay == 'maya') sessionMayaAdded += total;
+    if (pay == 'cod') sessionCodAdded += total;
+
+    liveAlerts = [
+      'New booking $id · $selectedServiceLabel (₱${total.round()}) queued for pickup',
+      ...liveAlerts,
+    ].take(12).toList();
+
+    notifyListeners();
+    return order;
+  }
+
   void completeDriverStop(String stopId) {
+    DriverRouteStop? target;
     driverStops = [
       for (final s in driverStops)
-        if (s.id == stopId) s.copyWith(completed: !s.completed) else s,
+        if (s.id == stopId)
+          (() {
+            final updated = s.copyWith(completed: !s.completed);
+            target = updated;
+            return updated;
+          })()
+        else
+          s,
     ];
+    if (target != null) {
+      final t = target!;
+      final nextStage = t.completed
+          ? (t.type == 'PICKUP' ? OrderStage.pickedUp : OrderStage.delivered)
+          : OrderStage.outForDelivery;
+      final eta = t.completed
+          ? (t.type == 'PICKUP'
+              ? 'Picked up at ${AppDateUtils.formatTimeNow()} · En route to hub'
+              : 'Dropped off today at ${AppDateUtils.formatTimeNow()}')
+          : 'Driver en route · ${t.window}';
+      orders = [
+        for (final o in orders)
+          if (o.id == t.orderId)
+            o.copyWith(stage: nextStage, deliveryEta: eta)
+          else
+            o,
+      ];
+      if (t.completed) {
+        liveAlerts = [
+          'Order ${t.orderId} · ${t.type == 'PICKUP' ? 'Picked up' : 'Delivered'} by ${driverProfile.fullName.split(' ').first} at ${AppDateUtils.formatTimeNow()}',
+          ...liveAlerts,
+        ].take(12).toList();
+      }
+    }
     notifyListeners();
   }
 
@@ -1003,6 +1198,88 @@ class AppState extends ChangeNotifier {
       for (final item in intakeQueue)
         if (item.orderId == orderId) item.copyWith(actionDone: true) else item,
     ];
+    // Sync the matching customer order stage forward
+    orders = [
+      for (final o in orders)
+        if (o.id == orderId)
+          (() {
+            final next = switch (o.stage) {
+              OrderStage.pickupScheduled => OrderStage.washing,
+              OrderStage.pickedUp => OrderStage.washing,
+              OrderStage.intakeWeighed => OrderStage.washing,
+              OrderStage.washing => OrderStage.drying,
+              OrderStage.drying => OrderStage.folding,
+              OrderStage.folding => OrderStage.outForDelivery,
+              OrderStage.outForDelivery => OrderStage.delivered,
+              OrderStage.delivered => OrderStage.delivered,
+            };
+            return o.copyWith(
+              stage: next,
+              deliveryEta: '${next.label} · Updated ${AppDateUtils.formatTimeNow()}',
+            );
+          })()
+        else
+          o,
+    ];
+    liveAlerts = [
+      'Staff updated $orderId stage at ${AppDateUtils.formatTimeNow()}',
+      ...liveAlerts,
+    ].take(12).toList();
+    notifyListeners();
+  }
+
+  /// Starts a self-service kiosk machine live on the Machine Board & updates Owner Kiosk revenue.
+  void startKioskMachine({
+    required String machineId,
+    required double pricePhp,
+    required String washMode,
+    required String payMethod,
+  }) {
+    final normId = machineId.toUpperCase();
+    var matched = false;
+    machines = [
+      for (final m in machines)
+        if (m.id.toUpperCase() == normId ||
+            m.id.toUpperCase().contains(normId))
+          (() {
+            matched = true;
+            return m.copyWith(
+              status: MachineStatus.running,
+              minutesRemaining: m.type == 'Dryer' ? 40 : 32,
+              cycleName: '$washMode · Walk-In Kiosk',
+              assignedOrderId: 'Kiosk · $payMethod',
+            );
+          })()
+        else
+          m,
+    ];
+    if (!matched && machines.isNotEmpty) {
+      // Fallback: start first available machine
+      for (var i = 0; i < machines.length; i++) {
+        if (machines[i].status == MachineStatus.available) {
+          final updated = List<LaundryMachine>.from(machines);
+          updated[i] = updated[i].copyWith(
+            status: MachineStatus.running,
+            minutesRemaining: 32,
+            cycleName: '$washMode · Walk-In Kiosk',
+            assignedOrderId: 'Kiosk · $payMethod',
+          );
+          machines = updated;
+          break;
+        }
+      }
+    }
+    sessionAddedRevenue += pricePhp;
+    sessionAddedOrders += 1;
+    sessionAddedKg += 8;
+    sessionKioskRevenue += pricePhp;
+    sessionKioskLoads += 1;
+    if (payMethod == 'QR Ph') sessionGcashAdded += pricePhp;
+    if (payMethod == 'Cash') sessionCodAdded += pricePhp;
+    liveAlerts = [
+      'Kiosk started $machineId ($washMode · ₱${pricePhp.round()} via $payMethod)',
+      ...liveAlerts,
+    ].take(12).toList();
     notifyListeners();
   }
 

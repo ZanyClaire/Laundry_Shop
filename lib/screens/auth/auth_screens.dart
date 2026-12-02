@@ -58,6 +58,7 @@ class _AppLaunchIntroScreenState extends State<AppLaunchIntroScreen> {
     final slide = _slides[_slide];
 
     return TfResponsiveFrame(
+      showDesktopSidebar: false,
       child: Scaffold(
         body: Stack(
           children: [
@@ -346,6 +347,7 @@ class _SignInScreenState extends State<SignInScreen> {
     final meta = _roleMeta[_role]!;
 
     return TfResponsiveFrame(
+      showDesktopSidebar: false,
       child: Scaffold(
         body: SafeArea(
           child: SingleChildScrollView(
@@ -617,6 +619,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   Widget build(BuildContext context) {
     final state = AppStateScope.of(context);
     return TfResponsiveFrame(
+      showDesktopSidebar: false,
       child: Scaffold(
         appBar: const TfSubAppBar(
           title: 'Tide & Fold',
@@ -780,6 +783,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
     final isReset = state.otpContext == 'reset';
 
     return TfResponsiveFrame(
+      showDesktopSidebar: false,
       child: Scaffold(
         appBar: const TfSubAppBar(
           title: 'Verify OTP',
@@ -1067,6 +1071,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     final isEmail = _channel == 'email';
 
     return TfResponsiveFrame(
+      showDesktopSidebar: false,
       child: Scaffold(
         appBar: const TfSubAppBar(
           title: 'Reset Access',

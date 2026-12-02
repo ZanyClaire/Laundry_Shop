@@ -155,12 +155,13 @@ class _ShopStaffSignInScreenState extends State<ShopStaffSignInScreen> {
 
     return TfResponsiveFrame(
       isWide: true,
+      showDesktopSidebar: false,
       child: Scaffold(
         appBar: const TfSubAppBar(
           title: 'Tide & Fold',
           subtitle: 'Front-Desk & Machine Operations Portal',
           currentRoute: AppRoutes.shopStaffSignIn,
-          leadingIcon: Icons.local_laundry_service_rounded,
+          useBrandLogo: true,
         ),
         body: LayoutBuilder(
           builder: (context, constraints) {
@@ -325,33 +326,46 @@ class _ShopStaffIntakeQueueScreenState
               const SizedBox(height: 14),
             ],
 
-            // 4 KPI Cards
+            // 4 Live KPI Cards computed directly from AppState
             LayoutBuilder(builder: (context, box) {
               final cols = box.maxWidth >= 760 ? 4 : 2;
-              return GridView.count(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                crossAxisCount: cols,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                childAspectRatio: cols == 4 ? 2.1 : 1.7,
+              final cardW = (box.maxWidth - (cols - 1) * 12) / cols;
+              final cards = [
+                TfMetricCard(
+                  label: 'Active Orders',
+                  value: '${state.activeQueueCount}',
+                  subtitle: 'In floor queue',
+                  icon: Icons.inventory_2_rounded,
+                ),
+                TfMetricCard(
+                  label: 'Washers Free',
+                  value:
+                      '${state.washersAvailableCount} / ${state.washersTotalCount}',
+                  subtitle: 'Live floor status',
+                  icon: Icons.local_laundry_service_rounded,
+                  accentColor: c.primary,
+                ),
+                TfMetricCard(
+                  label: 'Dryers Free',
+                  value:
+                      '${state.dryersAvailableCount} / ${state.dryersTotalCount}',
+                  subtitle: 'Live floor status',
+                  icon: Icons.air_rounded,
+                  accentColor: c.primary,
+                ),
+                TfMetricCard(
+                  label: 'Ready for Driver',
+                  value: '${state.readyForDriverCount}',
+                  subtitle: 'Staged for dispatch',
+                  icon: Icons.local_shipping_rounded,
+                  accentColor: c.secondary,
+                ),
+              ];
+              return Wrap(
+                spacing: 12,
+                runSpacing: 12,
                 children: [
-                  const TfMetricCard(label: 'Active Orders', value: '18'),
-                  TfMetricCard(
-                    label: 'Washers Free',
-                    value: '4 / 12',
-                    accentColor: c.primary,
-                  ),
-                  TfMetricCard(
-                    label: 'Dryers Free',
-                    value: '2 / 10',
-                    accentColor: c.primary,
-                  ),
-                  TfMetricCard(
-                    label: 'Ready for Driver',
-                    value: '3',
-                    accentColor: c.secondary,
-                  ),
+                  for (final card in cards) SizedBox(width: cardW, child: card),
                 ],
               );
             }),
@@ -389,8 +403,8 @@ class _ShopStaffIntakeQueueScreenState
                             ),
                             Text(
                               state.shiftHandoverLogged
-                                  ? 'Shift log sent to Owner · 18 / 24 bags weighed · Ready for next shift'
-                                  : 'Scale zeroed · 18 / 24 bags weighed · Floor-only access (Revenue & Pricing locked to Owner)',
+                                  ? 'Shift log sent to Owner · ${state.activeQueueCount} bags tracked · Ready for next shift'
+                                  : 'Scale zeroed · ${state.activeQueueCount} active bags · Floor-only access (Revenue locked to Owner)',
                               style: context.tfText.labelSmall,
                             ),
                           ],
@@ -427,10 +441,19 @@ class _ShopStaffIntakeQueueScreenState
                         spacing: 6,
                         children: [
                           for (final f in [
-                            ('all', 'All (18)'),
-                            ('intake', 'Intake (4)'),
-                            ('express', 'Express (2)'),
-                            ('cod', 'COD Due (1)'),
+                            ('all', 'All (${state.intakeQueue.length})'),
+                            (
+                              'intake',
+                              'Intake (${state.intakeQueue.where((q) => q.categoryTags.contains('intake')).length})'
+                            ),
+                            (
+                              'express',
+                              'Express (${state.intakeQueue.where((q) => q.categoryTags.contains('express')).length})'
+                            ),
+                            (
+                              'cod',
+                              'COD Due (${state.intakeQueue.where((q) => q.isCod).length})'
+                            ),
                           ])
                             ChoiceChip(
                               label: Text(f.$2),
@@ -588,78 +611,34 @@ class InStoreSelfServiceKioskScreen extends StatefulWidget {
 class _InStoreSelfServiceKioskScreenState
     extends State<InStoreSelfServiceKioskScreen> {
   String _filter = 'All';
-  int _selectedIdx = 1; // Washer #02
+  int _selectedIdx = 2; // WASHER #06 (available)
   String _temp = 'Cold';
   String _payment = 'QR Ph';
   bool _started = false;
 
-  static const _machines = [
-    (
-      name: 'Washer #01',
-      type: 'Washer',
-      open: false,
-      price: 120,
-      badge: '12m left',
-      sub: 'In Use',
-      detail: '9 kg · 12 mins remaining',
-    ),
-    (
-      name: 'Washer #02',
-      type: 'Washer',
-      open: true,
-      price: 120,
-      badge: '₱120',
-      sub: 'Available · 9 kg',
-      detail: '32-minute cycle · Door unlocked',
-    ),
-    (
-      name: 'Washer #03',
-      type: 'Washer',
-      open: true,
-      price: 120,
-      badge: '₱120',
-      sub: 'Available · 9 kg',
-      detail: '32-minute cycle · Door unlocked',
-    ),
-    (
-      name: 'Washer #04',
-      type: 'Washer',
-      open: false,
-      price: 120,
-      badge: '24m left',
-      sub: 'In Use',
-      detail: '9 kg · 24 mins remaining',
-    ),
-    (
-      name: 'Dryer #05',
-      type: 'Dryer',
-      open: true,
-      price: 90,
-      badge: '₱90',
-      sub: 'Available · 40 min',
-      detail: '40-minute dry · Door unlocked',
-    ),
-    (
-      name: 'Dryer #06',
-      type: 'Dryer',
-      open: true,
-      price: 90,
-      badge: '₱90',
-      sub: 'Available · 40 min',
-      detail: '40-minute dry · Door unlocked',
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final c = context.tfColors;
-    final sel = _machines[_selectedIdx];
+    final state = AppStateScope.of(context);
+    final liveMachines = state.machines;
+
+    final openList = [
+      for (int i = 0; i < liveMachines.length; i++)
+        if (liveMachines[i].status == MachineStatus.available) i,
+    ];
+    final safeIdx = _selectedIdx < liveMachines.length
+        ? _selectedIdx
+        : (openList.isNotEmpty ? openList.first : 0);
+    final sel = liveMachines[safeIdx];
+    final selOpen = sel.status == MachineStatus.available;
+    final selPrice = sel.type == 'Dryer' ? 90 : 120;
 
     final filteredIndices = <int>[];
-    for (int i = 0; i < _machines.length; i++) {
-      final m = _machines[i];
+    for (int i = 0; i < liveMachines.length; i++) {
+      final m = liveMachines[i];
+      final open = m.status == MachineStatus.available;
       if (_filter == 'All' ||
-          (_filter == 'Open' && m.open) ||
+          (_filter == 'Open' && open) ||
           (_filter == 'Washers' && m.type == 'Washer') ||
           (_filter == 'Dryers' && m.type == 'Dryer')) {
         filteredIndices.add(i);
@@ -686,8 +665,8 @@ class _InStoreSelfServiceKioskScreenState
               spacing: 6,
               children: [
                 for (final f in [
-                  ('All', 'All (6)'),
-                  ('Open', 'Open (4)'),
+                  ('All', 'All (${liveMachines.length})'),
+                  ('Open', 'Open (${openList.length})'),
                   ('Washers', 'Washers'),
                   ('Dryers', 'Dryers'),
                 ])
@@ -712,19 +691,20 @@ class _InStoreSelfServiceKioskScreenState
           crossAxisCount: 2,
           crossAxisSpacing: 12,
           mainAxisSpacing: 12,
-          childAspectRatio: 1.55,
+          childAspectRatio: 2.25,
           children: filteredIndices.map((idx) {
-            final m = _machines[idx];
-            final active = idx == _selectedIdx;
+            final m = liveMachines[idx];
+            final open = m.status == MachineStatus.available;
+            final price = m.type == 'Dryer' ? 90 : 120;
+            final active = idx == safeIdx;
             return TfCard(
-              tonal: !m.open,
+              tonal: !open,
               highlighted: active,
-              onTap: m.open
-                  ? () => setState(() {
-                        _selectedIdx = idx;
-                        _started = false;
-                      })
-                  : null,
+              padding: const EdgeInsets.all(14),
+              onTap: () => setState(() {
+                _selectedIdx = idx;
+                _started = false;
+              }),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -734,25 +714,39 @@ class _InStoreSelfServiceKioskScreenState
                         m.type == 'Washer'
                             ? Icons.local_laundry_service_rounded
                             : Icons.air_rounded,
-                        color: m.open ? c.primary : c.outline,
+                        size: 20,
+                        color: open ? c.primary : c.outline,
                       ),
-                      const Spacer(),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          m.id,
+                          style: context.tfText.titleSmall,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                       Text(
-                        m.badge,
+                        open ? '₱$price' : '${m.minutesRemaining}m left',
                         style: TideFoldTypography.mono(
                           context,
-                          size: 13,
-                          color: m.open ? c.primary : c.onSurfaceVariant,
+                          size: 12.5,
+                          weight: FontWeight.w700,
+                          color: open ? c.primary : c.onSurfaceVariant,
                         ),
                       ),
                     ],
                   ),
                   const Spacer(),
-                  Text(m.name, style: context.tfText.titleMedium),
                   Text(
-                    active ? 'Selected · Open' : m.sub,
+                    open
+                        ? (active
+                            ? 'Selected · ${m.capacityLbs} kg Open'
+                            : 'Available · ${m.capacityLbs} kg')
+                        : '${m.status.label} · ${m.cycleName}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: context.tfText.bodySmall?.copyWith(
-                      color: active ? c.primary : c.onSurfaceVariant,
+                      color: active && open ? c.primary : c.onSurfaceVariant,
                       fontWeight: active ? FontWeight.w700 : FontWeight.w400,
                     ),
                   ),
@@ -766,7 +760,7 @@ class _InStoreSelfServiceKioskScreenState
 
     final payPanel = TfCard(
       borderRadius: 24,
-      padding: const EdgeInsets.all(22),
+      padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -780,11 +774,13 @@ class _InStoreSelfServiceKioskScreenState
           ),
           const SizedBox(height: 4),
           Text(
-            '${sel.name} · ${sel.type == 'Washer' ? '9 kg' : '12 kg'}',
-            style: TideFoldTypography.display(context, size: 24),
+            '${sel.id} · ${sel.capacityLbs} kg',
+            style: TideFoldTypography.display(context, size: 22),
           ),
           Text(
-            _started ? 'Cycle started · Door locked' : sel.detail,
+            selOpen
+                ? '${sel.type == 'Dryer' ? '40-minute dry' : '32-minute cycle'} · Door unlocked'
+                : 'In use · ${sel.cycleName}',
             style: context.tfText.bodySmall,
           ),
           const SizedBox(height: 16),
@@ -847,7 +843,7 @@ class _InStoreSelfServiceKioskScreenState
                         ],
                       ),
                     ),
-                    Icon(payInfo.$1, size: 32, color: c.primary),
+                    Icon(payInfo.$1, size: 30, color: c.primary),
                   ],
                 ),
                 if (_payment == 'QR Ph') ...[
@@ -855,9 +851,9 @@ class _InStoreSelfServiceKioskScreenState
                   Center(
                     child: TfQrCodeWidget(
                       data:
-                          'QRPH:TIDEFOLD:KIOSK02:${sel.name.replaceAll(' ', '')}:PHP${sel.price}',
+                          'QRPH:TIDEFOLD:KIOSK02:${sel.id.replaceAll(' ', '')}:PHP$selPrice',
                       size: 112,
-                      caption: 'QR Ph · ${sel.name} · ₱${sel.price}',
+                      caption: 'QR Ph · ${sel.id} · ₱$selPrice',
                     ),
                   ),
                 ],
@@ -866,10 +862,20 @@ class _InStoreSelfServiceKioskScreenState
           ),
           const SizedBox(height: 16),
           TfPrimaryButton(
-            label: _started
-                ? '${sel.name} Running · ₱${sel.price}'
-                : 'Start ${sel.name} · ₱${sel.price}',
-            onPressed: () => setState(() => _started = true),
+            label: !selOpen
+                ? '${sel.id} Running (${sel.minutesRemaining}m left)'
+                : 'Start ${sel.id} · ₱$selPrice',
+            onPressed: selOpen
+                ? () {
+                    state.startKioskMachine(
+                      machineId: sel.id,
+                      pricePhp: selPrice.toDouble(),
+                      washMode: _temp,
+                      payMethod: _payment,
+                    );
+                    setState(() => _started = true);
+                  }
+                : null,
           ),
           if (_started) ...[
             const SizedBox(height: 12),
@@ -883,7 +889,7 @@ class _InStoreSelfServiceKioskScreenState
                       Icon(Icons.check_circle_rounded, color: c.success),
                       const SizedBox(width: 8),
                       const Expanded(
-                        child: Text('Walk-in ticket #WK-104'),
+                        child: Text('Walk-in cycle live on Machine Board'),
                       ),
                       Text(
                         _payment,
@@ -897,9 +903,7 @@ class _InStoreSelfServiceKioskScreenState
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    _payment == 'Cash'
-                        ? '${sel.name} queued · Show #WK-104 at counter'
-                        : '${sel.name} unlocked · Receipt #WK-104',
+                    '${sel.id} started ($_temp) · Synced to Hub Board & Daily Sales.',
                     style: context.tfText.bodySmall,
                   ),
                 ],
@@ -915,12 +919,13 @@ class _InStoreSelfServiceKioskScreenState
       child: Scaffold(
         appBar: TfSubAppBar(
           title: 'Tide & Fold · Kiosk #02',
-          subtitle: 'Tap an open machine to start a cycle',
+          subtitle: 'Tap an open machine to start a live cycle',
           currentRoute: AppRoutes.inStoreKiosk,
-          backFallbackRoute: AppRoutes.shopStaffIntakeQueue,
+          useBrandLogo: true,
           extraActions: [
             TfStatusPill(
-              label: '4 Washers · 2 Dryers Open',
+              label:
+                  '${state.washersAvailableCount} ${state.washersAvailableCount == 1 ? 'Washer' : 'Washers'} · ${state.dryersAvailableCount} ${state.dryersAvailableCount == 1 ? 'Dryer' : 'Dryers'} Open',
               color: c.success,
             ),
           ],
@@ -1113,7 +1118,14 @@ class _LiveWasherDryerBoardScreenState
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(m.tempLabel, style: context.tfText.labelSmall),
+                            Expanded(
+                              child: Text(
+                                m.tempLabel,
+                                style: context.tfText.labelSmall,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
                             Text(
                               isOpen
                                   ? 'Open'

@@ -1,18 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
 enum OrderStage {
-  pickupScheduled('Pickup Scheduled', Icons.schedule_rounded),
-  pickedUp('Picked Up', Icons.local_shipping_rounded),
-  intakeWeighed('Weighed & Tagged', Icons.scale_rounded),
-  washing('Washing', Icons.local_laundry_service_rounded),
-  drying('Drying', Icons.air_rounded),
-  folding('Folding & QC', Icons.checkroom_rounded),
-  outForDelivery('Out for Delivery', Icons.delivery_dining_rounded),
-  delivered('Delivered', Icons.check_circle_rounded);
+  pickupScheduled('Pickup Scheduled', Icons.schedule_rounded, 0.14),
+  pickedUp('Picked Up', Icons.local_shipping_rounded, 0.28),
+  intakeWeighed('Weighed & Tagged', Icons.scale_rounded, 0.42),
+  washing('Washing', Icons.local_laundry_service_rounded, 0.58),
+  drying('Drying', Icons.air_rounded, 0.74),
+  folding('Folding & QC', Icons.checkroom_rounded, 0.86),
+  outForDelivery('Out for Delivery', Icons.delivery_dining_rounded, 0.94),
+  delivered('Delivered', Icons.check_circle_rounded, 1.0);
 
-  const OrderStage(this.label, this.icon);
+  const OrderStage(this.label, this.icon, this.progress);
   final String label;
   final IconData icon;
+  final double progress;
 }
 
 class LaundryServiceOption {
@@ -100,6 +101,7 @@ class LaundryOrder {
     required this.createdDate,
     this.isExpress = false,
     this.careNote = '',
+    this.paymentMethod = 'gcash',
     this.rating,
     this.driverTip = 0,
   });
@@ -119,12 +121,17 @@ class LaundryOrder {
   final String createdDate;
   final bool isExpress;
   final String careNote;
+  final String paymentMethod;
   final int? rating;
   final double driverTip;
+
+  String get cleanId => id.replaceFirst('#', '');
 
   LaundryOrder copyWith({
     OrderStage? stage,
     String? machineId,
+    String? deliveryEta,
+    String? paymentMethod,
     int? rating,
     double? driverTip,
     double? weightLbs,
@@ -138,13 +145,14 @@ class LaundryOrder {
       totalPrice: totalPrice,
       stage: stage ?? this.stage,
       pickupWindow: pickupWindow,
-      deliveryEta: deliveryEta,
+      deliveryEta: deliveryEta ?? this.deliveryEta,
       addressLabel: addressLabel,
       driverName: driverName,
       machineId: machineId ?? this.machineId,
       createdDate: createdDate,
       isExpress: isExpress,
       careNote: careNote,
+      paymentMethod: paymentMethod ?? this.paymentMethod,
       rating: rating ?? this.rating,
       driverTip: driverTip ?? this.driverTip,
     );

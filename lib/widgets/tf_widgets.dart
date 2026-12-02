@@ -1,6 +1,8 @@
+import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import '../navigation/app_routes.dart';
 import '../theme/tide_fold_theme.dart';
+import 'tf_desktop_sidebar.dart';
 
 /// Custom branded Tide & Fold app logo loaded from `assets/branding/tide_fold_icon.png`.
 class TfBrandLogo extends StatelessWidget {
@@ -38,29 +40,57 @@ class TfBrandLogo extends StatelessWidget {
   }
 }
 
-/// Responsive shell that frames mobile Stitch screens cleanly on web/desktop
-/// while allowing wide/kiosk/owner screens to expand across a 12-column canvas.
+/// Adaptive production shell:
+/// - On Desktop (>= 1024px) with [showDesktopSidebar]: displays the persistent
+///   [TfDesktopSidebar] plus a roomy responsive workspace (up to 880px for
+///   transactional flows or 1320px for wide ops dashboards).
+/// - On Mobile / Tablet (< 1024px) or standalone auth/landing screens: renders
+///   clean edge-to-edge or centered full-bleed responsive content.
 class TfResponsiveFrame extends StatelessWidget {
   const TfResponsiveFrame({
     super.key,
     required this.child,
     this.isWide = false,
+    this.showDesktopSidebar = true,
   });
 
   final Widget child;
   final bool isWide;
+  final bool showDesktopSidebar;
 
   @override
   Widget build(BuildContext context) {
-    final maxW = isWide ? 1280.0 : 480.0;
     return LayoutBuilder(
       builder: (context, constraints) {
+        final c = context.tfColors;
+        final isDesktop = constraints.maxWidth >= 1024;
+
+        if (isDesktop && showDesktopSidebar) {
+          final maxContentW = isWide ? 1320.0 : 880.0;
+          return ColoredBox(
+            color: c.surface,
+            child: Row(
+              children: [
+                const TfDesktopSidebar(),
+                Expanded(
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: maxContentW),
+                      child: ClipRect(child: child),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+
+        final maxW = isWide ? 1320.0 : 560.0;
         if (constraints.maxWidth <= maxW + 24) {
           return child;
         }
-        final c = context.tfColors;
         return ColoredBox(
-          color: c.surfaceContainerHigh.withValues(alpha: 0.45),
+          color: c.surfaceContainerHigh.withValues(alpha: 0.4),
           child: Center(
             child: Container(
               width: maxW,
@@ -765,6 +795,9 @@ class TfCustomerBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (MediaQuery.sizeOf(context).width >= 1024) {
+      return const SizedBox.shrink();
+    }
     final c = context.tfColors;
     final items = const [
       (Icons.home_outlined, Icons.home_rounded, 'Home'),
@@ -844,6 +877,9 @@ class TfDriverBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (MediaQuery.sizeOf(context).width >= 1024) {
+      return const SizedBox.shrink();
+    }
     final c = context.tfColors;
     final items = const [
       (Icons.route_outlined, Icons.route_rounded, 'Route'),
@@ -898,18 +934,19 @@ class TfDriverBottomNav extends StatelessWidget {
   }
 }
 
-/// Visual photo placeholder banner with rich Tide & Fold ocean styling
-/// so every photo card (concierge drop-off, stain preview, vehicle proof)
-/// looks crisp offline and online across all platforms.
+/// Editorial photo banner backed by real bundled high-resolution photography
+/// (or live camera bytes when captured) with subtle readability scrim.
 class TfPhotoBanner extends StatelessWidget {
   const TfPhotoBanner({
     super.key,
     required this.icon,
     required this.label,
     this.caption,
-    this.height = 148,
+    this.height = 160,
     this.badgeText,
     this.accentColor,
+    this.imageAsset,
+    this.imageBytes,
   });
 
   final IconData icon;
@@ -918,38 +955,75 @@ class TfPhotoBanner extends StatelessWidget {
   final double height;
   final String? badgeText;
   final Color? accentColor;
+  final String? imageAsset;
+  final Uint8List? imageBytes;
+
+  String _resolvedAsset() {
+    if (imageAsset != null && imageAsset!.isNotEmpty) return imageAsset!;
+    final lower = '${label.toLowerCase()} ${(badgeText ?? '').toLowerCase()} ${(caption ?? '').toLowerCase()}';
+    if (lower.contains('concierge') ||
+        lower.contains('dispatch') ||
+        lower.contains('handover') ||
+        lower.contains('delivery') ||
+        lower.contains('pickup') ||
+        lower.contains('bag')) {
+      return 'assets/images/concierge_delivery.jpg';
+    }
+    if (lower.contains('wash') ||
+        lower.contains('machine') ||
+        lower.contains('dryer') ||
+        lower.contains('kiosk') ||
+        lower.contains('studio')) {
+      return 'assets/images/modern_washers.jpg';
+    }
+    return 'assets/images/hero_folded_linen.jpg';
+  }
 
   @override
   Widget build(BuildContext context) {
     final c = context.tfColors;
     final tone = accentColor ?? c.oceanBlue;
-    return Container(
-      height: height,
-      width: double.infinity,
+    final fallbackBg = Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: context.isDark
-              ? [
-                  tone.withValues(alpha: 0.38),
-                  c.surfaceContainerHigh,
-                ]
-              : [
-                  tone.withValues(alpha: 0.18),
-                  c.surfaceContainerHigh,
-                ],
+          colors: [tone.withValues(alpha: 0.3), c.surfaceContainerHigh],
         ),
       ),
+    );
+
+    return SizedBox(
+      height: height,
+      width: double.infinity,
       child: Stack(
+        fit: StackFit.expand,
         children: [
-          Positioned(
-            right: -18,
-            bottom: -18,
-            child: Icon(
-              icon,
-              size: 112,
-              color: tone.withValues(alpha: 0.14),
+          if (imageBytes != null)
+            Image.memory(
+              imageBytes!,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => fallbackBg,
+            )
+          else
+            Image.asset(
+              _resolvedAsset(),
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => fallbackBg,
+            ),
+          // Subtle bottom gradient scrim for crisp legibility
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                stops: const [0.0, 0.45, 1.0],
+                colors: [
+                  Colors.black.withValues(alpha: 0.14),
+                  Colors.black.withValues(alpha: 0.10),
+                  Colors.black.withValues(alpha: 0.72),
+                ],
+              ),
             ),
           ),
           if (badgeText != null)
@@ -960,18 +1034,25 @@ class TfPhotoBanner extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
-                  color: c.surfaceContainerLowest.withValues(alpha: 0.92),
+                  color: Colors.white.withValues(alpha: 0.94),
                   borderRadius: BorderRadius.circular(999),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.12),
+                      blurRadius: 8,
+                    ),
+                  ],
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(icon, size: 14, color: tone),
+                    Icon(icon, size: 13, color: tone),
                     const SizedBox(width: 5),
                     Text(
                       badgeText!,
-                      style: context.tfText.labelSmall?.copyWith(
-                        color: c.onSurface,
+                      style: const TextStyle(
+                        fontSize: 11.5,
+                        color: Color(0xFF0F172A),
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -979,44 +1060,41 @@ class TfPhotoBanner extends StatelessWidget {
                 ),
               ),
             ),
-          Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: height <= 130 ? 38 : 48,
-                      height: height <= 130 ? 38 : 48,
-                      decoration: BoxDecoration(
-                        color: c.surfaceContainerLowest.withValues(alpha: 0.9),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        icon,
-                        color: tone,
-                        size: height <= 130 ? 20 : 24,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      label,
-                      style: context.tfText.titleSmall,
-                      textAlign: TextAlign.center,
-                    ),
-                    if (caption != null) ...[
-                      const SizedBox(height: 2),
-                      Text(
-                        caption!,
-                        style: context.tfText.labelSmall,
-                        textAlign: TextAlign.center,
-                      ),
+          Positioned(
+            left: 14,
+            right: 14,
+            bottom: 12,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w700,
+                    shadows: [
+                      Shadow(color: Colors.black45, blurRadius: 6),
                     ],
-                  ],
+                  ),
                 ),
-              ),
+                if (caption != null) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    caption!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.9),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ],
             ),
           ),
         ],

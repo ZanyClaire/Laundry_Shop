@@ -39,11 +39,12 @@ class _DriverSignInScreenState extends State<DriverSignInScreen> {
     final blocked = isCarlo && !carloApproved;
 
     return TfResponsiveFrame(
+      showDesktopSidebar: false,
       child: Scaffold(
         appBar: const TfSubAppBar(
           title: 'Tide & Fold Driver',
           currentRoute: AppRoutes.driverSignIn,
-          leadingIcon: Icons.local_shipping_rounded,
+          useBrandLogo: true,
         ),
         body: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 22, 16, 28),
@@ -301,6 +302,7 @@ class _DriverRegistrationOnboardingScreenState
     final state = AppStateScope.of(context);
 
     return TfResponsiveFrame(
+      showDesktopSidebar: false,
       child: Scaffold(
         appBar: const TfSubAppBar(
           title: 'Driver Sign Up',
@@ -710,7 +712,7 @@ class _DriverDispatchRouteScreenState extends State<DriverDispatchRouteScreen> {
     final c = context.tfColors;
     final state = AppStateScope.of(context);
     final activeStop = state.driverStops.first;
-    final remaining = state.driverStops.where((s) => !s.completed).length + 3;
+    final remaining = state.driverStops.where((s) => !s.completed).length;
     final stainTag = state.carePreference.taggedStains.isEmpty
         ? 'Coffee / Tea'
         : state.carePreference.taggedStains.first;
@@ -719,7 +721,7 @@ class _DriverDispatchRouteScreenState extends State<DriverDispatchRouteScreen> {
     return TfResponsiveFrame(
       child: Scaffold(
         appBar: TfSubAppBar(
-          title: '$remaining stops left',
+          title: '$remaining ${remaining == 1 ? 'stop' : 'stops'} left',
           subtitle: '#D-12 · Marcus',
           currentRoute: AppRoutes.driverDispatchRoute,
           extraActions: [

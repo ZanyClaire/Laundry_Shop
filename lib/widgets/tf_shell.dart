@@ -103,10 +103,144 @@ class TfNav {
       ),
     );
   }
+
+  static void showWorkspaceDrawer(BuildContext context) {
+    final c = context.tfColors;
+    final state = AppStateScope.of(context);
+    final isStaffLocked =
+        state.productionRoleGuard && state.portalSessionRole == 'staff';
+
+    final items = <(String, String, IconData, String, bool)>[
+      ('Public Website & Tracker', 'Landing page & order lookup', Icons.language_rounded, AppRoutes.webAppDownload, false),
+      ('Customer Booking App', 'Schedule pickup & track washes', Icons.shopping_bag_rounded, AppRoutes.homeQuickOrder, false),
+      ('Driver Dispatch App', 'Live stops, bag scans & payouts', Icons.local_shipping_rounded, AppRoutes.driverDispatchRoute, false),
+      ('Shop Staff Floor Queue', 'Intake staging, tags & machines', Icons.storefront_rounded, AppRoutes.shopStaffIntakeQueue, false),
+      ('Owner Revenue Console', 'Sales, fleet & staff permissions', Icons.analytics_rounded, AppRoutes.shopOwnerRevenueOps, isStaffLocked),
+      ('Self-Service Kiosk', 'In-store QR Ph washer start', Icons.tablet_mac_rounded, AppRoutes.inStoreKiosk, false),
+      ('Live Washer / Dryer Board', 'Real-time floor availability', Icons.local_laundry_service_rounded, AppRoutes.liveWasherDryerBoard, false),
+      ('Sign In / Switch Account', 'Authenticate role session', Icons.login_rounded, AppRoutes.signIn, false),
+    ];
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => Container(
+        decoration: BoxDecoration(
+          color: c.surface,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          border: Border.all(color: c.outlineVariant.withValues(alpha: 0.45)),
+        ),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+        child: SafeArea(
+          top: false,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: c.outlineVariant,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Row(
+                  children: [
+                    const TfBrandLogo(size: 36),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Tide & Fold Workspaces',
+                            style: TideFoldTypography.display(context, size: 19),
+                          ),
+                          Text(
+                            'Switch between Customer, Fleet, Floor & Owner portals',
+                            style: context.tfText.labelSmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                for (final item in items) ...[
+                  TfCard(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      if (item.$5) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              'Owner Console is locked for Floor Staff. Sign in as Owner to access.',
+                            ),
+                          ),
+                        );
+                        return;
+                      }
+                      if (item.$4 == AppRoutes.shopOwnerRevenueOps) {
+                        state.setPortalSessionRole('owner');
+                      }
+                      go(context, item.$4);
+                    },
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            color: c.surfaceContainerHigh,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Icon(
+                            item.$3,
+                            size: 18,
+                            color: item.$5 ? c.outline : c.primary,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(item.$1, style: context.tfText.titleSmall),
+                              Text(item.$2, style: context.tfText.labelSmall),
+                            ],
+                          ),
+                        ),
+                        Icon(
+                          item.$5
+                              ? Icons.lock_outline_rounded
+                              : Icons.chevron_right_rounded,
+                          size: 18,
+                          color: c.onSurfaceVariant,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
-/// Customer top header matching Stitch screens 6, 7, 8, 12:
-/// Pickup address selector + Demo Role Hub (auto-hidden in strict prod mode)
+/// Customer top header:
+/// Pickup address selector + Workspace Menu (mobile) + Demo Role Hub (dev)
 /// + Theme toggle + Live Notifications drawer.
 class TfCustomerHeader extends StatelessWidget implements PreferredSizeWidget {
   const TfCustomerHeader({
@@ -124,6 +258,7 @@ class TfCustomerHeader extends StatelessWidget implements PreferredSizeWidget {
     final c = context.tfColors;
     final state = AppStateScope.of(context);
     final addr = state.selectedAddress;
+    final isDesktop = MediaQuery.sizeOf(context).width >= 1024;
 
     return Container(
       decoration: BoxDecoration(
@@ -138,6 +273,15 @@ class TfCustomerHeader extends StatelessWidget implements PreferredSizeWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           child: Row(
             children: [
+              if (!isDesktop) ...[
+                TfCircleIconButton(
+                  size: 36,
+                  icon: Icons.menu_rounded,
+                  tooltip: 'Workspaces & Portals',
+                  onTap: () => TfNav.showWorkspaceDrawer(context),
+                ),
+                const SizedBox(width: 10),
+              ],
               Expanded(
                 child: InkWell(
                   onTap: () => TfNav.push(context, AppRoutes.savedAddressesPin),
@@ -186,7 +330,7 @@ class TfCustomerHeader extends StatelessWidget implements PreferredSizeWidget {
                 TfCircleIconButton(
                   size: 36,
                   icon: Icons.apps_rounded,
-                  tooltip: 'Roles & all 42 screens',
+                  tooltip: 'All 42 screens (Dev Hub)',
                   onTap: () => TfNav.openHub(context, currentRoute),
                 ),
                 const SizedBox(width: 6),
@@ -245,6 +389,8 @@ class TfSubAppBar extends StatelessWidget implements PreferredSizeWidget {
     final c = context.tfColors;
     final state = AppStateScope.of(context);
 
+    final isDesktop = MediaQuery.sizeOf(context).width >= 1024;
+
     return Container(
       decoration: BoxDecoration(
         color: c.surface,
@@ -264,6 +410,14 @@ class TfSubAppBar extends StatelessWidget implements PreferredSizeWidget {
                   icon: Icons.arrow_back_rounded,
                   tooltip: 'Back',
                   onTap: () => TfNav.backOrGo(context, backFallbackRoute!),
+                ),
+                const SizedBox(width: 10),
+              ] else if (!isDesktop) ...[
+                TfCircleIconButton(
+                  size: 36,
+                  icon: Icons.menu_rounded,
+                  tooltip: 'Workspaces & Portals',
+                  onTap: () => TfNav.showWorkspaceDrawer(context),
                 ),
                 const SizedBox(width: 10),
               ] else if (useBrandLogo) ...[
@@ -308,7 +462,7 @@ class TfSubAppBar extends StatelessWidget implements PreferredSizeWidget {
                 TfCircleIconButton(
                   size: 36,
                   icon: Icons.apps_rounded,
-                  tooltip: 'Roles & all 42 screens',
+                  tooltip: 'All 42 screens (Dev Hub)',
                   onTap: () => TfNav.openHub(context, currentRoute),
                 ),
               ],

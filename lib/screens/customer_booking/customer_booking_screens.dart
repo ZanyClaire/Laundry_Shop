@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import '../../models/app_models.dart';
 import '../../navigation/app_routes.dart';
 import '../../state/app_state.dart';
 import '../../theme/tide_fold_theme.dart';
+import '../../utils/date_utils.dart';
 import '../../widgets/tf_qr_and_map.dart';
 import '../../widgets/tf_shell.dart';
 import '../../widgets/tf_widgets.dart';
@@ -16,6 +18,7 @@ class HomeQuickOrderScreen extends StatelessWidget {
     final c = context.tfColors;
     final state = AppStateScope.of(context);
     final firstName = state.customerProfile.fullName.split(' ').first;
+    final activeOrder = state.primaryActiveOrder;
 
     final services = [
       (
@@ -29,7 +32,7 @@ class HomeQuickOrderScreen extends StatelessWidget {
       (
         id: 'dry_clean',
         icon: Icons.checkroom_rounded,
-        price: 'From ₱250',
+        price: 'From ₱${state.rateDryCleanPiece.round()}',
         title: 'Dry Clean',
         sub: 'Pressed & hung',
         accent: c.primary,
@@ -53,12 +56,16 @@ class HomeQuickOrderScreen extends StatelessWidget {
     ];
 
     final estPrice = state.bookingTotal.round();
+    final isDesktop = MediaQuery.sizeOf(context).width >= 1024;
+    final stageColor = activeOrder.stage == OrderStage.delivered
+        ? c.success
+        : c.oceanBlue;
 
     return TfResponsiveFrame(
       child: Scaffold(
         appBar: const TfCustomerHeader(currentRoute: AppRoutes.homeQuickOrder),
         body: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
           children: [
             Text(
               'Good evening, $firstName',
@@ -71,8 +78,12 @@ class HomeQuickOrderScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            // Active Order Live Card
+            // Active Order Live Card (synced 1:1 with ActiveOrderTrackerScreen)
             TfCard(
+              onTap: () {
+                state.selectTrackedOrder(activeOrder.id);
+                TfNav.go(context, '/track/${activeOrder.cleanId}');
+              },
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -86,8 +97,8 @@ class HomeQuickOrderScreen extends StatelessWidget {
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
-                          Icons.local_laundry_service_rounded,
-                          color: c.primary,
+                          activeOrder.stage.icon,
+                          color: stageColor,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -96,27 +107,33 @@ class HomeQuickOrderScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Order #TF-4082',
+                              'Order ${activeOrder.id}',
                               style: context.tfText.titleMedium,
                             ),
                             Text(
-                              'Drying · 18 mins left',
+                              activeOrder.deliveryEta,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: context.tfText.bodySmall,
                             ),
                           ],
                         ),
                       ),
-                      TfStatusPill(label: 'Drying', color: c.oceanBlue),
+                      const SizedBox(width: 8),
+                      TfStatusPill(
+                        label: activeOrder.stage.label,
+                        color: stageColor,
+                      ),
                     ],
                   ),
                   const SizedBox(height: 12),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(999),
                     child: LinearProgressIndicator(
-                      value: 0.75,
+                      value: activeOrder.stage.progress,
                       minHeight: 8,
                       backgroundColor: c.surfaceContainerHigh,
-                      valueColor: AlwaysStoppedAnimation(c.oceanBlue),
+                      valueColor: AlwaysStoppedAnimation(stageColor),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -124,7 +141,9 @@ class HomeQuickOrderScreen extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          '8 kg · Drop-off 6:30 PM',
+                          '${activeOrder.serviceName} · ₱${activeOrder.totalPrice.round()}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TideFoldTypography.mono(
                             context,
                             size: 12,
@@ -132,9 +151,12 @@ class HomeQuickOrderScreen extends StatelessWidget {
                           ),
                         ),
                       ),
+                      const SizedBox(width: 8),
                       FilledButton.tonal(
-                        onPressed: () =>
-                            TfNav.go(context, AppRoutes.activeOrderTracker),
+                        onPressed: () {
+                          state.selectTrackedOrder(activeOrder.id);
+                          TfNav.go(context, '/track/${activeOrder.cleanId}');
+                        },
                         style: FilledButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
@@ -160,22 +182,22 @@ class HomeQuickOrderScreen extends StatelessWidget {
             GridView.count(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              crossAxisCount: 2,
+              crossAxisCount: isDesktop ? 4 : 2,
               crossAxisSpacing: 10,
               mainAxisSpacing: 10,
-              childAspectRatio: 1.32,
+              childAspectRatio: isDesktop ? 1.42 : 1.58,
               children: services.map((s) {
                 final active = state.selectedServiceId == s.id;
                 return TfCard(
                   highlighted: active,
-                  padding: const EdgeInsets.all(14),
+                  padding: const EdgeInsets.all(13),
                   onTap: () => state.selectService(s.id),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         children: [
-                          Icon(s.icon, color: s.accent, size: 22),
+                          Icon(s.icon, color: s.accent, size: 20),
                           const Spacer(),
                           Text(
                             s.price,
@@ -196,6 +218,52 @@ class HomeQuickOrderScreen extends StatelessWidget {
                 );
               }).toList(),
             ),
+            if (state.selectedServiceId == 'wash_fold') ...[
+              const SizedBox(height: 12),
+              TfCard(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                child: Row(
+                  children: [
+                    Icon(Icons.scale_rounded, size: 18, color: c.primary),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Estimated load weight',
+                              style: context.tfText.titleSmall),
+                          Text(
+                            '₱${state.rateWashFoldPerKg.round()}/kg · Final bill adjusts on pickup scale',
+                            style: context.tfText.labelSmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () =>
+                          state.setEstimatedKg(state.estimatedKg - 1),
+                      icon: const Icon(Icons.remove_circle_outline_rounded),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                    Text(
+                      '${state.estimatedKg} kg',
+                      style: TideFoldTypography.mono(
+                        context,
+                        size: 14,
+                        weight: FontWeight.w700,
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () =>
+                          state.setEstimatedKg(state.estimatedKg + 1),
+                      icon: const Icon(Icons.add_circle_outline_rounded),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                  ],
+                ),
+              ),
+            ],
             const SizedBox(height: 14),
 
             Text('Pickup window', style: context.tfText.labelMedium),
@@ -219,7 +287,7 @@ class HomeQuickOrderScreen extends StatelessWidget {
                   onSelected: (_) {
                     state.toggleAddon(express: false);
                     state.updateSchedule(
-                      day: 'Today · Nov 28',
+                      day: AppDateUtils.todayLabel(),
                       window: '6:00 – 8:00 PM',
                     );
                   },
@@ -239,7 +307,7 @@ class HomeQuickOrderScreen extends StatelessWidget {
                   onSelected: (_) {
                     state.toggleAddon(express: false);
                     state.updateSchedule(
-                      day: 'Sun · Nov 29',
+                      day: AppDateUtils.tomorrowLabel(),
                       window: '8:00 – 10:00 AM',
                     );
                   },
@@ -259,7 +327,10 @@ class HomeQuickOrderScreen extends StatelessWidget {
                   ),
                   onSelected: (_) {
                     state.toggleAddon(express: true);
-                    state.updateSchedule(window: 'Express 45m');
+                    state.updateSchedule(
+                      day: AppDateUtils.todayLabel(),
+                      window: 'Express 45m',
+                    );
                   },
                 ),
               ],
@@ -271,7 +342,7 @@ class HomeQuickOrderScreen extends StatelessWidget {
               onPressed: () =>
                   TfNav.go(context, AppRoutes.pickupDeliveryScheduler),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
 
             // Garment care link card
             TfCard(
@@ -325,7 +396,7 @@ class HomeQuickOrderScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          '4 Washers · 2 Dryers open',
+                          '${state.washersAvailableCount} ${state.washersAvailableCount == 1 ? 'Washer' : 'Washers'} · ${state.dryersAvailableCount} ${state.dryersAvailableCount == 1 ? 'Dryer' : 'Dryers'} open',
                           style: TideFoldTypography.mono(
                             context,
                             size: 12,
@@ -610,18 +681,28 @@ class _PickupDeliverySchedulerScreenState
     extends State<PickupDeliverySchedulerScreen> {
   int _dayIdx = 0;
 
-  static const _days = [
-    ('Today', '28', 'Today · Nov 28', 'Sun, Nov 29'),
-    ('Sun', '29', 'Sun · Nov 29', 'Mon, Nov 30'),
-    ('Mon', '30', 'Mon · Nov 30', 'Tue, Dec 01'),
-    ('Tue', '01', 'Tue · Dec 01', 'Wed, Dec 02'),
-  ];
+  List<(String, String, String, String)> _buildDays() {
+    final now = DateTime.now();
+    return List.generate(4, (i) {
+      final d = now.add(Duration(days: i));
+      final ret = d.add(const Duration(days: 1));
+      final top = i == 0 ? 'Today' : AppDateUtils.weekdayShort(d);
+      final dayNum = d.day.toString().padLeft(2, '0');
+      final full = i == 0
+          ? AppDateUtils.todayLabel(d)
+          : '${AppDateUtils.weekdayShort(d)} · ${AppDateUtils.shortMonthDay(d)}';
+      final retStr =
+          '${AppDateUtils.weekdayShort(ret)}, ${AppDateUtils.shortMonthDay(ret)}';
+      return (top, dayNum, full, retStr);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final c = context.tfColors;
     final state = AppStateScope.of(context);
-    final selectedDay = _days[_dayIdx];
+    final days = _buildDays();
+    final selectedDay = days[_dayIdx];
 
     return TfResponsiveFrame(
       child: Scaffold(
@@ -644,8 +725,8 @@ class _PickupDeliverySchedulerScreenState
             Text('Pickup day', style: context.tfText.titleMedium),
             const SizedBox(height: 10),
             Row(
-              children: List.generate(_days.length, (i) {
-                final d = _days[i];
+              children: List.generate(days.length, (i) {
+                final d = days[i];
                 final active = i == _dayIdx;
                 return Expanded(
                   child: Padding(
@@ -1095,7 +1176,7 @@ class CheckoutPaymentScreen extends StatefulWidget {
 }
 
 class _CheckoutPaymentScreenState extends State<CheckoutPaymentScreen> {
-  bool _confirmed = false;
+  LaundryOrder? _placedOrder;
 
   String _ctaLabel(AppState state) {
     final amt = state.bookingTotal.round();
@@ -1361,10 +1442,13 @@ class _CheckoutPaymentScreenState extends State<CheckoutPaymentScreen> {
               ],
             ),
             const SizedBox(height: 14),
-            if (!_confirmed) ...[
+            if (_placedOrder == null) ...[
               TfPrimaryButton(
                 label: _ctaLabel(state),
-                onPressed: () => setState(() => _confirmed = true),
+                onPressed: () {
+                  final created = state.placeBookingOrder();
+                  setState(() => _placedOrder = created);
+                },
               ),
               const SizedBox(height: 10),
               TfOutlinedButton(
@@ -1383,22 +1467,24 @@ class _CheckoutPaymentScreenState extends State<CheckoutPaymentScreen> {
                       children: [
                         Icon(Icons.check_circle_rounded, color: c.success),
                         const SizedBox(width: 8),
-                        Text(
-                          'Pickup confirmed · #TF-4095',
-                          style: context.tfText.titleSmall,
+                        Expanded(
+                          child: Text(
+                            'Pickup confirmed · ${_placedOrder!.id}',
+                            style: context.tfText.titleSmall,
+                          ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Marcus R. will arrive today between 6:00 – 8:00 PM.',
+                      '${_placedOrder!.driverName} assigned for ${state.selectedPickupDay} (${state.selectedPickupWindow}). Synced to Staff Queue & Driver Route.',
                       style: context.tfText.bodySmall,
                     ),
                     const SizedBox(height: 12),
                     TfPrimaryButton(
-                      label: 'View Live Tracker',
+                      label: 'View Live Tracker (${_placedOrder!.id})',
                       onPressed: () =>
-                          TfNav.go(context, AppRoutes.activeOrderTracker),
+                          TfNav.go(context, '/track/${_placedOrder!.cleanId}'),
                     ),
                   ],
                 ),
@@ -1698,8 +1784,10 @@ class EWalletConfirmationScreen extends StatelessWidget {
               TfPrimaryButton(
                 label: ctaMap[m]!,
                 icon: Icons.check_circle_rounded,
-                onPressed: () =>
-                    TfNav.go(context, AppRoutes.activeOrderTracker),
+                onPressed: () {
+                  final created = state.placeBookingOrder();
+                  TfNav.go(context, '/track/${created.cleanId}');
+                },
               ),
               const SizedBox(height: 8),
               Text(footMap[m]!, style: context.tfText.labelSmall),
@@ -1730,10 +1818,13 @@ class _ActiveOrderTrackerScreenState extends State<ActiveOrderTrackerScreen> {
   Widget build(BuildContext context) {
     final c = context.tfColors;
     final state = AppStateScope.of(context);
-    final m = state.selectedPaymentMethod;
+    final order = state.trackedOrder;
+    final m = order.paymentMethod;
     final stainTag = state.carePreference.taggedStains.isEmpty
         ? 'Coffee / Tea'
         : state.carePreference.taggedStains.first;
+    final stageColor =
+        order.stage == OrderStage.delivered ? c.success : c.oceanBlue;
 
     final payTitle = switch (m) {
       'maya' => 'Paid via Maya',
@@ -1742,18 +1833,52 @@ class _ActiveOrderTrackerScreenState extends State<ActiveOrderTrackerScreen> {
       _ => 'Paid via GCash',
     };
     final paySub = switch (m) {
-      'maya' => 'TF-MY-908412 · Confirmed',
-      'bank' => 'TF-BK-908412 · InstaPay',
-      'cod' => 'TF-COD-908412 · Pay Marcus R.',
-      _ => 'TF-GC-908412 · Confirmed',
+      'maya' => 'TF-MY-${order.cleanId} · Confirmed',
+      'bank' => 'TF-BK-${order.cleanId} · InstaPay',
+      'cod' => 'TF-COD-${order.cleanId} · Pay ${order.driverName}',
+      _ => 'TF-GC-${order.cleanId} · Confirmed',
     };
 
-    const timeline = [
-      ('Picked up', '8 kg weighed at doorstep', '4:10 PM', false),
-      ('Washing complete', 'Washer #04 · Cold hypoallergenic', '5:02 PM', false),
-      ('Drying complete', 'Dryer #07 · Low heat', '5:35 PM', false),
-      ('Folding & QC', 'Downtown Hub', '5:55 PM', false),
-      ('Delivered', 'Left with concierge · 412 Elm St', '6:28 PM', true),
+    final stageIdx = order.stage.index;
+    final timeline = [
+      (
+        'Pickup scheduled',
+        order.pickupWindow,
+        stageIdx >= OrderStage.pickupScheduled.index ? 'Done' : 'Queued',
+        stageIdx >= OrderStage.pickupScheduled.index,
+      ),
+      (
+        'Picked up & weighed',
+        '${order.weightLbs.round()} kg tagged (${order.bagTag})',
+        stageIdx >= OrderStage.pickedUp.index ? 'Done' : 'Upcoming',
+        stageIdx >= OrderStage.pickedUp.index,
+      ),
+      (
+        'Washing & pretreatment',
+        'Hypoallergenic cold cycle · Downtown Hub',
+        stageIdx >= OrderStage.washing.index ? 'Done' : 'Upcoming',
+        stageIdx >= OrderStage.washing.index,
+      ),
+      (
+        'Drying & fabric care',
+        '${order.machineId} · Low heat tumble',
+        stageIdx >= OrderStage.drying.index
+            ? (stageIdx == OrderStage.drying.index ? 'In progress' : 'Done')
+            : 'Upcoming',
+        stageIdx >= OrderStage.drying.index,
+      ),
+      (
+        'Folding, QC & dispatch',
+        'Crisp boutique fold · ${order.addressLabel}',
+        stageIdx >= OrderStage.folding.index ? 'Active' : 'Upcoming',
+        stageIdx >= OrderStage.folding.index,
+      ),
+      (
+        'Delivered',
+        'Concierge drop-off · ${order.addressLabel}',
+        stageIdx >= OrderStage.delivered.index ? 'Completed' : 'Est. soon',
+        stageIdx >= OrderStage.delivered.index,
+      ),
     ];
 
     return TfResponsiveFrame(
@@ -1761,9 +1886,31 @@ class _ActiveOrderTrackerScreenState extends State<ActiveOrderTrackerScreen> {
         appBar:
             const TfCustomerHeader(currentRoute: AppRoutes.activeOrderTracker),
         body: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 36),
           children: [
-            // Order Header
+            // Switch between active/recent orders cleanly
+            if (state.orders.length > 1) ...[
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final o in state.orders)
+                    ChoiceChip(
+                      label: Text('${o.id} · ${o.stage.label}'),
+                      selected: o.id == order.id,
+                      labelPadding: const EdgeInsets.symmetric(horizontal: 6),
+                      labelStyle: context.tfText.labelMedium?.copyWith(
+                        color: o.id == order.id ? Colors.white : c.onSurface,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      onSelected: (_) => state.selectTrackedOrder(o.id),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
+            ],
+
+            // Order Header (100% synced with Home & Staff Queue)
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -1772,18 +1919,29 @@ class _ActiveOrderTrackerScreenState extends State<ActiveOrderTrackerScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Order #TF-4082',
+                        'Order ${order.id}',
                         style: TideFoldTypography.display(context, size: 26),
                       ),
                       Text(
-                        'Dropped off today at 6:28 PM',
+                        order.deliveryEta,
                         style: context.tfText.bodySmall,
                       ),
                     ],
                   ),
                 ),
-                TfStatusPill(label: 'Delivered', color: c.success),
+                const SizedBox(width: 8),
+                TfStatusPill(label: order.stage.label, color: stageColor),
               ],
+            ),
+            const SizedBox(height: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(999),
+              child: LinearProgressIndicator(
+                value: order.stage.progress,
+                minHeight: 8,
+                backgroundColor: c.surfaceContainerHigh,
+                valueColor: AlwaysStoppedAnimation(stageColor),
+              ),
             ),
             const SizedBox(height: 14),
 
@@ -1820,8 +1978,10 @@ class _ActiveOrderTrackerScreenState extends State<ActiveOrderTrackerScreen> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text('₱360.00',
-                          style: TideFoldTypography.mono(context, size: 13.5)),
+                      Text(
+                        '₱${order.totalPrice.toStringAsFixed(2)}',
+                        style: TideFoldTypography.mono(context, size: 13.5),
+                      ),
                       const SizedBox(height: 3),
                       TfStatusPill(
                         label: m == 'cod' ? 'Due on delivery' : 'Paid',
@@ -1849,7 +2009,9 @@ class _ActiveOrderTrackerScreenState extends State<ActiveOrderTrackerScreen> {
                         Text('Garment care note',
                             style: context.tfText.titleSmall),
                         Text(
-                          'Collar pretreatment · Hang dry',
+                          order.careNote.isEmpty
+                              ? 'Hypoallergenic cold wash · Crisp boutique fold'
+                              : order.careNote,
                           style: context.tfText.bodySmall,
                         ),
                       ],
@@ -1867,13 +2029,13 @@ class _ActiveOrderTrackerScreenState extends State<ActiveOrderTrackerScreen> {
 
             // Live Rider Route Map
             TfInteractiveMap(
-              height: 162,
+              height: 170,
               showRoute: true,
-              pinLabel: state.selectedAddress.street.split(',').first,
+              pinLabel: order.addressLabel.split(',').first,
             ),
             const SizedBox(height: 12),
 
-            // Proof of dispatch card
+            // Proof of dispatch / Studio care card with REAL photo
             TfCard(
               padding: EdgeInsets.zero,
               child: ClipRRect(
@@ -1881,37 +2043,49 @@ class _ActiveOrderTrackerScreenState extends State<ActiveOrderTrackerScreen> {
                 child: Column(
                   children: [
                     TfPhotoBanner(
-                      height: 150,
+                      height: 165,
                       icon: Icons.verified_rounded,
-                      badgeText: 'Proof of dispatch',
-                      label: 'Left with concierge · 2 garment bags',
-                      caption: '412 Elm St, Apt 4B Lobby',
-                      accentColor: c.success,
+                      badgeText: order.stage == OrderStage.delivered
+                          ? 'Proof of dispatch'
+                          : 'Active hub care',
+                      label: order.stage == OrderStage.delivered
+                          ? 'Left with concierge · 2 garment bags'
+                          : '${order.stage.label} · ${order.machineId}',
+                      caption: '${order.addressLabel} · Tag ${order.bagTag}',
+                      accentColor: stageColor,
+                      imageAsset: order.stage == OrderStage.delivered
+                          ? 'assets/images/concierge_delivery.jpg'
+                          : 'assets/images/modern_washers.jpg',
+                      imageBytes: state.proofPhotoBytes,
                     ),
                     Padding(
                       padding: const EdgeInsets.all(14),
                       child: Row(
                         children: [
-                          Icon(Icons.verified_rounded, color: c.success),
+                          Icon(Icons.verified_rounded, color: stageColor),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Proof of dispatch',
-                                    style: context.tfText.titleSmall),
                                 Text(
-                                  'Left with concierge · 2 garment bags',
+                                  order.stage == OrderStage.delivered
+                                      ? 'Proof of dispatch verified'
+                                      : 'Live hub telemetry',
+                                  style: context.tfText.titleSmall,
+                                ),
+                                Text(
+                                  order.deliveryEta,
                                   style: context.tfText.bodySmall,
                                 ),
                               ],
                             ),
                           ),
                           Text(
-                            '6:28 PM',
+                            order.bagTag,
                             style: TideFoldTypography.mono(
                               context,
-                              size: 12,
+                              size: 11.5,
                               color: c.onSurfaceVariant,
                             ),
                           ),
@@ -1924,14 +2098,14 @@ class _ActiveOrderTrackerScreenState extends State<ActiveOrderTrackerScreen> {
             ),
             const SizedBox(height: 12),
 
-            // Timeline card
+            // Live Order Timeline synced to order.stage
             TfCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const TfSectionHeader(
+                  TfSectionHeader(
                     title: 'Order timeline',
-                    trailingText: 'Completed',
+                    trailingText: order.stage.label,
                   ),
                   const SizedBox(height: 12),
                   for (int i = 0; i < timeline.length; i++) ...[
@@ -1944,20 +2118,30 @@ class _ActiveOrderTrackerScreenState extends State<ActiveOrderTrackerScreen> {
                               width: 24,
                               height: 24,
                               decoration: BoxDecoration(
-                                color: timeline[i].$4 ? c.success : c.primary,
+                                color: timeline[i].$4
+                                    ? (i == timeline.length - 1
+                                        ? c.success
+                                        : c.primary)
+                                    : c.surfaceContainerHigh,
                                 shape: BoxShape.circle,
                               ),
-                              child: const Icon(
-                                Icons.check_rounded,
+                              child: Icon(
+                                timeline[i].$4
+                                    ? Icons.check_rounded
+                                    : Icons.circle_outlined,
                                 size: 14,
-                                color: Colors.white,
+                                color: timeline[i].$4
+                                    ? Colors.white
+                                    : c.outline,
                               ),
                             ),
                             if (i < timeline.length - 1)
                               Container(
                                 width: 2,
                                 height: 26,
-                                color: c.outlineVariant.withValues(alpha: 0.6),
+                                color: timeline[i].$4
+                                    ? c.primary.withValues(alpha: 0.45)
+                                    : c.outlineVariant.withValues(alpha: 0.4),
                               ),
                           ],
                         ),
@@ -1970,8 +2154,8 @@ class _ActiveOrderTrackerScreenState extends State<ActiveOrderTrackerScreen> {
                                 timeline[i].$1,
                                 style: context.tfText.titleSmall?.copyWith(
                                   color: timeline[i].$4
-                                      ? c.primary
-                                      : c.onSurface,
+                                      ? c.onSurface
+                                      : c.onSurfaceVariant,
                                 ),
                               ),
                               Text(
@@ -1985,7 +2169,7 @@ class _ActiveOrderTrackerScreenState extends State<ActiveOrderTrackerScreen> {
                           timeline[i].$3,
                           style: TideFoldTypography.mono(
                             context,
-                            size: 12,
+                            size: 11.5,
                             color: timeline[i].$4
                                 ? c.primary
                                 : c.onSurfaceVariant,
@@ -2236,190 +2420,138 @@ class OrderHistoryRebookScreen extends StatelessWidget {
       child: Scaffold(
         appBar: TfSubAppBar(
           title: 'Order History',
-          subtitle: '${state.customerProfile.fullName} · ${state.orders.length} past orders',
+          subtitle:
+              '${state.customerProfile.fullName} · ${state.orders.length} orders',
           currentRoute: AppRoutes.orderHistoryRebook,
           backFallbackRoute: AppRoutes.profileAccountSettings,
         ),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
           children: [
-            // Featured Past Order #TF-4082
-            TfCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+            for (int i = 0; i < state.orders.length; i++) ...[
+              Builder(builder: (context) {
+                final o = state.orders[i];
+                final isActive = o.stage != OrderStage.delivered;
+                final payLabel = switch (o.paymentMethod) {
+                  'maya' => 'Maya Wallet',
+                  'bank' => 'Bank Transfer',
+                  'cod' => 'Cash on Delivery',
+                  _ => 'GCash',
+                };
+                return TfCard(
+                  highlighted: i == 0 && isActive,
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'ORDER #TF-4082 · TODAY',
-                              style: TideFoldTypography.mono(
-                                context,
-                                size: 11.5,
-                                color: c.primary,
-                              ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 4,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
+                                  children: [
+                                    Text(
+                                      'ORDER ${o.id} · ${o.createdDate}',
+                                      style: TideFoldTypography.mono(
+                                        context,
+                                        size: 11.5,
+                                        color: isActive
+                                            ? c.primary
+                                            : c.onSurfaceVariant,
+                                      ),
+                                    ),
+                                    TfStatusPill(
+                                      label: o.stage.label,
+                                      color: isActive
+                                          ? c.oceanBlue
+                                          : c.success,
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 5),
+                                Text(
+                                  o.serviceName,
+                                  style: i == 0
+                                      ? context.tfText.titleLarge
+                                      : context.tfText.titleMedium,
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  '$payLabel · ${o.deliveryEta}',
+                                  style: context.tfText.bodySmall,
+                                ),
+                              ],
                             ),
-                            const SizedBox(height: 3),
-                            Text('Wash & Fold · 8 kg',
-                                style: context.tfText.titleLarge),
-                            Text('Cold hypoallergenic · GCash',
-                                style: context.tfText.bodySmall),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            '₱${o.totalPrice.toStringAsFixed(2)}',
+                            style: TideFoldTypography.mono(
+                              context,
+                              size: 15,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: Wrap(
+                          alignment: WrapAlignment.end,
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            TfOutlinedButton(
+                              label: isActive ? 'Track Live' : 'Receipt',
+                              icon: isActive
+                                  ? Icons.radar_rounded
+                                  : Icons.receipt_long_rounded,
+                              fullWidth: false,
+                              compact: true,
+                              onPressed: () {
+                                state.selectTrackedOrder(o.id);
+                                TfNav.go(context, '/track/${o.cleanId}');
+                              },
+                            ),
+                            if (!isActive)
+                              TfOutlinedButton(
+                                label: 'Rate & Tip',
+                                icon: Icons.star_rounded,
+                                fullWidth: false,
+                                compact: true,
+                                onPressed: () {
+                                  state.selectTrackedOrder(o.id);
+                                  TfNav.push(
+                                    context,
+                                    AppRoutes.orderRatingDriverTip,
+                                  );
+                                },
+                              ),
+                            FilledButton.tonalIcon(
+                              onPressed: () {
+                                state.setEstimatedKg(o.weightLbs.round());
+                                TfNav.go(
+                                  context,
+                                  AppRoutes.pickupDeliveryScheduler,
+                                );
+                              },
+                              icon: const Icon(Icons.replay_rounded, size: 16),
+                              label: const Text('Reorder'),
+                            ),
                           ],
                         ),
                       ),
-                      Text(
-                        '₱410.00',
-                        style: TideFoldTypography.mono(context, size: 15),
-                      ),
                     ],
                   ),
-                  const SizedBox(height: 14),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TfOutlinedButton(
-                          label: 'Receipt',
-                          icon: Icons.receipt_long_rounded,
-                          compact: true,
-                          onPressed: () =>
-                              TfNav.go(context, AppRoutes.activeOrderTracker),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: TfPrimaryButton(
-                          label: 'Reorder',
-                          icon: Icons.replay_rounded,
-                          onPressed: () => TfNav.go(
-                            context,
-                            AppRoutes.pickupDeliveryScheduler,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 12),
-
-            // Past Order #TF-3941
-            TfCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'ORDER #TF-3941 · NOV 21',
-                              style: TideFoldTypography.mono(
-                                context,
-                                size: 11.5,
-                                color: c.onSurfaceVariant,
-                              ),
-                            ),
-                            const SizedBox(height: 3),
-                            Text('Wash & Fold + Press · 6 kg',
-                                style: context.tfText.titleMedium),
-                            Text('Maya Wallet · Delivered',
-                                style: context.tfText.bodySmall),
-                          ],
-                        ),
-                      ),
-                      Text('₱390.00',
-                          style: TideFoldTypography.mono(context, size: 14.5)),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Wrap(
-                      alignment: WrapAlignment.end,
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        TfOutlinedButton(
-                          label: 'Rate & Tip',
-                          icon: Icons.star_rounded,
-                          fullWidth: false,
-                          compact: true,
-                          onPressed: () => TfNav.push(
-                            context,
-                            AppRoutes.orderRatingDriverTip,
-                          ),
-                        ),
-                        FilledButton.tonalIcon(
-                          onPressed: () => TfNav.go(
-                            context,
-                            AppRoutes.pickupDeliveryScheduler,
-                          ),
-                          icon: const Icon(Icons.replay_rounded, size: 16),
-                          label: const Text('Reorder Same Wash'),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 12),
-
-            // Past Order #TF-3810
-            TfCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'ORDER #TF-3810 · NOV 14',
-                              style: TideFoldTypography.mono(
-                                context,
-                                size: 11.5,
-                                color: c.onSurfaceVariant,
-                              ),
-                            ),
-                            const SizedBox(height: 3),
-                            Text('Dry Clean · 4 Garments',
-                                style: context.tfText.titleMedium),
-                            Text('Cash on Delivery · Delivered',
-                                style: context.tfText.bodySmall),
-                          ],
-                        ),
-                      ),
-                      Text('₱640.00',
-                          style: TideFoldTypography.mono(context, size: 14.5)),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: FilledButton.tonalIcon(
-                      onPressed: () => TfNav.go(
-                        context,
-                        AppRoutes.pickupDeliveryScheduler,
-                      ),
-                      icon: const Icon(Icons.replay_rounded, size: 16),
-                      label: const Text('Reorder Same Wash'),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+                );
+              }),
+              const SizedBox(height: 12),
+            ],
           ],
         ),
         bottomNavigationBar: TfCustomerBottomNav(
@@ -2681,6 +2813,7 @@ class _OrderRatingDriverTipScreenState
   Widget build(BuildContext context) {
     final c = context.tfColors;
     final state = AppStateScope.of(context);
+    final order = state.trackedOrder;
 
     return TfResponsiveFrame(
       child: Scaffold(
@@ -2700,21 +2833,22 @@ class _OrderRatingDriverTipScreenState
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'ORDER #TF-4082 · DELIVERED',
+                          'ORDER ${order.id} · ${order.stage.label.toUpperCase()}',
                           style: TideFoldTypography.mono(
                             context,
                             size: 11.5,
                             color: c.primary,
                           ),
                         ),
-                        Text('Wash & Fold · 8 kg',
+                        Text(order.serviceName,
                             style: context.tfText.titleMedium),
-                        Text('Downtown Hub · Rider: Marcus R.',
+                        Text('Downtown Hub · Rider: ${order.driverName}',
                             style: context.tfText.bodySmall),
                       ],
                     ),
                   ),
-                  Text('₱360.00', style: TideFoldTypography.mono(context)),
+                  Text('₱${order.totalPrice.toStringAsFixed(2)}',
+                      style: TideFoldTypography.mono(context)),
                 ],
               ),
             ),
@@ -2887,7 +3021,7 @@ class _OrderRatingDriverTipScreenState
                 icon: Icons.thumb_up_rounded,
                 onPressed: () {
                   state.submitOrderRating(
-                    orderId: '#TF-4082',
+                    orderId: order.id,
                     rating: _careStars,
                     tip: _tip.toDouble(),
                   );
